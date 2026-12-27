@@ -17,10 +17,31 @@
       name="description"
       content="Байт-Боты: Гибриды — lane-defense с слиянием юнитов, роглайк-перками и неоновым кибер-полем."
     />
+    <!-- Yandex Games SDK: /sdk.js is provided by Yandex for uploaded archives. -->
+    <script>
+      (function () {
+        var host = location.hostname.toLowerCase();
+        // GitHub Pages is the static test host and does not provide the Yandex SDK.
+        if (host === "github.io" || host.slice(-10) === ".github.io") {
+          window.__yandexSdkReady = Promise.resolve();
+          return;
+        }
+        window.__yandexSdkReady = new Promise(function (resolve) {
+          var script = document.createElement("script");
+          var timer = setTimeout(resolve, 10000);
+          function done() { clearTimeout(timer); resolve(); }
+          script.src = "/sdk.js";
+          script.async = true;
+          script.onload = done;
+          script.onerror = done;
+          document.head.appendChild(script);
+        });
+      })();
+    </script>
     <title>Байт-Боты: Гибриды</title>
     <link rel="icon" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-CATHAXet.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DQElSULB.css">
+    <script type="module" crossorigin src="./assets/index-wjKQfki5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C80kd5Ic.css">
   </head>
   <body>
     <div id="app"></div>
