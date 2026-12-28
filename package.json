@@ -1,0 +1,16 @@
+{
+  "name": "bytebots-fusion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build && node scripts/copy-build.mjs",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0",
+    "prettier": "^3.7.4",
+    "vite": "^7.3.0"
+  }
+}
