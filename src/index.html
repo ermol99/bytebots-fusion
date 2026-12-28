@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070b1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Байт-Боты" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Байт-Боты: Гибриды — lane-defense с слиянием юнитов, роглайк-перками и неоновым кибер-полем."
+    />
+    <!-- Yandex Games SDK: /sdk.js is provided by Yandex for uploaded archives. -->
+    <script>
+      (function () {
+        var host = location.hostname.toLowerCase();
+        // GitHub Pages is the static test host and does not provide the Yandex SDK.
+        if (host === "github.io" || host.slice(-10) === ".github.io") {
+          window.__yandexSdkReady = Promise.resolve();
+          return;
+        }
+        window.__yandexSdkReady = new Promise(function (resolve) {
+          var script = document.createElement("script");
+          var timer = setTimeout(resolve, 10000);
+          function done() { clearTimeout(timer); resolve(); }
+          script.src = "/sdk.js";
+          script.async = true;
+          script.onload = done;
+          script.onerror = done;
+          document.head.appendChild(script);
+        });
+      })();
+    </script>
+    <title>Байт-Боты: Гибриды</title>
+    <link rel="icon" href="./favicon.svg" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
