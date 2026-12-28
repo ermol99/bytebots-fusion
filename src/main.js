@@ -43,7 +43,7 @@ const Vt = {
       helpBody:
         "Энергия → поставь ботов → слей их в гибридов → защити Ядро. Вирусы идут справа налево. Если они пройдут Дронов-Антивирусов, Ядро получит урон.",
       helpControls:
-        "Выбери карточку, коснись клетки и нажми «Поставить». Два базовых бота на одной клетке сливаются. Утиль снимает юнита.",
+        "Выбери карточку и коснись клетки. Два базовых бота на одной клетке сливаются. Утиль снимает юнита.",
       replayTutorial: "Пройти обучение снова",
       skipTutorial: "Пропустить обучение",
       lockedWave: "Откроется позже",
@@ -107,7 +107,7 @@ const Vt = {
       helpBody:
         "Energy → place bots → fuse them into hybrids → protect the Core. Viruses march right to left. If they pass the Antivirus Drones, the Core takes damage.",
       helpControls:
-        "Pick a card, tap a tile, then press Place. Two base bots on one tile fuse. Recycle removes a unit.",
+        "Pick a card and tap a tile. Two base bots on one tile fuse. Recycle removes a unit.",
       replayTutorial: "Replay tutorial",
       skipTutorial: "Skip tutorial",
       lockedWave: "Unlocks later",
@@ -168,7 +168,7 @@ const Vt = {
       helpBody:
         "Enerji → bot yerleştir → hibrit birleştir → Çekirdeği koru. Virüsler sağdan sola yürür. Antivirüs Dronlarını geçerlerse Çekirdek hasar alır.",
       helpControls:
-        "Kartı seç, kareye dokun ve Yerleştir’e bas. Aynı karedeki iki temel bot birleşir. Geri dönüşüm birimi kaldırır.",
+        "Kartı seç ve kareye dokun. Aynı karedeki iki temel bot birleşir. Geri dönüşüm birimi kaldırır.",
       replayTutorial: "Eğitimi yeniden oyna",
       skipTutorial: "Eğitimi geç",
       lockedWave: "Sonra açılır",
@@ -1826,9 +1826,9 @@ const Ee = {
     drain: {
       name: ["Похититель", "Energy drain", "Enerji emme"],
       desc: [
-        "Периодически крадёт энергию",
-        "Periodically steals energy",
-        "Düzenli olarak enerji çalar",
+        "Периодически крадёт энергию, но не ниже 150",
+        "Periodically steals energy, but not below 150",
+        "Düzenli olarak enerji çalar, ama 150'nin altına indirmez",
       ],
       icon: "⚡",
     },
@@ -2956,6 +2956,7 @@ class Ra {
     p(this, "pendingFuse", null);
     p(this, "pendingPlace", null);
     p(this, "placeLock", !1);
+    p(this, "tileTapLock", !1);
     p(this, "continueUsed", !1);
     p(this, "rewardKey", "");
     p(this, "inspectUid", null);
@@ -3008,6 +3009,7 @@ class Ra {
       (this.selected = null),
       (this.pendingPlace = null),
       (this.placeLock = !1),
+      (this.tileTapLock = !1),
       (this.continueUsed = !1),
       (this.rewardKey = ""),
       (this.fusionCd = 0),
@@ -3073,6 +3075,7 @@ class Ra {
     ((this.pointer.x = e),
       (this.pointer.y = t),
       (this.pointer.down = !0),
+      (this.tileTapLock = !1),
       this.screen !== "play" || this.paused || this.tryCollect(e, t));
   }
   clearSelection() {
@@ -3085,7 +3088,8 @@ class Ra {
       this.events.onHud());
   }
   tapHovered() {
-    if (this.screen !== "play" || this.paused || !this.hover) return;
+    if (this.screen !== "play" || this.paused || !this.hover || this.placeLock || this.tileTapLock)
+      return;
     const e = this.units.find(
       (t) => t.lane === this.hover.lane && t.col === this.hover.col,
     );
@@ -3093,41 +3097,13 @@ class Ra {
       e && this.inspect(e.uid);
       return;
     }
-    if (this.selected === "recycle") {
-      if (!e) return;
-      ((this.pendingPlace = { lane: this.hover.lane, col: this.hover.col }),
-        (this.pendingFuse = null),
-        this.events.onHud());
-      return;
-    }
-    if (e && be(e.id, this.selected)) {
-      ((this.pendingFuse = { lane: this.hover.lane, col: this.hover.col }),
-        (this.pendingPlace = null),
-        this.events.onHud());
-      return;
-    }
-    if (e) {
-      this.toast(u("occupied"));
-      return;
-    }
-    ((this.pendingPlace = { lane: this.hover.lane, col: this.hover.col }),
-      (this.pendingFuse = null),
-      this.events.onHud());
-  }
-  confirmPlace() {
-    if (this.placeLock || !this.pendingPlace || !this.selected) return !1;
     this.placeLock = !0;
-    const e = this.pendingPlace;
-    const t = this.applyTile(e.lane, e.col);
-    return ((this.placeLock = !1), t || ((this.pendingPlace = null), this.events.onHud()), t);
-  }
-  confirmFuse() {
-    if (this.placeLock || !this.pendingFuse) return;
-    this.placeLock = !0;
-    ((this.hover = this.pendingFuse),
+    const t = this.applyTile(this.hover.lane, this.hover.col);
+    ((this.placeLock = !1),
+      (this.pendingPlace = null),
       (this.pendingFuse = null),
-      this.applyTile(this.hover.lane, this.hover.col),
-      (this.placeLock = !1));
+      t && (this.tileTapLock = !0),
+      t || this.events.onHud());
   }
   collectOrbUid(e) {
     const t = this.orbs.find((s) => s.uid === e);
@@ -3755,6 +3731,7 @@ class Ra {
         (this.selected = null),
         (this.cardHover = null),
         (this.pendingFuse = null),
+        (this.pendingPlace = null),
         (this.dragId = null),
         this.updateHover(),
         this.audio.place(),
@@ -4026,16 +4003,16 @@ class Ra {
             this.float(l.x, l.y - 30, w("freeze"), "#9ef7ff", 0.8));
         }
         if (n("drain")) {
-          const i = Math.min(this.energy, s.drain || 20);
-          ((this.energy -= i),
-            i > 0 &&
-              this.float(
-                e.x,
-                ne(e.lane) - 40,
-                "-" + Math.round(i) + "⚡",
-                "#ffe08a",
-                0.9,
-              ),
+          const i = Math.min(Math.max(0, this.energy - 150), s.drain || 20);
+          i > 0 &&
+            ((this.energy -= i),
+            this.float(
+              e.x,
+              ne(e.lane) - 40,
+              "-" + Math.round(i) + "⚡",
+              "#ffe08a",
+              0.9,
+            ),
             this.events.onHud());
         }
       }
@@ -6721,7 +6698,8 @@ function Va() {
       )
         return;
       const d = $.pick(o.clientX, o.clientY);
-      (c.setHoverTile(d.tile),
+      ((c.tileTapLock = !1),
+        c.setHoverTile(d.tile),
         d.orb != null && !c.selected && c.collectOrbUid(d.orb));
     }),
     Q.addEventListener("pointerup", (o) => Qa(o)),
@@ -6789,7 +6767,7 @@ function hudHit(a, e) {
 }
 function Qa(a) {
   const e = X;
-  if (((X = null), ce || performance.now() < Rt || e?.panning || e?.forcePan)) {
+  if (((X = null), ce || performance.now() < Rt || e?.panning || e?.forcePan || e?.moved)) {
     (c.pointerUp(), (A = !0));
     return;
   }
@@ -7082,8 +7060,7 @@ function Is() {
       <button class="textbtn" data-act="shop" data-tip="${u("tipShop")}">${u("shop")}</button>
       <button class="textbtn" data-act="chest" data-tip="${u("tipChest")}">${u("chest")}</button>
       <div class="placebar${c.selected ? "" : " hidden"}" id="placebar">
-        <span>${c.selected ? (c.pendingPlace || c.pendingFuse ? (c.selected === "recycle" ? u("recycle") : ee(c.selected)) : u("pickTile")) : ""}</span>
-        <button class="menubtn primary" data-act="place" ${c.pendingPlace || c.pendingFuse ? "" : "disabled"}>${c.selected === "recycle" ? u("recycleNow") : c.pendingFuse ? u("fuseConfirm") : u("place")}</button>
+        <span>${c.selected ? (c.selected === "recycle" ? u("recycle") : u("pickTile")) : ""}</span>
         <button class="menubtn" data-act="cancelPlace">${u("cancelPlace")}</button>
       </div>
       <div class="hint">${u("tutorial")}</div>
@@ -7157,9 +7134,6 @@ function Is() {
     s.appendChild(n));
   const i = ln();
   (i && a.insertAdjacentHTML("beforeend", i),
-    a.querySelector("[data-fuse]")?.addEventListener("click", () => {
-      (c.confirmFuse(), (A = !0));
-    }),
     a.querySelectorAll("[data-partner]").forEach((r) => {
       r.addEventListener("click", () => {
         const o = r.dataset.partner;
@@ -7192,11 +7166,9 @@ function Za(a) {
                 (A = !0))
               : a === "speed"
                 ? Xa()
-                : a === "place"
-                  ? (c.pendingFuse ? c.confirmFuse() : c.confirmPlace(), (A = !0))
-                  : a === "cancelPlace"
-                    ? (c.clearSelection(), (A = !0))
-                    : fe(a));
+                : a === "cancelPlace"
+                  ? (c.clearSelection(), (A = !0))
+                  : fe(a));
 }
 function ps() {
   return y.mode === "yandex" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
@@ -7703,19 +7675,13 @@ function lt(a) {
 }
 function ln() {
   const a = c.fusionFocus(),
-    e = c.hover
+    s = c.hover
       ? c.units.find((o) => o.lane === c.hover.lane && o.col === c.hover.col)
-      : void 0,
-    t = c.pendingFuse
-      ? c.units.find(
-          (o) => o.lane === c.pendingFuse.lane && o.col === c.pendingFuse.col,
-        )
-      : void 0,
-    s = t ?? e;
+      : void 0;
   if (a && s) {
     const o = be(s.id, a);
     if (o)
-      return `<div class="fuse-card"><small>${u("fusePreview")}${re(s.id) ? "" : " · " + u("fuseAgain")}</small><div class="fuse-row"><img class="fuse-ava" src="${Le(s.id)}" alt="" /><em>+</em><img class="fuse-ava" src="${Le(a)}" alt="" /><em>→</em><span class="fuse-hyb"><img class="fuse-ava" src="${Le(s.id)}" alt="" /><img class="fuse-mini" src="${Le(a)}" alt="" /></span><div class="fuse-txt"><b>${ee(o)}${re(s.id) ? "" : " · " + u("fuseTier") + " " + ((s.tier || 1) + 1)}</b><span>${u("fuseGained")}: ${nextFuseLabel(s, a)}</span></div>${t ? `<button class="menubtn primary" data-fuse>${u("fuseConfirm")}</button>` : ""}</div></div>`;
+      return `<div class="fuse-card"><small>${u("fusePreview")}${re(s.id) ? "" : " · " + u("fuseAgain")}</small><div class="fuse-row"><img class="fuse-ava" src="${Le(s.id)}" alt="" /><em>+</em><img class="fuse-ava" src="${Le(a)}" alt="" /><em>→</em><span class="fuse-hyb"><img class="fuse-ava" src="${Le(s.id)}" alt="" /><img class="fuse-mini" src="${Le(a)}" alt="" /></span><div class="fuse-txt"><b>${ee(o)}${re(s.id) ? "" : " · " + u("fuseTier") + " " + ((s.tier || 1) + 1)}</b><span>${u("fuseGained")}: ${nextFuseLabel(s, a)}</span></div></div></div>`;
   }
   const n =
     c.inspectUid != null ? c.units.find((o) => o.uid === c.inspectUid) : void 0;
