@@ -70,7 +70,7 @@ const Vt = {
       tipAlmanac:
         "Альманах показывает открытые рецепты гибридов и их характеристики.",
       tipUpgrades: "Постоянные улучшения базы за кристаллы.",
-      tipShop: "Магазин Янов: наборы, автосбор и кристаллы.",
+      tipShop: "Наборы, удобства и кристаллы.",
       tipChest: "Офлайн-сундук копит кристаллы, пока тебя нет.",
       tipRecycle: "Утиль снимает бота с клетки и возвращает часть энергии.",
       tipWave: "Номер текущей волны. В последней волне уровня появятся боссы.",
@@ -133,7 +133,7 @@ const Vt = {
         "Opens a short help sheet and pauses. You can replay the tutorial.",
       tipAlmanac: "The Almanac shows unlocked hybrid recipes and stats.",
       tipUpgrades: "Permanent base upgrades bought with crystals.",
-      tipShop: "Yan shop: packs, auto-collect, and crystals.",
+      tipShop: "Packs, comforts, and crystals.",
       tipChest: "The offline chest stores crystals while you are away.",
       tipRecycle: "Recycle removes a bot and refunds part of its energy.",
       tipWave: "Current wave. Bosses appear in the final wave of the level.",
@@ -195,7 +195,7 @@ const Vt = {
       tipAlmanac:
         "Almanak açılmış hibrit tariflerini ve özelliklerini gösterir.",
       tipUpgrades: "Kristallerle alınan kalıcı üs geliştirmeleri.",
-      tipShop: "Yan mağazası: paketler, otomatik toplama ve kristaller.",
+      tipShop: "Paketler, kolaylıklar ve kristaller.",
       tipChest: "Çevrimdışı sandık sen yokken kristal biriktirir.",
       tipRecycle:
         "Geri dönüşüm botu kaldırır ve enerjinin bir kısmını iade eder.",
@@ -428,7 +428,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     hybridBurst: "ГИБРИД!",
     bossDown: "Босс повержен",
     perkTitle: "Награда уровня",
-    perkHint: "Бесплатно — слабая версия. Реклама или донат дают награду в 5 раз сильнее.",
+    perkHint: "Бесплатно — обычная награда. За рекламу или жетон она в 5 раз сильнее.",
     reroll: "Реролл за рекламу",
     takeAll: "Взять все 3",
     takeAllAd: "Все 3 за рекламу",
@@ -459,9 +459,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     claimX2: "×2 за рекламу",
     chestEmpty: "Сундук ещё пуст",
     chestReady: "Можно забрать",
-    shopTitle: "Магазин Янов",
+    shopTitle: "Магазин",
     shopHint:
-      "В браузере покупки тестовые. На Яндекс Играх откроется настоящий каталог.",
+      "Здесь можно взять набор или запас кристаллов.",
     owned: "Куплено",
     watchAd: "Смотреть рекламу",
     adTitle: "Реклама",
@@ -547,18 +547,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Золотой сундук",
     "shopDesc.noAds":
       "Отключает межстраничную рекламу и баннеры. Реклама за вознаграждение остаётся по желанию.",
-    "shopDesc.starterPack": "Один раз: 240 кристаллов и 3 билета пропуска. Лучший первый набор.",
+    "shopDesc.starterPack": "Один раз: 320 кристаллов и 3 билета пропуска. Кристаллы усиливают башни.",
     "shopDesc.comfortBundle": "Автосбор энергии и постоянная скорость ×2. Дешевле, чем покупать по отдельности.",
-    "shopDesc.progressPack": "280 кристаллов, 2 билета пропуска и 1 жетон сильной награды.",
+    "shopDesc.progressPack": "220 кристаллов, 1 билет пропуска и 1 жетон сильной награды.",
     "shopDesc.permX2": "Скорость ×2 без повторной рекламы.",
     "shopDesc.autoCollect": "Сферы энергии собираются сами.",
     "shopDesc.adSkip": "3 пропуска рекламы за вознаграждение.",
-    "shopDesc.crystalsSmall": "180 кристаллов на апгрейды.",
-    "shopDesc.crystalsLarge": "640 кристаллов на апгрейды. Выгоднее маленькой пачки.",
+    "shopDesc.crystalsSmall": "180 кристаллов на апгрейды башен.",
+    "shopDesc.crystalsLarge": "560 кристаллов на апгрейды. Выгоднее маленькой пачки.",
     "shopDesc.rewardBoost": "Один жетон: следующая карта уровня сразу в сильной версии.",
-    "shopDesc.chestBronze": "150 кристаллов. Удобный небольшой запас.",
-    "shopDesc.chestSilver": "320 кристаллов и 1 билет пропуска.",
-    "shopDesc.chestGold": "720 кристаллов и 3 билета пропуска.",
+    "shopDesc.chestBronze": "110 кристаллов и 1 билет пропуска.",
+    "shopDesc.chestSilver": "260 кристаллов и 2 билета пропуска.",
+    "shopDesc.chestGold": "460 кристаллов, 2 билета пропуска и 1 жетон сильной награды.",
     place: "Поставить",
     cancelPlace: "Отмена",
     recycleNow: "Снять",
@@ -572,7 +572,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "×2 кристалла за рекламу",
     continueAd: "Продолжить за рекламу",
     coreShort: "ЯДРО",
-    shopChests: "Покупки необязательны: игру можно пройти бесплатно. Наборы дают удобство и более быстрый прогресс, а бесплатный путь остаётся полным.",
+    shopChests: "Покупки по желанию. Кристаллы и сильные награды делают следующие уровни легче.",
     superBoss: "СУПЕР-БОСС",
     superBossHint: "Очень сильный враг. Победа даёт крупную награду.",
     superReward: "Супер-босс повержен",
@@ -643,7 +643,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     hybridBurst: "HYBRID!",
     bossDown: "Boss down",
     perkTitle: "Level reward",
-    perkHint: "Free is the weak version. An ad or donation gives a reward 5 times stronger.",
+    perkHint: "The free reward is the normal one. An ad or a token makes it 5 times stronger.",
     reroll: "Reroll with ad",
     takeAll: "Take all 3",
     takeAllAd: "Take all 3 with ad",
@@ -674,9 +674,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     claimX2: "×2 with ad",
     chestEmpty: "Chest is still empty",
     chestReady: "Ready to claim",
-    shopTitle: "Yan Shop",
+    shopTitle: "Shop",
     shopHint:
-      "Browser purchases are simulated. On Yandex Games the real catalog opens.",
+      "Pick a pack or a crystal reserve.",
     owned: "Owned",
     watchAd: "Watch ad",
     adTitle: "Advertisement",
@@ -762,18 +762,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Gold chest",
     "shopDesc.noAds":
       "Turns off interstitial ads and banners. Optional rewarded ads remain available.",
-    "shopDesc.starterPack": "Once only: 240 crystals and 3 skip tickets. The best first pack.",
+    "shopDesc.starterPack": "Once only: 320 crystals and 3 skip tickets. Crystals strengthen your towers.",
     "shopDesc.comfortBundle": "Auto-collect and permanent ×2 speed. Costs less than buying both separately.",
-    "shopDesc.progressPack": "280 crystals, 2 skip tickets, and 1 strong-reward token.",
+    "shopDesc.progressPack": "220 crystals, 1 skip ticket, and 1 strong-reward token.",
     "shopDesc.permX2": "×2 speed without another ad.",
     "shopDesc.autoCollect": "Energy orbs collect themselves.",
     "shopDesc.adSkip": "3 rewarded-ad skips.",
-    "shopDesc.crystalsSmall": "180 crystals for upgrades.",
-    "shopDesc.crystalsLarge": "640 crystals for upgrades. Better value than the small pouch.",
+    "shopDesc.crystalsSmall": "180 crystals for tower upgrades.",
+    "shopDesc.crystalsLarge": "560 crystals for upgrades. Better value than the small pouch.",
     "shopDesc.rewardBoost": "One token: the next level card is granted in the strong version.",
-    "shopDesc.chestBronze": "150 crystals. A small convenient reserve.",
-    "shopDesc.chestSilver": "320 crystals and 1 skip ticket.",
-    "shopDesc.chestGold": "720 crystals and 3 skip tickets.",
+    "shopDesc.chestBronze": "110 crystals and 1 skip ticket.",
+    "shopDesc.chestSilver": "260 crystals and 2 skip tickets.",
+    "shopDesc.chestGold": "460 crystals, 2 skip tickets, and 1 strong-reward token.",
     place: "Place",
     cancelPlace: "Cancel",
     recycleNow: "Remove",
@@ -787,7 +787,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "×2 crystals with ad",
     continueAd: "Continue with ad",
     coreShort: "CORE",
-    shopChests: "Purchases are optional: the game can be finished for free. Packs add comfort and faster progress, and the free path stays complete.",
+    shopChests: "Purchases are optional. Crystals and strong rewards make the next levels easier.",
     superBoss: "SUPER BOSS",
     superBossHint: "A very strong enemy. Victory grants a large reward.",
     superReward: "Super boss defeated",
@@ -858,7 +858,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     hybridBurst: "HİBRİT!",
     bossDown: "Boss yenildi",
     perkTitle: "Bölüm ödülü",
-    perkHint: "Ücretsiz sürüm zayıf. Reklam veya bağış 5 kat güçlü ödül verir.",
+    perkHint: "Ücretsiz ödül normaldir. Reklam veya jeton onu 5 kat güçlendirir.",
     reroll: "Reklamla yenile",
     takeAll: "Üçünü de al",
     takeAllAd: "Üçünü reklamla al",
@@ -889,9 +889,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     claimX2: "Reklamla ×2",
     chestEmpty: "Sandık henüz boş",
     chestReady: "Alınabilir",
-    shopTitle: "Yan Mağazası",
+    shopTitle: "Mağaza",
     shopHint:
-      "Tarayıcıda satın almalar denemedir. Yandex Games'te gerçek katalog açılır.",
+      "Bir paket veya kristal yedeği seç.",
     owned: "Alındı",
     watchAd: "Reklam izle",
     adTitle: "Reklam",
@@ -977,18 +977,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Altın sandık",
     "shopDesc.noAds":
       "Geçiş reklamlarını ve bannerları kapatır. İsteğe bağlı ödüllü reklamlar kalır.",
-    "shopDesc.starterPack": "Yalnızca bir kez: 240 kristal ve 3 geçiş bileti. En iyi ilk paket.",
+    "shopDesc.starterPack": "Yalnızca bir kez: 320 kristal ve 3 geçiş bileti. Kristaller kuleleri güçlendirir.",
     "shopDesc.comfortBundle": "Otomatik toplama ve kalıcı ×2 hız. Ayrı almaktan daha ucuz.",
-    "shopDesc.progressPack": "280 kristal, 2 geçiş bileti ve 1 güçlü ödül jetonu.",
+    "shopDesc.progressPack": "220 kristal, 1 geçiş bileti ve 1 güçlü ödül jetonu.",
     "shopDesc.permX2": "Tekrar reklam olmadan ×2 hız.",
     "shopDesc.autoCollect": "Enerji küreleri kendiliğinden toplanır.",
     "shopDesc.adSkip": "3 ödüllü reklam geçişi.",
-    "shopDesc.crystalsSmall": "Geliştirmeler için 180 kristal.",
-    "shopDesc.crystalsLarge": "Geliştirmeler için 640 kristal. Küçük keseden daha avantajlı.",
+    "shopDesc.crystalsSmall": "Kule geliştirmeleri için 180 kristal.",
+    "shopDesc.crystalsLarge": "Geliştirmeler için 560 kristal. Küçük keseden daha avantajlı.",
     "shopDesc.rewardBoost": "Bir jeton: sonraki bölüm kartı güçlü sürümde verilir.",
-    "shopDesc.chestBronze": "150 kristal. Küçük ve kullanışlı bir yedek.",
-    "shopDesc.chestSilver": "320 kristal ve 1 geçiş bileti.",
-    "shopDesc.chestGold": "720 kristal ve 3 geçiş bileti.",
+    "shopDesc.chestBronze": "110 kristal ve 1 geçiş bileti.",
+    "shopDesc.chestSilver": "260 kristal ve 2 geçiş bileti.",
+    "shopDesc.chestGold": "460 kristal, 2 geçiş bileti ve 1 güçlü ödül jetonu.",
     place: "Yerleştir",
     cancelPlace: "İptal",
     recycleNow: "Kaldır",
@@ -1002,7 +1002,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "Reklamla ×2 kristal",
     continueAd: "Reklamla devam",
     coreShort: "ÇEKİRDEK",
-    shopChests: "Satın almalar isteğe bağlıdır: oyun ücretsiz bitirilebilir. Paketler konfor ve daha hızlı ilerleme sağlar; ücretsiz yol tam kalır.",
+    shopChests: "Satın almalar isteğe bağlı. Kristaller ve güçlü ödüller sonraki bölümleri kolaylaştırır.",
     superBoss: "SÜPER PATRON",
     superBossHint: "Çok güçlü bir düşman. Zafer büyük ödül verir.",
     superReward: "Süper patron yenildi",
@@ -1552,19 +1552,19 @@ function gs(a, e) {
   );
 }
 const Yt = [
-    { id: "starterPack", yans: 29, crystals: 240 },
-    { id: "comfortBundle", yans: 49, crystals: 0 },
-    { id: "progressPack", yans: 39, crystals: 280 },
-    { id: "noAds", yans: 49, crystals: 0 },
-    { id: "permX2", yans: 39, crystals: 0 },
-    { id: "autoCollect", yans: 25, crystals: 0 },
-    { id: "adSkip", yans: 15, crystals: 0 },
-    { id: "crystalsSmall", yans: 19, crystals: 180 },
-    { id: "crystalsLarge", yans: 59, crystals: 640 },
-    { id: "rewardBoost", yans: 9, crystals: 0 },
-    { id: "chestBronze", yans: 15, crystals: 150 },
-    { id: "chestSilver", yans: 29, crystals: 320 },
-    { id: "chestGold", yans: 55, crystals: 720 },
+    { id: "starterPack", yans: 29, crystals: 320, skips: 3, boosts: 0 },
+    { id: "comfortBundle", yans: 49, crystals: 0, skips: 0, boosts: 0 },
+    { id: "progressPack", yans: 35, crystals: 220, skips: 1, boosts: 1 },
+    { id: "noAds", yans: 49, crystals: 0, skips: 0, boosts: 0 },
+    { id: "permX2", yans: 39, crystals: 0, skips: 0, boosts: 0 },
+    { id: "autoCollect", yans: 25, crystals: 0, skips: 0, boosts: 0 },
+    { id: "adSkip", yans: 15, crystals: 0, skips: 3, boosts: 0 },
+    { id: "crystalsSmall", yans: 19, crystals: 180, skips: 0, boosts: 0 },
+    { id: "crystalsLarge", yans: 49, crystals: 560, skips: 0, boosts: 0 },
+    { id: "rewardBoost", yans: 9, crystals: 0, skips: 0, boosts: 1 },
+    { id: "chestBronze", yans: 19, crystals: 110, skips: 1, boosts: 0 },
+    { id: "chestSilver", yans: 39, crystals: 260, skips: 2, boosts: 0 },
+    { id: "chestGold", yans: 69, crystals: 460, skips: 2, boosts: 1 },
   ],
   dt = {
     arena_bg:
@@ -1648,7 +1648,9 @@ function As(a) {
   return ke(st[a]);
 }
 function Le(a) {
-  return dt[st[a]];
+  const pair = at(a);
+  const key = st[a] || (pair && st[pair[0]]) || "bot_pulse";
+  return dt[key] || "";
 }
 function at(a) {
   const e = x[a];
@@ -2042,12 +2044,19 @@ function ga(a) {
   for (let i = 0; i < e; i++) (n.push(s % 16), (s = Math.floor(s / 16)));
   return n;
 }
+function waveCount(a) {
+  const e = Math.max(1, Math.floor(a || 1));
+  return e <= 2 ? 3 : e <= 6 ? 4 : e <= 14 ? 5 : Math.min(12, 5 + Math.floor((e - 14) / 4));
+}
+function bossCount(a) {
+  const e = Math.max(1, Math.floor(a || 1));
+  return e <= 2 ? 1 : e <= 4 ? 2 : e <= 8 ? 3 : Math.min(8, 3 + Math.floor((e - 8) / 4));
+}
 function expectedProgress(a) {
   const e = Math.max(1, Math.floor(a || 1));
   let t = 2;
   for (let s = 1; s < e; s++) {
-    const n =
-      s <= 2 ? 3 : s <= 6 ? 4 : s <= 14 ? 5 : 5 + Math.floor((s - 14) / 3);
+    const n = waveCount(s);
     t += n * wt(s, !1) + 12 + Math.floor(s * 2.2);
   }
   const s = {
@@ -2101,26 +2110,19 @@ function Ie(a) {
     t = Ve.get(e);
   if (t) return t;
   const s = ws(Ps(e)),
-    n =
-      e <= 2
-        ? 3
-        : e <= 6
-          ? 4
-          : e <= 14
-            ? 5
-            : 5 + Math.floor((e - 14) / 3),
+    n = waveCount(e),
     g = expectedProgress(e),
     i =
       e <= 2
         ? 1 + 0.16 * (e - 1)
-        : Math.max(1.4, (g.dps / expectedProgress(1).dps) * 0.5),
+        : Math.max(1.25, (g.dps / expectedProgress(1).dps) * 0.48),
     r =
       e === 1
         ? 1
         : e === 2
           ? 1.1
-          : (1.08 + 0.045 * (e - 2)) * (0.86 + 0.2 * (g.unitHp / 220));
-  const o = e <= 2 ? 1 : e <= 4 ? 2 : e <= 8 ? 3 : 3 + Math.floor((e - 8) / 2);
+          : Math.min(3.2, 1.08 + 0.028 * (e - 2) + 0.22 * (g.unitHp / 220 - 1));
+  const o = bossCount(e);
   const l = [],
     d = [0, 1, 2, 3, 4];
   for (let m = d.length - 1; m > 0; m--) {
@@ -2131,7 +2133,7 @@ function Ie(a) {
     const v = e === 1 ? 0 : (e * 3 + m * 5) % kt.length,
       k = kt[v];
     let L =
-      e === 1 ? 0 : e <= 2 ? 1 : e <= 6 ? 2 : e <= 12 ? 3 : e <= 24 ? 4 : 5;
+      e === 1 ? 0 : e <= 2 ? 1 : e <= 6 ? 2 : e <= 16 ? 3 : 4;
     e > 6 && m > 0 && s() < 0.35 && (L -= 1);
     const C = [...ma],
       G = [];
@@ -2142,10 +2144,15 @@ function Ie(a) {
       }
     for (let Y = G.length; Y < L && C.length; Y++)
       G.push(C.splice(Math.floor(s() * C.length), 1)[0]);
-    const W = o <= 1 ? 1 : Math.max(0.4, 1.08 / Math.sqrt(o)),
-      Y = e === 1 ? 12 : e === 2 ? 15 : e % 5 === 0 ? 20 : e < 6 ? 16 : 18,
+    const heavy = ["armor", "shield", "regen", "ranged"];
+    if (heavy.every((trait) => G.includes(trait))) {
+      const drop = G.indexOf("regen");
+      drop >= 0 && G.splice(drop, 1);
+    }
+    const W = o <= 1 ? 1 : Math.max(0.46, 1.02 / Math.sqrt(o)),
+      Y = e === 1 ? 12 : e === 2 ? 15 : e % 5 === 0 ? 19 : e < 6 ? 16 : 18,
       j = e >= 5 && e % 5 === 0 && m === o - 1,
-      F = Math.max(e === 1 ? 820 : 980, g.dps * Y * (j ? 1.38 : 1)),
+      F = Math.max(e === 1 ? 820 : 980, g.dps * Y * (j ? 1.28 : 1)),
       firstWave = o === 1 ? n : e <= 4 ? Math.max(2, n - 1) : 2,
       wave =
         o === 1 || m === o - 1
@@ -2158,7 +2165,7 @@ function Ie(a) {
       traits: G,
       color: ba(e * 137.508 + m * 113 + s() * 40, 0.9, 0.6),
       size: Math.round(k.size * (0.92 + s() * 0.2) * 100) / 100,
-      hp: Math.round(F * k.hp * W * (e >= 16 && e <= 26 ? 0.9 : 1)),
+      hp: Math.round(F * k.hp * W),
       speed: k.speed * (j ? 0.86 : 1) * (e <= 2 ? 0.96 : 1),
       lane: e === 1 ? 2 : d[m % d.length],
       wave,
@@ -2166,18 +2173,12 @@ function Ie(a) {
       syllables: ga((e - 1) * 3 + m),
       super: j,
       threat:
-        (e === 1 ? 0.92 : e === 2 ? 1.08 : 1.16 + 0.035 * (e - 2)) *
-        (e >= 16 && e <= 26 ? 0.9 : 1),
-      shotDamage: Math.round(
-        (e <= 2 ? 22 : 26) *
-          (g.unitHp / 220) *
-          (e === 1 ? 0.85 : 1) *
-          (e >= 16 && e <= 26 ? 0.9 : 1),
-      ),
+        e === 1 ? 0.92 : e === 2 ? 1.08 : Math.min(1.72, 1.12 + 0.016 * (e - 2)),
+      shotDamage: Math.round((e <= 2 ? 16 : 20) * (e === 1 ? 0.85 : 1)),
       shotCd:
-        (e <= 2 ? 3.2 : Math.max(1.7, 2.7 - e * 0.035)) * (k.rangedCdMul || 1),
-      abilityCd: e <= 2 ? 7.2 : Math.max(4.4, 6.6 - e * 0.07),
-      regen: e <= 2 ? 0.004 : 0.006 + e * 0.00022,
+        (e <= 2 ? 3.2 : Math.max(1.9, 2.8 - e * 0.012)) * (k.rangedCdMul || 1),
+      abilityCd: e <= 2 ? 7.2 : Math.max(4.8, 6.8 - e * 0.02),
+      regen: e <= 2 ? 0.004 : Math.min(0.01, 0.005 + e * 0.00006),
       drain: e <= 2 ? 12 : Math.min(36, 16 + e),
       expectedTier: g.tier,
     });
@@ -2543,7 +2544,7 @@ function Ha(a, e) {
     F = !1,
     W = null,
     Y = !1;
-  const N = (b) => 50 + Math.sin((b - 1) * 0.85) * 25,
+  const N = (b) => 46 + Math.sin((b - 1) * 0.85) * (n ? 16 : 25),
     g = (b) => (n ? 75 : 110) + (b - r) * i,
     P = () => {
       Se = { start: r, end: o, scroll: h.scrollLeft, level: s };
@@ -4569,6 +4570,41 @@ function B(a, e) {
     i = 0.8 + 0.3 * V(e, 0, 1.15);
   return { x: s, y: n, scale: i };
 }
+function playBounds() {
+  const pts = [B(0, 0), B(1, 0), B(0, 1), B(1, 1)];
+  let minX = Ze - 78,
+    maxX = Ze + 78,
+    minY = Xe - 120,
+    maxY = Xe + 78;
+  for (const p of pts) {
+    ((minX = Math.min(minX, p.x - 8)),
+      (maxX = Math.max(maxX, p.x + 18)),
+      (minY = Math.min(minY, p.y - 28)),
+      (maxY = Math.max(maxY, p.y + 36)));
+  }
+  return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
+}
+function hudInsets() {
+  const hud = document.querySelector("#hud");
+  const hidden = !hud || hud.classList.contains("hidden");
+  const portrait = window.innerHeight >= window.innerWidth;
+  let top = portrait ? 168 : 108,
+    bottom = portrait ? 64 : 52,
+    left = 8,
+    right = 8;
+  if (!hidden) {
+    const topbar = hud.querySelector(".topbar");
+    const cards = hud.querySelector(".cards");
+    const bar = hud.querySelector(".bottombar");
+    if (topbar) top = Math.max(top, topbar.getBoundingClientRect().bottom + 6);
+    if (cards && getComputedStyle(cards).display !== "none")
+      top = Math.max(top, cards.getBoundingClientRect().bottom + 6);
+    if (bar && getComputedStyle(bar).display !== "none")
+      bottom = Math.max(bottom, window.innerHeight - bar.getBoundingClientRect().top + 6);
+  }
+  top += 46;
+  return { top, bottom, left, right };
+}
 function Ea(a, e) {
   const t = Ls - e * Mt,
     s = (e - Bs) / t,
@@ -4668,27 +4704,33 @@ class Ga {
     ((this.pan.x = 0), (this.pan.y = 0), this.updateViewport(0, 0));
   }
   updateViewport(e, t) {
+    const compact = this.width < 980 || this.height < 600;
     const n = this.width / Math.max(1, this.height) < 1,
-      i = Math.max(this.width / Be, this.height / Ce),
-      r = Math.min(this.width / Be, this.height / Ce);
-    if (n) {
-      this.baseScale = (this.width - 10) / Rs;
-    } else this.baseScale = i;
+      i = Math.max(this.width / Be, this.height / Ce);
+    if (compact && this.zoom <= 1.05) {
+      const b = playBounds(),
+        inset = hudInsets(),
+        freeW = Math.max(80, this.width - inset.left - inset.right),
+        freeH = Math.max(80, this.height - inset.top - inset.bottom);
+      this.baseScale = Math.min(freeW / b.w, freeH / b.h);
+      this.scale = this.baseScale * this.zoom;
+      const left = inset.left + (freeW - b.w * this.scale) / 2,
+        portrait = this.height > this.width,
+        top = portrait
+          ? inset.top + Math.max(4, (freeH - b.h * this.scale) * 0.28)
+          : inset.top + (freeH - b.h * this.scale) / 2;
+      ((this.pan.x = 0),
+        (this.pan.y = 0),
+        (this.offX = left - b.minX * this.scale + e),
+        (this.offY = top - b.minY * this.scale + t));
+      return;
+    }
+    this.baseScale = n ? (this.width - 10) / Rs : i;
     this.scale = this.baseScale * this.zoom;
     const o = (this.width - Be * this.scale) * 0.5;
     let l = (this.height - Ce * this.scale) * 0.5;
-    if (n && this.zoom <= 1.05) {
-      const gridTopA = Bs,
-        gridBotA = (Ls + Bs) / (Mt + 1),
-        gridH = (gridBotA - gridTopA) * this.scale,
-        freeTop = Math.min(this.height * 0.3, 196),
-        freeBot = this.height - 72,
-        desiredGridTop =
-          freeTop + Math.max(12, Math.min(28, (freeBot - freeTop - gridH) * 0.18));
-      l = desiredGridTop - gridTopA * this.scale;
-    }
-    const d = Math.max(0, (Be * this.scale - this.width) * 0.5 + (n ? 140 : 0)),
-      h = Math.max(0, (Ce * this.scale - this.height) * 0.5 + (n ? 80 : 0));
+    const d = Math.max(0, (Be * this.scale - this.width) * 0.5),
+      h = Math.max(0, (Ce * this.scale - this.height) * 0.5);
     ((this.pan.x = V(this.pan.x, -d, d)), (this.pan.y = V(this.pan.y, -h, h)));
     const m = this.zoom > 1.05 ? 0 : 1;
     ((this.offX = o + this.pan.x - this.sway.x * 10 * m + e),
@@ -5652,9 +5694,11 @@ class Ga {
   }
   syncLabels(e, t) {
     const s = e.screen === "play",
-      n = this.arenaToScreen(Ze, Xe - 84);
+      n = this.arenaToScreen(Ze, Xe - 84),
+      compact = this.width < 980 || this.height < 600,
+      overlayOpen = document.body.classList.contains("overlay-open");
     if (
-      ((this.coreLabel.style.display = s ? "grid" : "none"),
+      ((this.coreLabel.style.display = s && !compact && !overlayOpen ? "grid" : "none"),
       (this.coreLabel.innerHTML = `<span class="core-kicker">${u("coreShort")}</span><span class="core-meter"><i style="width:${Math.max(0, Math.min(100, (e.coreHp / Math.max(1, e.coreMax)) * 100))}%"></i></span><span class="core-hp">${Math.max(0, Math.ceil(e.coreHp))}/${e.coreMax}</span>`),
       this.coreLabel.classList.toggle("low", e.coreHp / Math.max(1, e.coreMax) < 0.3),
       (this.coreLabel.dataset.tip = e.coreTip),
@@ -6874,7 +6918,9 @@ function Ue() {
     (r.style.height = t + "px"));
   const o = we(),
     l = Math.min(o ? 1.5 : 1.75, window.devicePixelRatio || 1);
-  ($.resize(e, t, l), (c.previewFirst = o));
+  ($.resize(e, t, l),
+    (c.previewFirst = o),
+    document.body.classList.toggle("compact-play", e < 980 || t < 600));
 }
 function we() {
   const a = window.matchMedia("(pointer: coarse)").matches,
@@ -6987,7 +7033,9 @@ function Ds() {
       ? (t.classList.remove("hidden"), (A || t.childElementCount === 0) && oe())
       : O || (t.classList.add("hidden"), (t.innerHTML = "")));
   const r = !t.classList.contains("hidden");
-  (c.messageT > 0 && !r
+  (document.body.classList.toggle("overlay-open", r),
+    $?.updateViewport?.(0, 0),
+    c.messageT > 0 && !r
     ? (s.classList.remove("hidden"), (s.textContent = c.message))
     : s.classList.add("hidden"),
     cn(),
@@ -6997,7 +7045,12 @@ function Ds() {
       c.screen !== "menu" &&
       ((f.tutorialCompleted = !0), T()));
   const o = document.querySelector("#energyVal");
-  (o && (o.textContent = String(Math.floor(c.energy))), (A = !1));
+  o && (o.textContent = String(Math.floor(c.energy)));
+  const coreVal = document.querySelector("#coreVal");
+  (coreVal &&
+    (coreVal.textContent =
+      Math.max(0, Math.ceil(c.coreHp)) + "/" + c.coreMax),
+    (A = !1));
 }
 function le() {
   const a = document.querySelector("#menu"),
@@ -7108,6 +7161,7 @@ function Is() {
         <div class="logo"><b>${M(u("title"))}</b><span>${M(u("subtitle").toUpperCase())}</span></div>
         <div class="stat" data-tip="${u("tipEnergy")}">⚡ <span id="energyVal">${Math.floor(c.energy)}</span><small>${u("energy")}</small></div>
         <div class="stat" data-tip="${u("tipCrystals")}">💎 <span>${f.crystals}</span></div>
+        <div class="stat corestat" data-tip="${u("tipCore")}"><span>${u("coreShort")}</span> <span id="coreVal">${Math.max(0, Math.ceil(c.coreHp))}/${c.coreMax}</span></div>
         <div class="wavebox" data-tip="${u("tipWave")}">
           <div class="label"><span>${c.endless ? u("wave") : w("level") + " " + c.level + " · " + u("wave")}</span><span>${c.wave}/${c.endless ? "∞" : e}</span></div>
           <div class="bar"><i style="width:${t}%"></i></div>
@@ -7607,22 +7661,17 @@ function sn(a, e) {
     a === "permX2" && ((f.permX2 = !0), (f.speedX2Unlocked = !0)),
     a === "autoCollect" && (f.autoCollect = !0),
     a === "comfortBundle" &&
-      ((f.autoCollect = !0), (f.permX2 = !0), (f.speedX2Unlocked = !0)),
-    e &&
-      (a === "starterPack" &&
-        !f.starterPackBought &&
-        ((f.crystals += 240), (f.adSkip += 3), (f.starterPackBought = !0)),
-      a === "progressPack" &&
-        ((f.crystals += 280),
-        (f.adSkip += 2),
-        (f.rewardBoosts = (f.rewardBoosts || 0) + 1)),
-      a === "adSkip" && (f.adSkip += 3),
-      a === "crystalsSmall" && (f.crystals += 180),
-      a === "crystalsLarge" && (f.crystals += 640),
-      a === "rewardBoost" && (f.rewardBoosts = (f.rewardBoosts || 0) + 1),
-      a === "chestBronze" && (f.crystals += 150),
-      a === "chestSilver" && ((f.crystals += 320), (f.adSkip += 1)),
-      a === "chestGold" && ((f.crystals += 720), (f.adSkip += 3))));
+      ((f.autoCollect = !0), (f.permX2 = !0), (f.speedX2Unlocked = !0)));
+  if (!e) return;
+  if (a === "starterPack") {
+    if (f.starterPackBought) return;
+    f.starterPackBought = !0;
+  }
+  const item = Yt.find((n) => n.id === a);
+  if (!item) return;
+  ((f.crystals += item.crystals || 0),
+    (f.adSkip += item.skips || 0),
+    item.boosts && (f.rewardBoosts = (f.rewardBoosts || 0) + item.boosts));
 }
 function Us(a) {
   const e = Ut(f);
