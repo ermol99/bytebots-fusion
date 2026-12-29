@@ -1080,8 +1080,11 @@ body.immersive #stage {
     height: 44px;
   }
 }
-@media (orientation: landscape) and (max-height: 360px) {
+@media (orientation: landscape) and (max-width: 700px) {
   .logo {
+    display: none;
+  }
+  .fsbtn {
     display: none;
   }
 }
@@ -1706,7 +1709,9 @@ body.has-yandex-banner .map-nav {
   transform: translateY(-50%);
   width: min(390px, 46vw);
   max-height: calc(100% - 150px);
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   padding: 14px;
   border-radius: 18px;
   background: linear-gradient(160deg, #18143cf7, #090f26f7);
@@ -1771,6 +1776,22 @@ body.has-yandex-banner .map-nav {
   gap: 8px;
   max-height: min(46vh, 360px);
   overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.lc-bosses.many .lc-boss {
+  padding: 4px 6px;
+}
+.lc-bosses.many .lc-boss canvas {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+.lc-bosses.many .lc-desc {
+  display: none;
+}
+.lc-foot {
+  flex: 0 0 auto;
 }
 .node-bosses {
   position: absolute;
@@ -2175,24 +2196,56 @@ body.overlay-open .tip-pill {
   }
 }
 @media (orientation: landscape) and (max-height: 500px) {
+  .logo {
+    display: none;
+  }
   .topbar {
-    min-height: 46px;
+    min-height: 40px;
     height: auto;
     padding: 2px 6px;
+    gap: 4px;
+  }
+  .topbar-stats,
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .topbar-stats {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .topbar-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .stat {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+  .stat small {
+    display: none;
+  }
+  .wavebox {
+    min-width: 72px;
+  }
+  .iconbtn {
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    height: 40px;
   }
   .cards {
-    top: calc(max(4px, env(safe-area-inset-top)) + 50px);
-    height: 58px;
-    padding: 4px 6px;
-  }
-  .cards {
-    height: 64px;
+    top: calc(max(4px, env(safe-area-inset-top)) + 42px);
+    height: 48px;
+    padding: 2px 6px;
   }
   .card {
     width: 124px;
     min-width: 116px;
-    grid-template-columns: 34px 1fr;
-    min-height: 54px;
+    grid-template-columns: 30px 1fr;
+    min-height: 44px;
   }
   .card canvas {
     width: 32px;
@@ -2211,10 +2264,16 @@ body.overlay-open .tip-pill {
     font-size: 12px;
   }
   .bottombar {
-    height: 46px;
+    height: 36px;
+  }
+  .bottombar .textbtn {
+    min-height: 36px;
+    padding: 0 8px;
   }
   .toast {
-    inset: calc(max(4px, env(safe-area-inset-top)) + 116px) auto auto 50%;
+    inset: calc(max(4px, env(safe-area-inset-top)) + 96px) auto auto 8px;
+    transform: none;
+    pointer-events: none;
   }
   .fuse-card,
   .fuse-strip {

@@ -549,16 +549,16 @@ const Qt = { ru: $s, en: ms, tr: At },
       "Отключает межстраничную рекламу и баннеры. Реклама за вознаграждение остаётся по желанию.",
     "shopDesc.starterPack": "Один раз: 320 кристаллов и 3 билета пропуска. Кристаллы усиливают башни.",
     "shopDesc.comfortBundle": "Автосбор энергии и постоянная скорость ×2. Дешевле, чем покупать по отдельности.",
-    "shopDesc.progressPack": "220 кристаллов, 1 билет пропуска и 1 жетон сильной награды.",
+    "shopDesc.progressPack": "260 кристаллов, 1 билет пропуска и 1 жетон сильной награды.",
     "shopDesc.permX2": "Скорость ×2 без повторной рекламы.",
     "shopDesc.autoCollect": "Сферы энергии собираются сами.",
     "shopDesc.adSkip": "3 пропуска рекламы за вознаграждение.",
     "shopDesc.crystalsSmall": "180 кристаллов на апгрейды башен.",
     "shopDesc.crystalsLarge": "560 кристаллов на апгрейды. Выгоднее маленькой пачки.",
     "shopDesc.rewardBoost": "Один жетон: следующая карта уровня сразу в сильной версии.",
-    "shopDesc.chestBronze": "110 кристаллов и 1 билет пропуска.",
-    "shopDesc.chestSilver": "260 кристаллов и 2 билета пропуска.",
-    "shopDesc.chestGold": "460 кристаллов, 2 билета пропуска и 1 жетон сильной награды.",
+    "shopDesc.chestBronze": "170 кристаллов и 1 билет пропуска.",
+    "shopDesc.chestSilver": "360 кристаллов и 2 билета пропуска.",
+    "shopDesc.chestGold": "500 кристаллов, 2 билета пропуска и 1 жетон сильной награды.",
     place: "Поставить",
     cancelPlace: "Отмена",
     recycleNow: "Снять",
@@ -764,16 +764,16 @@ const Qt = { ru: $s, en: ms, tr: At },
       "Turns off interstitial ads and banners. Optional rewarded ads remain available.",
     "shopDesc.starterPack": "Once only: 320 crystals and 3 skip tickets. Crystals strengthen your towers.",
     "shopDesc.comfortBundle": "Auto-collect and permanent ×2 speed. Costs less than buying both separately.",
-    "shopDesc.progressPack": "220 crystals, 1 skip ticket, and 1 strong-reward token.",
+    "shopDesc.progressPack": "260 crystals, 1 skip ticket, and 1 strong-reward token.",
     "shopDesc.permX2": "×2 speed without another ad.",
     "shopDesc.autoCollect": "Energy orbs collect themselves.",
     "shopDesc.adSkip": "3 rewarded-ad skips.",
     "shopDesc.crystalsSmall": "180 crystals for tower upgrades.",
     "shopDesc.crystalsLarge": "560 crystals for upgrades. Better value than the small pouch.",
     "shopDesc.rewardBoost": "One token: the next level card is granted in the strong version.",
-    "shopDesc.chestBronze": "110 crystals and 1 skip ticket.",
-    "shopDesc.chestSilver": "260 crystals and 2 skip tickets.",
-    "shopDesc.chestGold": "460 crystals, 2 skip tickets, and 1 strong-reward token.",
+    "shopDesc.chestBronze": "170 crystals and 1 skip ticket.",
+    "shopDesc.chestSilver": "360 crystals and 2 skip tickets.",
+    "shopDesc.chestGold": "500 crystals, 2 skip tickets, and 1 strong-reward token.",
     place: "Place",
     cancelPlace: "Cancel",
     recycleNow: "Remove",
@@ -979,16 +979,16 @@ const Qt = { ru: $s, en: ms, tr: At },
       "Geçiş reklamlarını ve bannerları kapatır. İsteğe bağlı ödüllü reklamlar kalır.",
     "shopDesc.starterPack": "Yalnızca bir kez: 320 kristal ve 3 geçiş bileti. Kristaller kuleleri güçlendirir.",
     "shopDesc.comfortBundle": "Otomatik toplama ve kalıcı ×2 hız. Ayrı almaktan daha ucuz.",
-    "shopDesc.progressPack": "220 kristal, 1 geçiş bileti ve 1 güçlü ödül jetonu.",
+    "shopDesc.progressPack": "260 kristal, 1 geçiş bileti ve 1 güçlü ödül jetonu.",
     "shopDesc.permX2": "Tekrar reklam olmadan ×2 hız.",
     "shopDesc.autoCollect": "Enerji küreleri kendiliğinden toplanır.",
     "shopDesc.adSkip": "3 ödüllü reklam geçişi.",
     "shopDesc.crystalsSmall": "Kule geliştirmeleri için 180 kristal.",
     "shopDesc.crystalsLarge": "Geliştirmeler için 560 kristal. Küçük keseden daha avantajlı.",
     "shopDesc.rewardBoost": "Bir jeton: sonraki bölüm kartı güçlü sürümde verilir.",
-    "shopDesc.chestBronze": "110 kristal ve 1 geçiş bileti.",
-    "shopDesc.chestSilver": "260 kristal ve 2 geçiş bileti.",
-    "shopDesc.chestGold": "460 kristal, 2 geçiş bileti ve 1 güçlü ödül jetonu.",
+    "shopDesc.chestBronze": "170 kristal ve 1 geçiş bileti.",
+    "shopDesc.chestSilver": "360 kristal ve 2 geçiş bileti.",
+    "shopDesc.chestGold": "500 kristal, 2 geçiş bileti ve 1 güçlü ödül jetonu.",
     place: "Yerleştir",
     cancelPlace: "İptal",
     recycleNow: "Kaldır",
@@ -1554,7 +1554,7 @@ function gs(a, e) {
 const Yt = [
     { id: "starterPack", yans: 29, crystals: 320, skips: 3, boosts: 0 },
     { id: "comfortBundle", yans: 49, crystals: 0, skips: 0, boosts: 0 },
-    { id: "progressPack", yans: 35, crystals: 220, skips: 1, boosts: 1 },
+    { id: "progressPack", yans: 35, crystals: 260, skips: 1, boosts: 1 },
     { id: "noAds", yans: 49, crystals: 0, skips: 0, boosts: 0 },
     { id: "permX2", yans: 39, crystals: 0, skips: 0, boosts: 0 },
     { id: "autoCollect", yans: 25, crystals: 0, skips: 0, boosts: 0 },
@@ -1562,9 +1562,9 @@ const Yt = [
     { id: "crystalsSmall", yans: 19, crystals: 180, skips: 0, boosts: 0 },
     { id: "crystalsLarge", yans: 49, crystals: 560, skips: 0, boosts: 0 },
     { id: "rewardBoost", yans: 9, crystals: 0, skips: 0, boosts: 1 },
-    { id: "chestBronze", yans: 19, crystals: 110, skips: 1, boosts: 0 },
-    { id: "chestSilver", yans: 39, crystals: 260, skips: 2, boosts: 0 },
-    { id: "chestGold", yans: 69, crystals: 460, skips: 2, boosts: 1 },
+    { id: "chestBronze", yans: 19, crystals: 170, skips: 1, boosts: 0 },
+    { id: "chestSilver", yans: 36, crystals: 360, skips: 2, boosts: 0 },
+    { id: "chestGold", yans: 59, crystals: 500, skips: 2, boosts: 1 },
   ],
   dt = {
     arena_bg:
@@ -2050,7 +2050,11 @@ function waveCount(a) {
 }
 function bossCount(a) {
   const e = Math.max(1, Math.floor(a || 1));
-  return e <= 2 ? 1 : e <= 4 ? 2 : e <= 8 ? 3 : Math.min(8, 3 + Math.floor((e - 8) / 4));
+  if (e <= 2) return 1;
+  if (e <= 4) return 2;
+  if (e <= 8) return 3;
+  if (e <= 40) return 3 + Math.floor((e - 8) / 2);
+  return 19 + Math.floor((e - 40) / 4);
 }
 function expectedProgress(a) {
   const e = Math.max(1, Math.floor(a || 1));
@@ -2149,15 +2153,16 @@ function Ie(a) {
       const drop = G.indexOf("regen");
       drop >= 0 && G.splice(drop, 1);
     }
-    const W = o <= 1 ? 1 : Math.max(0.46, 1.02 / Math.sqrt(o)),
+    const pack = o <= 1 ? 1 : Math.min(3.5, 1.12 + Math.log2(o) * 0.46),
+      pressure = o <= 1 ? 1 : Math.max(0.38, 1.08 / Math.sqrt(o)),
       Y = e === 1 ? 12 : e === 2 ? 15 : e % 5 === 0 ? 19 : e < 6 ? 16 : 18,
       j = e >= 5 && e % 5 === 0 && m === o - 1,
-      F = Math.max(e === 1 ? 820 : 980, g.dps * Y * (j ? 1.28 : 1)),
-      firstWave = o === 1 ? n : e <= 4 ? Math.max(2, n - 1) : 2,
+      F = Math.max(e === 1 ? 820 : 360, (g.dps * Y * pack * (j ? 1.28 : 1)) / o),
+      firstWave = o === 1 ? n : 2,
       wave =
         o === 1 || m === o - 1
           ? n
-          : Math.min(n, firstWave + Math.floor((m * (n - firstWave + 1)) / o));
+          : Math.min(n, firstWave + Math.floor((m * Math.max(1, n - firstWave)) / Math.max(1, o - 1)));
     l.push({
       key: e + "-" + m,
       sprite: k.sprite,
@@ -2165,7 +2170,7 @@ function Ie(a) {
       traits: G,
       color: ba(e * 137.508 + m * 113 + s() * 40, 0.9, 0.6),
       size: Math.round(k.size * (0.92 + s() * 0.2) * 100) / 100,
-      hp: Math.round(F * k.hp * W),
+      hp: Math.round(F * k.hp),
       speed: k.speed * (j ? 0.86 : 1) * (e <= 2 ? 0.96 : 1),
       lane: e === 1 ? 2 : d[m % d.length],
       wave,
@@ -2173,20 +2178,21 @@ function Ie(a) {
       syllables: ga((e - 1) * 3 + m),
       super: j,
       threat:
-        e === 1 ? 0.92 : e === 2 ? 1.08 : Math.min(1.72, 1.12 + 0.016 * (e - 2)),
-      shotDamage: Math.round((e <= 2 ? 16 : 20) * (e === 1 ? 0.85 : 1)),
+        (e === 1 ? 0.92 : e === 2 ? 1.08 : Math.min(1.72, 1.12 + 0.016 * (e - 2))) * pressure,
+      shotDamage: Math.round((e <= 2 ? 16 : 20) * (e === 1 ? 0.85 : 1) * pressure),
       shotCd:
         (e <= 2 ? 3.2 : Math.max(1.9, 2.8 - e * 0.012)) * (k.rangedCdMul || 1),
       abilityCd: e <= 2 ? 7.2 : Math.max(4.8, 6.8 - e * 0.02),
       regen: e <= 2 ? 0.004 : Math.min(0.01, 0.005 + e * 0.00006),
-      drain: e <= 2 ? 12 : Math.min(36, 16 + e),
+      drain: Math.max(6, Math.round((e <= 2 ? 12 : Math.min(36, 16 + e)) * pressure)),
       expectedTier: g.tier,
     });
   }
   const slot = {};
   for (const boss of l) {
     const nSlot = slot[boss.wave] || 0;
-    ((boss.spawnAt = (e === 1 ? 4 : 3.6) + nSlot * 4.4), (slot[boss.wave] = nSlot + 1));
+    const gap = o <= 4 ? 4.4 : Math.max(2.4, 5.2 - Math.log2(o) * 0.35);
+    ((boss.spawnAt = (e === 1 ? 4 : 3.2) + nSlot * gap), (slot[boss.wave] = nSlot + 1));
   }
   const h = {
     level: e,
@@ -2578,7 +2584,7 @@ function Ha(a, e) {
         <button class="lc-close" aria-label="${ve(["Закрыть", "Close", "Kapat"])}">×</button>
       </div>
       <div class="lc-label">${w("bosses")}: <b>${S.bosses.length}</b> <small>— ${w("finalWave")}</small></div>
-      <div class="lc-bosses">
+      <div class="lc-bosses${S.bosses.length > 6 ? " many" : ""}">
         ${S.bosses
           .map(
             (j, me) => `
@@ -4570,17 +4576,17 @@ function B(a, e) {
     i = 0.8 + 0.3 * V(e, 0, 1.15);
   return { x: s, y: n, scale: i };
 }
-function playBounds() {
+function playBounds(tight = false) {
   const pts = [B(0, 0), B(1, 0), B(0, 1), B(1, 1)];
-  let minX = Ze - 78,
-    maxX = Ze + 78,
-    minY = Xe - 120,
-    maxY = Xe + 78;
+  let minX = Ze - (tight ? 58 : 78),
+    maxX = Ze + (tight ? 58 : 78),
+    minY = Xe - (tight ? 70 : 120),
+    maxY = Xe + (tight ? 48 : 78);
   for (const p of pts) {
-    ((minX = Math.min(minX, p.x - 8)),
-      (maxX = Math.max(maxX, p.x + 18)),
-      (minY = Math.min(minY, p.y - 28)),
-      (maxY = Math.max(maxY, p.y + 36)));
+    ((minX = Math.min(minX, p.x - (tight ? 4 : 8))),
+      (maxX = Math.max(maxX, p.x + (tight ? 6 : 18))),
+      (minY = Math.min(minY, p.y - (tight ? 2 : 28))),
+      (maxY = Math.max(maxY, p.y + (tight ? 4 : 36))));
   }
   return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
 }
@@ -4588,21 +4594,22 @@ function hudInsets() {
   const hud = document.querySelector("#hud");
   const hidden = !hud || hud.classList.contains("hidden");
   const portrait = window.innerHeight >= window.innerWidth;
-  let top = portrait ? 168 : 108,
-    bottom = portrait ? 64 : 52,
+  let top = portrait ? 168 : 8,
+    bottom = portrait ? 64 : 8,
     left = 8,
     right = 8;
   if (!hidden) {
     const topbar = hud.querySelector(".topbar");
     const cards = hud.querySelector(".cards");
     const bar = hud.querySelector(".bottombar");
-    if (topbar) top = Math.max(top, topbar.getBoundingClientRect().bottom + 6);
+    const pad = portrait ? 6 : 2;
+    if (topbar) top = Math.max(top, topbar.getBoundingClientRect().bottom + pad);
     if (cards && getComputedStyle(cards).display !== "none")
-      top = Math.max(top, cards.getBoundingClientRect().bottom + 6);
+      top = Math.max(top, cards.getBoundingClientRect().bottom + pad);
     if (bar && getComputedStyle(bar).display !== "none")
-      bottom = Math.max(bottom, window.innerHeight - bar.getBoundingClientRect().top + 6);
+      bottom = Math.max(bottom, window.innerHeight - bar.getBoundingClientRect().top + pad);
   }
-  top += 46;
+  if (portrait) top += 46;
   return { top, bottom, left, right };
 }
 function Ea(a, e) {
@@ -4708,14 +4715,21 @@ class Ga {
     const n = this.width / Math.max(1, this.height) < 1,
       i = Math.max(this.width / Be, this.height / Ce);
     if (compact && this.zoom <= 1.05) {
-      const b = playBounds(),
+      const portrait = this.height > this.width,
+        b = playBounds(!portrait),
         inset = hudInsets(),
         freeW = Math.max(80, this.width - inset.left - inset.right),
         freeH = Math.max(80, this.height - inset.top - inset.bottom);
       this.baseScale = Math.min(freeW / b.w, freeH / b.h);
+      if (!portrait) {
+        const cover = Math.max(this.width / Be, this.height / Ce);
+        const gridH = 384 * cover;
+        const gridW = 1101 * cover;
+        if (gridH <= freeH + 10 && gridW <= freeW + 10)
+          this.baseScale = Math.max(this.baseScale, cover);
+      }
       this.scale = this.baseScale * this.zoom;
       const left = inset.left + (freeW - b.w * this.scale) / 2,
-        portrait = this.height > this.width,
         top = portrait
           ? inset.top + Math.max(4, (freeH - b.h * this.scale) * 0.28)
           : inset.top + (freeH - b.h * this.scale) / 2;
