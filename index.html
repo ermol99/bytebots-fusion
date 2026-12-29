@@ -21,8 +21,13 @@
     <script>
       (function () {
         var host = location.hostname.toLowerCase();
-        // GitHub Pages is the static test host and does not provide the Yandex SDK.
-        if (host === "github.io" || host.slice(-10) === ".github.io") {
+        // GitHub Pages and local preview do not provide the Yandex SDK.
+        if (
+          host === "github.io" ||
+          host.slice(-10) === ".github.io" ||
+          host === "localhost" ||
+          host === "127.0.0.1"
+        ) {
           window.__yandexSdkReady = Promise.resolve();
           return;
         }
@@ -40,8 +45,8 @@
     </script>
     <title>Байт-Боты: Гибриды</title>
     <link rel="icon" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-DBht1scK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DogdqCi7.css">
+    <script type="module" crossorigin src="./assets/index-C0V5dA5J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CbjfJG2L.css">
   </head>
   <body>
     <div id="app"></div>
