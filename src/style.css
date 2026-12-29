@@ -1391,7 +1391,11 @@ body.has-yandex-banner .map-nav {
   border-radius: 0;
   background: #0c1028cc;
   color: var(--muted);
-  padding: 7px 10px;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 18px;
+  line-height: 1;
   font-weight: 800;
   cursor: pointer;
 }
@@ -1930,8 +1934,10 @@ body.has-yandex-banner .map-nav {
     font-size: 13px;
   }
   .map-langs button {
-    padding: 4px 8px;
-    font-size: 12px;
+    min-width: 36px;
+    min-height: 32px;
+    padding: 3px 6px;
+    font-size: 16px;
   }
   .map-node {
     width: 76px;
