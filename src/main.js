@@ -291,7 +291,7 @@ const Vt = {
     bonusShield: "Держит линию и отражает урон",
     bonusFrost: "Морозный взрыв сильно замедляет",
     bonusTesla: "Молния прыгает по целям",
-    bonusAura: "Аура ускоряет и усиливает соседей",
+    bonusAura: "Немного ускоряет соседние башни, не больше чем на 25%",
   },
   ms = {
     "unit.crystal": "Crystal Miner",
@@ -361,7 +361,7 @@ const Vt = {
     bonusShield: "Holds the lane and reflects damage",
     bonusFrost: "Frost burst heavily slows",
     bonusTesla: "Lightning jumps between targets",
-    bonusAura: "Aura speeds up and boosts neighbors",
+    bonusAura: "Slightly speeds nearby towers, up to 25%",
   },
   At = {
     "unit.crystal": "Kristal Madenci",
@@ -391,7 +391,7 @@ const Vt = {
     bonusShield: "Hattı tutar ve hasarı yansıtır",
     bonusFrost: "Don patlaması çok yavaşlatır",
     bonusTesla: "Şimşek hedefler arasında zıplar",
-    bonusAura: "Aura komşuları hızlandırır ve güçlendirir",
+    bonusAura: "Yakındaki kuleleri en fazla %25 hızlandırır",
   };
 for (const [a, e] of Object.entries(ms))
   a.startsWith("unit.hyb_") && !At[a] && (At[a] = e);
@@ -587,7 +587,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     "fuseProp.knock": "Отброс",
     "fuseProp.guard": "Защита",
     "fuseProp.energy": "Энергия",
-    "fuseProp.aura": "Аура",
+    "fuseProp.aura": "Свой темп",
+    rareFieldBonus: "Редкий бонус всем башням",
+    rareFieldHint: "Примерно раз в 25 слияний. Сумма по полю ограничена.",
     "fuseProp.crit": "Крит",
     progressRewards: "Награды уровней",
     "card.critChance": "Шанс крита",
@@ -802,7 +804,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     "fuseProp.knock": "Knockback",
     "fuseProp.guard": "Guard",
     "fuseProp.energy": "Energy",
-    "fuseProp.aura": "Aura",
+    "fuseProp.aura": "Own tempo",
+    rareFieldBonus: "Rare bonus for every tower",
+    rareFieldHint: "About once every 25 fusions. The field total is capped.",
     "fuseProp.crit": "Crit",
     progressRewards: "Level rewards",
     "card.critChance": "Crit chance",
@@ -1017,7 +1021,9 @@ const Qt = { ru: $s, en: ms, tr: At },
     "fuseProp.knock": "Geri itme",
     "fuseProp.guard": "Koruma",
     "fuseProp.energy": "Enerji",
-    "fuseProp.aura": "Aura",
+    "fuseProp.aura": "Kendi temposu",
+    rareFieldBonus: "Tüm kulelere nadir bonus",
+    rareFieldHint: "Yaklaşık her 25 füzyonda bir. Alan toplamı sınırlıdır.",
     "fuseProp.crit": "Kritik",
     progressRewards: "Bölüm ödülleri",
     "card.critChance": "Kritik şansı",
@@ -1398,7 +1404,20 @@ function nextFuseProp(a, e) {
 }
 function fuseBonusFor(a, e) {
   const t = nextFuseProp(a, e);
-  return { prop: t, damage: 0.05, rate: 0.04, hp: 0.05 };
+  const cost = Math.max(50, x[e]?.cost || 50);
+  const tier = Math.max(1, a.tier || 1);
+  const scale = cost / 100 / (1 + (tier - 1) * 0.22);
+  return {
+    prop: t,
+    damage: Math.max(0.004, 0.035 * scale),
+    rate: Math.max(0.003, 0.025 * scale),
+    hp: Math.max(0.004, 0.03 * scale),
+  };
+}
+function fusionCost(unit, donorId) {
+  const base = x[donorId]?.cost || 50;
+  if (!unit || re(unit.id)) return base;
+  return base + Math.floor((unit.tier || 1) * 8);
 }
 function applyUnitSpec(a) {
   const e = x[a.id];
@@ -1413,28 +1432,30 @@ function applyUnitSpec(a) {
     h = traitStacks(a, "energy"),
     m = traitStacks(a, "aura"),
     v = traitStacks(a, "crit");
-  const k = 1 + (a.bonusDamage || 0) + s * 0.05;
-  const L = 1 + (a.bonusRate || 0);
-  const C = 1 + (a.bonusHp || 0) + d * 0.1;
+  const k = 1 + (a.bonusDamage || 0) + Math.min(4, s) * 0.03;
+  const L = Math.min(1.8, 1 + (a.bonusRate || 0) + Math.min(3, m) * 0.04);
+  const C = 1 + Math.min(0.8, a.bonusHp || 0) + Math.min(3, d) * 0.05;
   a.spec = {
     ...e,
     damage: e.damage * k,
     fireRate: Math.max(0.12, (e.fireRate || 1) / L),
     hp: Math.round(e.hp * C),
     range: e.range * (1 + Math.min(0.9, Math.max(0, t - 1) * 0.02)),
-    chain: e.chain + r,
+    chain: e.chain + Math.min(3, r),
     pierce: e.pierce || s > 0,
     splash: e.splash || i > 0,
-    splashRadius: 70 + i * 14,
-    slow: Math.max(e.slow || 0, n ? Math.min(0.78, 0.16 + n * 0.07) : 0),
-    slowTime: Math.max(e.slowTime || 0, n ? 1.05 + n * 0.22 : 0),
-    freeze: Math.max(e.freeze || 0, o ? 0.38 + o * 0.12 : 0),
-    knockback: (e.knockback || 0) + l * 12,
+    splashRadius: e.splash ? 70 : 46,
+    laneBound: !e.splash && !e.chain && (i > 0 || r > 0),
+    slow: Math.max(e.slow || 0, n ? Math.min(0.72, 0.16 + Math.min(5, n) * 0.06) : 0),
+    slowTime: Math.max(e.slowTime || 0, n ? 1.05 + Math.min(5, n) * 0.16 : 0),
+    freeze: Math.max(e.freeze || 0, o ? Math.min(0.7, 0.34 + Math.min(4, o) * 0.07) : 0),
+    knockback: (e.knockback || 0) + Math.min(4, l) * 10,
     blocks: e.blocks || d > 0,
-    genInterval: e.genInterval || (h ? Math.max(3.4, 7.4 - h * 0.3) : 0),
-    genAmount: (e.genAmount || 0) + (h ? 8 + h * 4 : 0),
-    auraSpeed: (e.auraSpeed || 0) + m * 0.1,
-    critBonus: v * 0.06,
+    genInterval: e.genInterval || (h ? Math.max(4.6, 7.4 - Math.min(3, h) * 0.2) : 0),
+    genAmount: Math.min(48, (e.genAmount || 0) + (h ? 4 + Math.min(3, h) * 2 : 0)),
+    auraSpeed: e.auraSpeed || 0,
+    auraDamage: Math.min(0.15, e.auraDamage || 0),
+    critBonus: Math.min(0.15, v * 0.03),
   };
   return a.spec;
 }
@@ -2519,7 +2540,16 @@ function Ha(a, e) {
         <div class="map-tools">
           <div class="map-crystals">💎 ${t.crystals}</div>
           <div class="map-langs" role="group" aria-label="${w("language")}">
-            ${["ru", "en", "tr"].map((b) => `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}">${b.toUpperCase()}</button>`).join("")}
+            ${[
+              ["ru", "🇷🇺", "Русский"],
+              ["en", "🇬🇧", "English"],
+              ["tr", "🇹🇷", "Türkçe"],
+            ]
+              .map(
+                ([b, flag, name]) =>
+                  `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}" aria-label="${name}" title="${name}">${flag}</button>`,
+              )
+              .join("")}
           </div>
         </div>
       </header>
@@ -3043,6 +3073,8 @@ class Ra {
       (this.continueUsed = !1),
       (this.rewardKey = ""),
       (this.fusionCd = 0),
+      (this.fusionCount = 0),
+      (this.fieldBonus = { damage: 0, rate: 0 }),
       (this.passiveCd = 2.4),
       (this.crystalsEarned = 0),
       (this.runKills = 0),
@@ -3364,14 +3396,18 @@ class Ra {
       )
         continue;
       const i = unitSpec(n);
-      ((t += i.auraSpeed), (s += i.auraDamage));
+      ((t += i.auraSpeed || 0), (s += i.auraDamage || 0));
     }
-    return { speed: t, damage: s };
+    const field = this.fieldBonus || { damage: 0, rate: 0 };
+    return {
+      speed: Math.min(1.25, t) * (1 + Math.min(0.08, field.rate || 0)),
+      damage: Math.min(1.15, s) * (1 + Math.min(0.08, field.damage || 0)),
+    };
   }
   tryFire(e) {
     const t = unitSpec(e),
       s = K(e.lane, e.col),
-      n = this.auraMul(e).damage * (re(e.id) ? 1 : this.fx().fusion * (1 + 0.08 * Math.max(0, (e.tier || 1) - 1))),
+      n = this.auraMul(e).damage * (re(e.id) ? 1 : this.fx().fusion * (1 + 0.05 * Math.min(8, Math.max(0, (e.tier || 1) - 1)))),
       i = t.range * this.fx().range;
     if (
       t.melee ||
@@ -3428,6 +3464,7 @@ class Ra {
       );
     }
     if (t.chain > 0 && t.projectile === "none") {
+      this.chainLane = t.laneBound ? e.lane : null;
       const l = this.nearestEnemy(s.x, e.lane, i);
       return l
         ? (this.chainLightning(
@@ -3461,9 +3498,11 @@ class Ra {
         freeze: t.freeze,
         splash: t.splash || (t.projectile === "frost" && this.perks.cryoSplash),
         splashRadius: t.splashRadius || 70,
+        laneBound: !!t.laneBound,
         crit: o.crit,
       }),
       t.chain > 0 &&
+        ((this.chainLane = t.laneBound ? e.lane : null),
         this.chainLightning(
           e,
           r,
@@ -3471,7 +3510,7 @@ class Ra {
           t.chain + this.perks.chainPlus,
           t.slow,
           t.slowTime,
-        ),
+        )),
       (e.recoil = 1),
       t.projectile === "frost" ? this.audio.freeze() : this.audio.shoot(),
       !0
@@ -3608,7 +3647,7 @@ class Ra {
           for (const n of this.enemies)
             n.dead ||
               n.uid === s.uid ||
-              (Math.abs(n.lane - s.lane) <= 1 &&
+              ((t.laneBound ? n.lane === s.lane : Math.abs(n.lane - s.lane) <= 1) &&
                 Math.abs(n.x - s.x) < (t.splashRadius || 70) * Math.sqrt(this.fx().range) &&
                 (this.hurt(n, t.damage * 0.55, !1),
                 t.slow > 0 && this.applySlow(n, t.slow * 0.8, t.slowTime)));
@@ -3753,7 +3792,8 @@ class Ra {
     const n = x[this.selected];
     if (!this.unitUnlocked(this.selected))
       return (this.toast(u("lockedWave")), !1);
-    if (this.energy < n.cost) return (this.toast(u("needEnergy")), !1);
+    const fuseCost = s ? fusionCost(s, this.selected) : n.cost;
+    if (this.energy < fuseCost) return (this.toast(u("needEnergy")), !1);
     if (!s)
       return (
         (this.energy -= n.cost),
@@ -3771,8 +3811,8 @@ class Ra {
     const i = be(s.id, this.selected);
     if (!i) return (this.toast(u("occupied")), !1);
     if (this.fusionCd > 0) return (this.toast(u("fusionBusy")), !1);
-    this.energy -= n.cost;
-    const r = s.invested + n.cost;
+    this.energy -= fuseCost;
+    const r = s.invested + fuseCost;
     if (!re(s.id) && i === s.id) {
       const d = fuseBonusFor(s, this.selected);
       ((s.tier = (s.tier || 1) + 1),
@@ -3784,9 +3824,10 @@ class Ra {
         (s.invested = r),
         applyUnitSpec(s));
       const h = Math.round(
-        x[s.id].hp * this.fx().unitHp * (1 + (this.fx().fusion - 1) * 0.5) * (1 + (s.bonusHp || 0) + traitStacks(s, "guard") * 0.1),
+        x[s.id].hp * this.fx().unitHp * (1 + (this.fx().fusion - 1) * 0.5) * (1 + Math.min(0.8, s.bonusHp || 0) + Math.min(3, traitStacks(s, "guard")) * 0.05),
       );
-      ((s.maxHp = h), (s.hp = Math.min(h, s.hp + Math.round(h * 0.28))), (s.flash = 1));
+      ((s.maxHp = h), (s.hp = Math.min(h, s.hp + Math.min(36, Math.round(h * 0.12)))), (s.flash = 1));
+      this.noteFusion();
       ((this.fusionCd =
         (aa * this.perks.fusionMul) / (1 + (this.fx().fusion - 1) * 0.5)),
         (this.selected = null),
@@ -3820,9 +3861,9 @@ class Ra {
       x[o.id].hp *
         this.fx().unitHp *
         (1 + (this.fx().fusion - 1) * 0.5) *
-        (1 + (o.bonusHp || 0) + traitStacks(o, "guard") * 0.1),
+        (1 + Math.min(0.8, o.bonusHp || 0) + Math.min(3, traitStacks(o, "guard")) * 0.05),
     );
-    ((o.maxHp = h), (o.hp = h), (o.flash = 1),
+    ((o.maxHp = h), (o.hp = h), (o.flash = 1), this.noteFusion(),
       (this.fusionCd =
         (aa * this.perks.fusionMul) / (1 + (this.fx().fusion - 1) * 0.5)));
     const l = K(e, t);
@@ -3903,8 +3944,8 @@ class Ra {
     const t = be(e.id, this.selected);
     t
       ? ((this.hoverOk =
-          this.fusionCd <= 0 && this.energy >= x[this.selected].cost),
-        (this.hoverLabel = `${u("fusionReady")} → ${re(e.id) ? ee(t) : ee(e.id) + " · " + u("fuseTier") + " " + ((e.tier || 1) + 1)}`))
+          this.fusionCd <= 0 && this.energy >= fusionCost(e, this.selected)),
+        (this.hoverLabel = `${u("fusionReady")} → ${re(e.id) ? ee(t) : ee(e.id) + " · " + u("fuseTier") + " " + ((e.tier || 1) + 1)} · ${fusionCost(e, this.selected)}⚡`))
       : (this.hoverLabel = u("occupied"));
   }
   tryCollect(e, t) {
@@ -3938,7 +3979,17 @@ class Ra {
       bob: i,
     });
   }
+  noteFusion() {
+    this.fusionCount = (this.fusionCount || 0) + 1;
+    if (this.fusionCount % 25 !== 0) return;
+    const field = this.fieldBonus || { damage: 0, rate: 0 };
+    field.damage = Math.min(0.08, (field.damage || 0) + 0.02);
+    field.rate = Math.min(0.08, (field.rate || 0) + 0.02);
+    this.fieldBonus = field;
+    this.toast(`${u("rareFieldBonus")}. ${u("rareFieldHint")}`);
+  }
   chainLightning(e, t, s, n, i, r) {
+    this.chainLane = unitSpec(e).laneBound ? e.lane : null;
     const o = K(e.lane, e.col),
       l = [{ x: o.x, y: o.y - 10 }],
       d = new Set();
@@ -3959,6 +4010,7 @@ class Ra {
       n = 150 * Math.sqrt(this.fx().range);
     for (const i of this.enemies) {
       if (i.dead || t.has(i.uid) || Math.abs(i.lane - e.lane) > 1) continue;
+      if (this.chainLane != null && i.lane !== this.chainLane) continue;
       const r = Math.hypot(i.x - e.x, (i.lane - e.lane) * 70);
       r < n && ((n = r), (s = i));
     }
@@ -4144,6 +4196,7 @@ class Ra {
       i = s;
     for (const r of this.enemies) {
       if (r.dead || Math.abs(r.lane - t) > 1) continue;
+      if (this.chainLane != null && r.lane !== this.chainLane) continue;
       const o = Math.hypot(r.x - e, (r.lane - t) * 80);
       o < i && ((i = o), (n = r));
     }
@@ -7076,7 +7129,7 @@ function le() {
       { act: "chest", label: u("chest") + (e > 0 ? " (" + e + ")" : "") },
       { act: "rating", label: "🏆 " + H("rating"), gold: !0 },
       { act: y.mode === "yandex" && !y.isAuthorized() ? "login" : "nick", label: "👤 " + ht() },
-      { act: "settings", label: u("settings") },
+      { act: "settings", label: "⚙️ " + u("settings") },
     ];
   (f.endlessUnlocked && t.push({ act: "endless", label: u("endless") }),
     Ha(a, {
@@ -7498,9 +7551,9 @@ function Ya(a) {
   return a === "help"
     ? `<div class="modal help"><h2>${u("helpTitle")}</h2><p>${w("help")}</p><p>${u("helpBody")}</p><p>${u("helpControls")}</p><div class="help-grid"><div>⚡ ${u("energy")}</div><div>${u("coreHud")}</div><div>${u("fusionReady")}</div><div>${u("recycle")}</div></div><div class="row modal-actions"><button class="menubtn primary" data-act="replay">${u("replayTutorial")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`
     : `<div class="modal"><h2>${u("settings")}</h2><div class="row">
-    <button class="menubtn" data-lang="ru">Русский</button>
-    <button class="menubtn" data-lang="en">English</button>
-    <button class="menubtn" data-lang="tr">Türkçe</button>
+    <button class="menubtn" data-lang="ru">🇷🇺 Русский</button>
+    <button class="menubtn" data-lang="en">🇬🇧 English</button>
+    <button class="menubtn" data-lang="tr">🇹🇷 Türkçe</button>
     <button class="menubtn" data-act="mute">${f.muted ? u("muted") : u("unmuted")}</button>
     <button class="menubtn" data-act="replay">${u("replayTutorial")}</button>
     <button class="menubtn" data-close>${u("close")}</button>
