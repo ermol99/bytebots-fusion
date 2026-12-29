@@ -282,6 +282,10 @@ canvas#game {
   gap: 1.2%;
   padding: 0 1.2%;
 }
+.topbar-stats,
+.topbar-actions {
+  display: contents;
+}
 .logo {
   min-width: 16%;
   line-height: 1;
@@ -527,10 +531,26 @@ canvas#game {
 .panel,
 .modal {
   width: min(94%, 860px);
-  max-height: 86%;
+  max-height: min(86%, calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   overflow: auto;
   border-radius: 20px;
   padding: 18px;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.modal:has(.grid2) {
+  overflow: hidden;
+}
+.modal:has(.grid2) .grid2 {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  grid-auto-rows: max-content;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 .panel h1,
 .modal h2 {
@@ -573,15 +593,51 @@ canvas#game {
 .entry {
   min-height: 72px;
 }
+.entry.featured {
+  border-color: rgba(255, 209, 90, 0.55);
+  background: #ffd15a14;
+}
+.shop-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: #ffd15a33;
+  color: #ffe7a3;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
 .entry.locked {
   min-height: 52px;
 }
 .modal-actions {
-  position: sticky;
-  bottom: -18px;
+  position: static;
   margin-top: 10px;
-  padding: 10px 0 4px;
-  background: linear-gradient(180deg, #0c102800, #0c1028f5 36%);
+  padding: 10px 0 0;
+  background: transparent;
+  flex: 0 0 auto;
+}
+@media (max-height: 500px) {
+  .modal {
+    padding: 10px 12px 8px;
+    max-height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .modal p {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .grid2 {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 6px;
+  }
+  .entry {
+    min-height: 64px;
+    padding: 6px;
+  }
+  .modal-actions {
+    padding-top: 6px;
+  }
 }
 .entry b {
   display: block;
@@ -861,6 +917,7 @@ body.immersive #stage {
   .menubtn,
   .card {
     min-height: 44px;
+    touch-action: manipulation;
   }
   .iconbtn {
     width: 44px;
@@ -900,51 +957,131 @@ body.immersive #stage {
   }
 }
 @media (orientation: portrait) {
+  .topbar {
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 4px;
+    padding: 4px 6px;
+    min-height: 0;
+  }
+  .topbar-stats,
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+  }
+  .topbar-actions {
+    justify-content: flex-end;
+  }
+  .logo {
+    display: none;
+  }
   .logo span,
-  .stat small,
+  .stat small {
+    display: none;
+  }
+  .stat {
+    padding: 6px 8px;
+  }
   .wavebox {
+    min-width: 72px;
+    margin-left: auto;
+  }
+  .wavebox .label span:first-child {
     display: none;
   }
   .cards {
-    height: 72px;
+    top: calc(max(6px, env(safe-area-inset-top)) + 100px);
+    height: 78px;
   }
   .card {
     grid-template-columns: 1fr;
+    min-width: 78px;
+    width: 86px;
   }
   .card canvas {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     margin: 0 auto;
   }
   .card .meta b {
-    font-size: 9px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
   }
   .perks {
     grid-template-columns: 1fr;
   }
+  .toast {
+    inset: calc(max(6px, env(safe-area-inset-top)) + 186px) auto auto 50%;
+  }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  .phone-spin {
+    width: 112px;
+    height: 112px;
+  }
+  .rotate-card {
+    padding: 12px 14px 12px;
+  }
+  .rotate-card h2 {
+    font-size: 22px;
+  }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .topbar {
+    top: max(4px, env(safe-area-inset-top));
+    left: max(6px, env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
     min-height: 42px;
     height: 42px;
   }
   .cards {
-    top: 48px;
+    top: calc(max(4px, env(safe-area-inset-top)) + 46px);
+    left: max(6px, env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
     height: 56px;
   }
   .card .meta b {
     font-size: 10px;
+    white-space: normal;
+    line-height: 1.1;
   }
   .bottombar {
+    left: max(6px, env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
+    bottom: max(4px, env(safe-area-inset-bottom));
     height: 44px;
   }
   .guide {
-    bottom: 52px;
+    bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+  .fuse-strip,
+  .fuse-card {
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    max-width: min(380px, 72%);
+    max-height: 28%;
+    overflow: auto;
+    padding: 6px 8px;
   }
   .logo {
     min-width: 0;
   }
   .logo span {
+    display: none;
+  }
+  .toast {
+    inset: calc(max(4px, env(safe-area-inset-top)) + 112px) auto auto 50%;
+  }
+  .iconbtn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  .logo {
     display: none;
   }
 }
@@ -1153,6 +1290,25 @@ body,
   font-size: 13px;
   line-height: 1;
 }
+body.has-yandex-banner #stage {
+  padding-bottom: 56px;
+}
+body.has-yandex-banner .bottombar,
+body.has-yandex-banner .map-nav {
+  bottom: calc(56px + env(safe-area-inset-bottom));
+}
+@media (min-width: 921px) and (pointer: fine) {
+  body.has-yandex-banner #stage {
+    padding-bottom: 0;
+    padding-right: 160px;
+  }
+  body.has-yandex-banner .bottombar,
+  body.has-yandex-banner .map-nav,
+  body.has-yandex-banner .topbar,
+  body.has-yandex-banner .cards {
+    right: calc(160px + env(safe-area-inset-right));
+  }
+}
 @media (max-width: 920px), (pointer: coarse) {
   .iconbtn[data-act="speed"] {
     width: auto;
@@ -1190,7 +1346,7 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 22px 12px;
+  padding: max(14px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 12px max(22px, env(safe-area-inset-left));
   background: linear-gradient(180deg, #0a0c26f5, #0a0c26b8);
   border-bottom: 1px solid var(--line);
   z-index: 2;
@@ -1262,6 +1418,17 @@ body,
   position: relative;
   height: 100%;
   min-height: 180px;
+}
+@media (max-height: 500px) {
+  .map-track {
+    min-height: 0;
+  }
+  .map-ios {
+    display: none;
+  }
+  .map-nav {
+    flex: 0 0 auto;
+  }
 }
 .map-path {
   position: absolute;
@@ -1522,7 +1689,7 @@ body,
   flex-wrap: wrap;
   justify-content: center;
   gap: 7px;
-  padding: 10px 14px 12px;
+  padding: 10px max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   background: #0a0c24f5;
   border-top: 1px solid var(--line);
   z-index: 2;
@@ -1776,6 +1943,10 @@ body,
   }
   .map-controls {
     padding: 2px 8px;
+    flex: 0 0 auto;
+  }
+  .map-head {
+    flex: 0 0 auto;
   }
   .map-controls button {
     font-size: 11px;
@@ -1788,15 +1959,17 @@ body,
     text-overflow: ellipsis;
   }
   .map-nav {
-    padding: 5px 6px;
+    padding: 4px 6px max(4px, env(safe-area-inset-bottom));
     gap: 4px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow: visible;
     justify-content: flex-start;
+    flex: 0 0 auto;
   }
   .map-nav .menubtn {
-    padding: 5px 8px;
-    font-size: 11px;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 12px;
     white-space: nowrap;
     flex: 0 0 auto;
   }
@@ -1914,6 +2087,18 @@ body,
   font-size: 12px;
 }
 @media (max-width: 920px), (pointer: coarse) {
+  .modal {
+    width: min(96%, 860px);
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .modal:has(.grid2) p {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .modal:has(.grid2) .grid2 {
+    overflow: auto;
+  }
   .placebar {
     width: 100%;
     justify-content: flex-end;

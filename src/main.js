@@ -533,6 +533,8 @@ const Qt = { ru: $s, en: ms, tr: At },
     "up.crit": "Шанс крита",
     "shop.noAds": "Без рекламы",
     "shop.starterPack": "Стартовый набор",
+    "shop.comfortBundle": "Набор удобства",
+    "shop.progressPack": "Набор прогресса",
     "shop.permX2": "Постоянный ×2",
     "shop.autoCollect": "Автосбор энергии",
     "shop.adSkip": "Билеты пропуска",
@@ -545,16 +547,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Золотой сундук",
     "shopDesc.noAds":
       "Отключает межстраничную рекламу и баннеры. Реклама за вознаграждение остаётся по желанию.",
-    "shopDesc.starterPack": "80 кристаллов и 1 билет пропуска.",
+    "shopDesc.starterPack": "Один раз: 240 кристаллов и 3 билета пропуска. Лучший первый набор.",
+    "shopDesc.comfortBundle": "Автосбор энергии и постоянная скорость ×2. Дешевле, чем покупать по отдельности.",
+    "shopDesc.progressPack": "280 кристаллов, 2 билета пропуска и 1 жетон сильной награды.",
     "shopDesc.permX2": "Скорость ×2 без повторной рекламы.",
     "shopDesc.autoCollect": "Сферы энергии собираются сами.",
-    "shopDesc.adSkip": "3 пропуска rewarded-рекламы.",
-    "shopDesc.crystalsSmall": "120 кристаллов на апгрейды.",
-    "shopDesc.crystalsLarge": "450 кристаллов на апгрейды.",
+    "shopDesc.adSkip": "3 пропуска рекламы за вознаграждение.",
+    "shopDesc.crystalsSmall": "180 кристаллов на апгрейды.",
+    "shopDesc.crystalsLarge": "640 кристаллов на апгрейды. Выгоднее маленькой пачки.",
     "shopDesc.rewardBoost": "Один жетон: следующая карта уровня сразу в сильной версии.",
-    "shopDesc.chestBronze": "90 кристаллов. Сильнее бесплатного офлайн-сундука.",
-    "shopDesc.chestSilver": "220 кристаллов и 1 билет пропуска.",
-    "shopDesc.chestGold": "500 кристаллов и 2 билета пропуска.",
+    "shopDesc.chestBronze": "150 кристаллов. Удобный небольшой запас.",
+    "shopDesc.chestSilver": "320 кристаллов и 1 билет пропуска.",
+    "shopDesc.chestGold": "720 кристаллов и 3 билета пропуска.",
     place: "Поставить",
     cancelPlace: "Отмена",
     recycleNow: "Снять",
@@ -568,7 +572,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "×2 кристалла за рекламу",
     continueAd: "Продолжить за рекламу",
     coreShort: "ЯДРО",
-    shopChests: "Платные сундуки дают больше кристаллов, чем бесплатный офлайн-сундук.",
+    shopChests: "Покупки необязательны: игру можно пройти бесплатно. Наборы дают удобство и более быстрый прогресс, а бесплатный путь остаётся полным.",
     superBoss: "СУПЕР-БОСС",
     superBossHint: "Очень сильный враг. Победа даёт крупную награду.",
     superReward: "Супер-босс повержен",
@@ -744,6 +748,8 @@ const Qt = { ru: $s, en: ms, tr: At },
     "up.crit": "Crit chance",
     "shop.noAds": "No ads",
     "shop.starterPack": "Starter pack",
+    "shop.comfortBundle": "Comfort bundle",
+    "shop.progressPack": "Progress pack",
     "shop.permX2": "Permanent ×2",
     "shop.autoCollect": "Auto-collect energy",
     "shop.adSkip": "Ad-skip tickets",
@@ -756,16 +762,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Gold chest",
     "shopDesc.noAds":
       "Turns off interstitial ads and banners. Optional rewarded ads remain available.",
-    "shopDesc.starterPack": "80 crystals and 1 skip ticket.",
+    "shopDesc.starterPack": "Once only: 240 crystals and 3 skip tickets. The best first pack.",
+    "shopDesc.comfortBundle": "Auto-collect and permanent ×2 speed. Costs less than buying both separately.",
+    "shopDesc.progressPack": "280 crystals, 2 skip tickets, and 1 strong-reward token.",
     "shopDesc.permX2": "×2 speed without another ad.",
     "shopDesc.autoCollect": "Energy orbs collect themselves.",
     "shopDesc.adSkip": "3 rewarded-ad skips.",
-    "shopDesc.crystalsSmall": "120 crystals for upgrades.",
-    "shopDesc.crystalsLarge": "450 crystals for upgrades.",
+    "shopDesc.crystalsSmall": "180 crystals for upgrades.",
+    "shopDesc.crystalsLarge": "640 crystals for upgrades. Better value than the small pouch.",
     "shopDesc.rewardBoost": "One token: the next level card is granted in the strong version.",
-    "shopDesc.chestBronze": "90 crystals. Stronger than the free offline chest.",
-    "shopDesc.chestSilver": "220 crystals and 1 skip ticket.",
-    "shopDesc.chestGold": "500 crystals and 2 skip tickets.",
+    "shopDesc.chestBronze": "150 crystals. A small convenient reserve.",
+    "shopDesc.chestSilver": "320 crystals and 1 skip ticket.",
+    "shopDesc.chestGold": "720 crystals and 3 skip tickets.",
     place: "Place",
     cancelPlace: "Cancel",
     recycleNow: "Remove",
@@ -779,7 +787,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "×2 crystals with ad",
     continueAd: "Continue with ad",
     coreShort: "CORE",
-    shopChests: "Paid chests grant more crystals than the free offline chest.",
+    shopChests: "Purchases are optional: the game can be finished for free. Packs add comfort and faster progress, and the free path stays complete.",
     superBoss: "SUPER BOSS",
     superBossHint: "A very strong enemy. Victory grants a large reward.",
     superReward: "Super boss defeated",
@@ -955,6 +963,8 @@ const Qt = { ru: $s, en: ms, tr: At },
     "up.crit": "Kritik şansı",
     "shop.noAds": "Reklamsız",
     "shop.starterPack": "Başlangıç paketi",
+    "shop.comfortBundle": "Konfor paketi",
+    "shop.progressPack": "İlerleme paketi",
     "shop.permX2": "Kalıcı ×2",
     "shop.autoCollect": "Otomatik enerji",
     "shop.adSkip": "Reklam geçiş bileti",
@@ -967,16 +977,18 @@ const Qt = { ru: $s, en: ms, tr: At },
     "shop.chestGold": "Altın sandık",
     "shopDesc.noAds":
       "Geçiş reklamlarını ve bannerları kapatır. İsteğe bağlı ödüllü reklamlar kalır.",
-    "shopDesc.starterPack": "80 kristal ve 1 geçiş bileti.",
+    "shopDesc.starterPack": "Yalnızca bir kez: 240 kristal ve 3 geçiş bileti. En iyi ilk paket.",
+    "shopDesc.comfortBundle": "Otomatik toplama ve kalıcı ×2 hız. Ayrı almaktan daha ucuz.",
+    "shopDesc.progressPack": "280 kristal, 2 geçiş bileti ve 1 güçlü ödül jetonu.",
     "shopDesc.permX2": "Tekrar reklam olmadan ×2 hız.",
     "shopDesc.autoCollect": "Enerji küreleri kendiliğinden toplanır.",
     "shopDesc.adSkip": "3 ödüllü reklam geçişi.",
-    "shopDesc.crystalsSmall": "Geliştirmeler için 120 kristal.",
-    "shopDesc.crystalsLarge": "Geliştirmeler için 450 kristal.",
+    "shopDesc.crystalsSmall": "Geliştirmeler için 180 kristal.",
+    "shopDesc.crystalsLarge": "Geliştirmeler için 640 kristal. Küçük keseden daha avantajlı.",
     "shopDesc.rewardBoost": "Bir jeton: sonraki bölüm kartı güçlü sürümde verilir.",
-    "shopDesc.chestBronze": "90 kristal. Ücretsiz çevrimdışı sandıktan daha güçlü.",
-    "shopDesc.chestSilver": "220 kristal ve 1 geçiş bileti.",
-    "shopDesc.chestGold": "500 kristal ve 2 geçiş bileti.",
+    "shopDesc.chestBronze": "150 kristal. Küçük ve kullanışlı bir yedek.",
+    "shopDesc.chestSilver": "320 kristal ve 1 geçiş bileti.",
+    "shopDesc.chestGold": "720 kristal ve 3 geçiş bileti.",
     place: "Yerleştir",
     cancelPlace: "İptal",
     recycleNow: "Kaldır",
@@ -990,7 +1002,7 @@ const Qt = { ru: $s, en: ms, tr: At },
     doubleReward: "Reklamla ×2 kristal",
     continueAd: "Reklamla devam",
     coreShort: "ÇEKİRDEK",
-    shopChests: "Ücretli sandıklar ücretsiz çevrimdışı sandıktan daha fazla kristal verir.",
+    shopChests: "Satın almalar isteğe bağlıdır: oyun ücretsiz bitirilebilir. Paketler konfor ve daha hızlı ilerleme sağlar; ücretsiz yol tam kalır.",
     superBoss: "SÜPER PATRON",
     superBossHint: "Çok güçlü bir düşman. Zafer büyük ödül verir.",
     superReward: "Süper patron yenildi",
@@ -1540,17 +1552,19 @@ function gs(a, e) {
   );
 }
 const Yt = [
+    { id: "starterPack", yans: 29, crystals: 240 },
+    { id: "comfortBundle", yans: 49, crystals: 0 },
+    { id: "progressPack", yans: 39, crystals: 280 },
     { id: "noAds", yans: 49, crystals: 0 },
-    { id: "starterPack", yans: 29, crystals: 80 },
     { id: "permX2", yans: 39, crystals: 0 },
     { id: "autoCollect", yans: 25, crystals: 0 },
     { id: "adSkip", yans: 15, crystals: 0 },
-    { id: "crystalsSmall", yans: 19, crystals: 120 },
-    { id: "crystalsLarge", yans: 59, crystals: 450 },
+    { id: "crystalsSmall", yans: 19, crystals: 180 },
+    { id: "crystalsLarge", yans: 59, crystals: 640 },
     { id: "rewardBoost", yans: 9, crystals: 0 },
-    { id: "chestBronze", yans: 15, crystals: 90 },
-    { id: "chestSilver", yans: 29, crystals: 220 },
-    { id: "chestGold", yans: 55, crystals: 500 },
+    { id: "chestBronze", yans: 15, crystals: 150 },
+    { id: "chestSilver", yans: 29, crystals: 320 },
+    { id: "chestGold", yans: 55, crystals: 720 },
   ],
   dt = {
     arena_bg:
@@ -2144,15 +2158,22 @@ function Ie(a) {
       traits: G,
       color: ba(e * 137.508 + m * 113 + s() * 40, 0.9, 0.6),
       size: Math.round(k.size * (0.92 + s() * 0.2) * 100) / 100,
-      hp: Math.round(F * k.hp * W),
+      hp: Math.round(F * k.hp * W * (e >= 16 && e <= 26 ? 0.9 : 1)),
       speed: k.speed * (j ? 0.86 : 1) * (e <= 2 ? 0.96 : 1),
       lane: e === 1 ? 2 : d[m % d.length],
       wave,
       spawnAt: 4,
       syllables: ga((e - 1) * 3 + m),
       super: j,
-      threat: e === 1 ? 0.92 : e === 2 ? 1.08 : 1.16 + 0.035 * (e - 2),
-      shotDamage: Math.round((e <= 2 ? 22 : 26) * (g.unitHp / 220) * (e === 1 ? 0.85 : 1)),
+      threat:
+        (e === 1 ? 0.92 : e === 2 ? 1.08 : 1.16 + 0.035 * (e - 2)) *
+        (e >= 16 && e <= 26 ? 0.9 : 1),
+      shotDamage: Math.round(
+        (e <= 2 ? 22 : 26) *
+          (g.unitHp / 220) *
+          (e === 1 ? 0.85 : 1) *
+          (e >= 16 && e <= 26 ? 0.9 : 1),
+      ),
       shotCd:
         (e <= 2 ? 3.2 : Math.max(1.7, 2.7 - e * 0.035)) * (k.rangedCdMul || 1),
       abilityCd: e <= 2 ? 7.2 : Math.max(4.4, 6.6 - e * 0.07),
@@ -3888,8 +3909,9 @@ class Ra {
       : !1;
   }
   collectOrb(e) {
-    e.life <= 0 ||
-      ((this.energy += e.value),
+    e.got ||
+      ((e.got = !0),
+      (this.energy += e.value),
       (this.guideCollected = !0),
       (e.life = 0),
       this.float(e.x, e.y - 10, `+${e.value}`, "#ffe08a", 1),
@@ -3905,7 +3927,7 @@ class Ra {
       y: i - 16,
       vy: 36,
       value: s,
-      life: 10,
+      life: 12,
       bob: i,
     });
   }
@@ -4649,11 +4671,23 @@ class Ga {
     const n = this.width / Math.max(1, this.height) < 1,
       i = Math.max(this.width / Be, this.height / Ce),
       r = Math.min(this.width / Be, this.height / Ce);
-    ((this.baseScale = n ? r * 1.48 : i),
-      (this.scale = this.baseScale * this.zoom));
-    const o = (this.width - Be * this.scale) * 0.5,
-      l = (this.height - Ce * this.scale) * 0.5,
-      d = Math.max(0, (Be * this.scale - this.width) * 0.5 + (n ? 140 : 0)),
+    if (n) {
+      this.baseScale = (this.width - 10) / Rs;
+    } else this.baseScale = i;
+    this.scale = this.baseScale * this.zoom;
+    const o = (this.width - Be * this.scale) * 0.5;
+    let l = (this.height - Ce * this.scale) * 0.5;
+    if (n && this.zoom <= 1.05) {
+      const gridTopA = Bs,
+        gridBotA = (Ls + Bs) / (Mt + 1),
+        gridH = (gridBotA - gridTopA) * this.scale,
+        freeTop = Math.min(this.height * 0.3, 196),
+        freeBot = this.height - 72,
+        desiredGridTop =
+          freeTop + Math.max(12, Math.min(28, (freeBot - freeTop - gridH) * 0.18));
+      l = desiredGridTop - gridTopA * this.scale;
+    }
+    const d = Math.max(0, (Be * this.scale - this.width) * 0.5 + (n ? 140 : 0)),
       h = Math.max(0, (Ce * this.scale - this.height) * 0.5 + (n ? 80 : 0));
     ((this.pan.x = V(this.pan.x, -d, d)), (this.pan.y = V(this.pan.y, -h, h)));
     const m = this.zoom > 1.05 ? 0 : 1;
@@ -4670,13 +4704,13 @@ class Ga {
     const s = this.canvas.getBoundingClientRect(),
       n = this.screenToArena(e - s.left, t - s.top);
     let orb = null,
-      orbD = 28;
+      orbD = we() ? 56 : 40;
     for (const o of this.lastOrbHits) {
       const d = Math.hypot(n.x - o.ax, n.y - o.ay);
       d < orbD && ((orbD = d), (orb = o.uid));
     }
     const tile = this.tileAt(n.x, n.y);
-    if (orb != null && (!tile || orbD <= 18))
+    if (orb != null)
       return { tile, orb, unit: tile ? (this.lastBotAt.get(tile.lane + ":" + tile.col) ?? null) : null };
     if (tile) {
       const d = this.lastBotAt.get(tile.lane + ":" + tile.col) ?? null;
@@ -4846,7 +4880,7 @@ class Ga {
         return {
           uid: i.uid,
           ax: r.x,
-          ay: r.y - 26 + Math.sin(e.time * 5 + i.bob) * 5,
+          ay: r.y - 26 * r.scale + Math.sin(e.time * 5.2 + i.bob) * 5,
         };
       })));
   }
@@ -5571,7 +5605,7 @@ class Ga {
         (e.strokeStyle = "#ffffff"),
         (e.lineWidth = 2),
         e.beginPath(),
-        e.arc(o, l, 13 * r, 0, Math.PI * 2),
+        e.arc(o, l, (we() ? 16 : 13) * r, 0, Math.PI * 2),
         e.fill(),
         e.stroke(),
         (e.fillStyle = "#1a1230"),
@@ -5814,6 +5848,7 @@ const It = "bytebots-cyber-fusion-v1",
     levelRewards: {},
     rewardBoosts: 0,
     victoryDoubled: {},
+    starterPackBought: !1,
   };
 function Na() {
   try {
@@ -5903,6 +5938,7 @@ function Cs(a) {
       a.victoryDoubled && typeof a.victoryDoubled == "object"
         ? a.victoryDoubled
         : {},
+    starterPackBought: !!a.starterPackBought,
   };
 }
 const Ia = 480 * 60 * 1e3,
@@ -5925,8 +5961,10 @@ const ze = {
     chestBronze: "chest_bronze",
     chestSilver: "chest_silver",
     chestGold: "chest_gold",
+    comfortBundle: "comfort_bundle",
+    progressPack: "progress_pack",
   },
-  ja = new Set(["noAds", "permX2", "autoCollect"]);
+  ja = new Set(["noAds", "permX2", "autoCollect", "comfortBundle"]);
 function bt(a) {
   return ja.has(a);
 }
@@ -6241,7 +6279,14 @@ class Wa {
       e
         ? await this.sdk?.adv.showBannerAdv?.()
         : await this.sdk?.adv.hideBannerAdv?.();
-    } catch {}
+      const t = await this.sdk?.adv.getBannerAdvStatus?.();
+      document.body.classList.toggle(
+        "has-yandex-banner",
+        !!e && !!t?.stickyAdvIsShowing,
+      );
+    } catch {
+      document.body.classList.remove("has-yandex-banner");
+    }
   }
   serial(e) {
     const t = this.purchaseChain.then(e, e);
@@ -6279,7 +6324,9 @@ class Wa {
           (bt(e) &&
             ((e === "noAds" && t.noAds) ||
               (e === "permX2" && t.permX2) ||
-              (e === "autoCollect" && t.autoCollect))) ||
+              (e === "autoCollect" && t.autoCollect) ||
+              (e === "comfortBundle" && t.autoCollect && t.permX2))) ||
+          (e === "starterPack" && t.starterPackBought) ||
           this.cloudBlocked ||
           !this.player)
       )
@@ -6350,6 +6397,12 @@ class Wa {
     } finally {
       this.frozen || this.adHandler?.(!1);
     }
+  }
+  openPromo() {
+    try {
+      const e = this.sdk?.environment?.referrer;
+      e?.type === "promo" && fe("shop");
+    } catch {}
   }
   hasBoards() {
     return !!this.leaderboards;
@@ -6546,7 +6599,12 @@ async function qa() {
     }),
     Ae(),
     y.mode === "yandex" &&
-      (y.setBanner(!f.noAds), y.submitBoards(f.bestScore, f.bestWave, We(f))),
+      (y.setBanner(!f.noAds),
+      y.submitBoards(f.bestScore, f.bestWave, We(f)),
+      y.openPromo()),
+    window.addEventListener("resize", () => {
+      y.mode === "yandex" && !f.noAds && y.setBanner(!0);
+    }),
     requestAnimationFrame(Ns),
     Promise.race([ha(), new Promise((a) => window.setTimeout(a, 5e3))]).then(
       () => {
@@ -6702,7 +6760,7 @@ function Va() {
       const d = $.pick(o.clientX, o.clientY);
       ((c.tileTapLock = !1),
         c.setHoverTile(d.tile),
-        d.orb != null && !c.selected && c.collectOrbUid(d.orb));
+        d.orb != null && ((X.orbTap = !0), c.collectOrbUid(d.orb)));
     }),
     Q.addEventListener("pointerup", (o) => Qa(o)),
     Q.addEventListener("pointercancel", () => {
@@ -6778,14 +6836,19 @@ function Qa(a) {
     return;
   }
   const t = $.pick(a.clientX, a.clientY);
+  if (e?.orbTap || t.orb != null) {
+    (t.orb != null && c.collectOrbUid(t.orb),
+      c.pointerUp(),
+      Wt(),
+      (A = !0));
+    return;
+  }
   (c.setHoverTile(t.tile),
     c.selected
       ? (t.tile && c.tapHovered(), c.pointerUp())
-      : t.orb != null
-        ? c.collectOrbUid(t.orb)
-        : t.unit != null
-          ? (c.inspect(t.unit), Qs(a.clientX, a.clientY, t.unit))
-          : (c.inspect(null), Wt()),
+      : t.unit != null
+        ? (c.inspect(t.unit), a.pointerType !== "touch" && Qs(a.clientX, a.clientY, t.unit))
+        : (c.inspect(null), Wt()),
     (A = !0));
 }
 function hs(a) {
@@ -7041,19 +7104,24 @@ function Is() {
     t = Math.min(100, (c.wave / e) * 100);
   a.innerHTML = `
     <div class="topbar">
-      <div class="logo"><b>${M(u("title"))}</b><span>${M(u("subtitle").toUpperCase())}</span></div>
-      <div class="stat" data-tip="${u("tipEnergy")}">⚡ <span id="energyVal">${Math.floor(c.energy)}</span><small>${u("energy")}</small></div>
-      <div class="stat" data-tip="${u("tipCrystals")}">💎 <span>${f.crystals}</span></div>
-      <div class="wavebox" data-tip="${u("tipWave")}">
-        <div class="label"><span>${c.endless ? u("wave") : w("level") + " " + c.level + " · " + u("wave")}</span><span>${c.wave}/${c.endless ? "∞" : e}</span></div>
-        <div class="bar"><i style="width:${t}%"></i></div>
+      <div class="topbar-stats">
+        <div class="logo"><b>${M(u("title"))}</b><span>${M(u("subtitle").toUpperCase())}</span></div>
+        <div class="stat" data-tip="${u("tipEnergy")}">⚡ <span id="energyVal">${Math.floor(c.energy)}</span><small>${u("energy")}</small></div>
+        <div class="stat" data-tip="${u("tipCrystals")}">💎 <span>${f.crystals}</span></div>
+        <div class="wavebox" data-tip="${u("tipWave")}">
+          <div class="label"><span>${c.endless ? u("wave") : w("level") + " " + c.level + " · " + u("wave")}</span><span>${c.wave}/${c.endless ? "∞" : e}</span></div>
+          <div class="bar"><i style="width:${t}%"></i></div>
+        </div>
       </div>
-      <button class="iconbtn" data-act="speed" data-tip="${M(ps() ? H("speedAd") : H("speed"))}">${c.speed > 1 ? "×2" : ps() ? "×1 ▶" : "×1"}</button>
-      <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted ? "🔇" : "🔊"}</button>
-      ${we() ? "" : `<button class="iconbtn" data-act="rating" data-tip="${M(H("rating"))}">🏆</button><button class="iconbtn" data-act="help" data-tip="${u("tipHelp")}">?</button>`}
-      <button class="iconbtn" data-act="pause" data-tip="${u("tipPause")}">❚❚</button>
-      <button class="iconbtn zoombtn${$.isZoomed() ? "" : " hidden"}" id="zoomReset" data-act="resetZoom" data-tip="${M(H("resetZoom"))}">🔍 1×</button>
-      ${we() && !document.fullscreenElement && !Zs() ? `<button class="iconbtn fsbtn" data-act="fullscreen" data-tip="${u("tipFullscreen")}">⛶</button>` : ""}
+      <div class="topbar-actions">
+        <button class="iconbtn" data-act="speed" data-tip="${M(ps() ? H("speedAd") : H("speed"))}">${c.speed > 1 ? "×2" : ps() ? "×1 ▶" : "×1"}</button>
+        <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted ? "🔇" : "🔊"}</button>
+        <button class="iconbtn" data-act="help" data-tip="${u("tipHelp")}">?</button>
+        ${we() ? "" : `<button class="iconbtn" data-act="rating" data-tip="${M(H("rating"))}">🏆</button>`}
+        <button class="iconbtn" data-act="pause" data-tip="${u("tipPause")}">❚❚</button>
+        <button class="iconbtn zoombtn${$.isZoomed() ? "" : " hidden"}" id="zoomReset" data-act="resetZoom" data-tip="${M(H("resetZoom"))}">🔍 1×</button>
+        ${we() && !document.fullscreenElement && !Zs() && !yandexFullscreenOn() ? `<button class="iconbtn fsbtn" data-act="fullscreen" data-tip="${u("tipFullscreen")}">⛶</button>` : ""}
+      </div>
     </div>
     <div class="cards" id="cards"></div>
     <div class="bottombar">
@@ -7162,8 +7230,10 @@ function Za(a) {
             : a === "fullscreen"
               ? (pt()
                   ? fe("iosFs")
-                  : document.fullscreenElement
-                    ? document.exitFullscreen?.()
+                  : document.fullscreenElement || yandexFullscreenOn()
+                    ? (y.mode === "yandex"
+                        ? y.sdk?.screen?.fullscreen?.exit?.()
+                        : document.exitFullscreen?.())
                     : Xs(),
                 (A = !0))
               : a === "speed"
@@ -7325,8 +7395,10 @@ function Ya(a) {
         const i =
           (n.id === "noAds" && f.noAds) ||
           (n.id === "permX2" && f.permX2) ||
-          (n.id === "autoCollect" && f.autoCollect);
-        let r = `${n.yans} Yan`;
+          (n.id === "autoCollect" && f.autoCollect) ||
+          (n.id === "comfortBundle" && f.autoCollect && f.permX2) ||
+          (n.id === "starterPack" && f.starterPackBought);
+        let r = `${n.yans} YAN`;
         if (e) {
           const o = y.product(n.id);
           let l = "";
@@ -7335,9 +7407,17 @@ function Ya(a) {
           } catch {}
           const d = o.priceCurrencyCode || "",
             h = o.price || `${o.priceValue || ""} ${d}`;
-          r = `${M(h)}${l ? ` <img class="currency-icon" src="${M(l)}" alt="${M(d)}" />` : ""}`;
+          r = `${M(h)}${l ? ` <img class="currency-icon" src="${M(l)}" alt="${M(d)}" />` : d && !String(h).includes(d) ? ` ${M(d)}` : ""}`;
         }
-        return `<div class="entry"><b>${sa(n.id)}</b><small>${u(`shopDesc.${n.id}`)}</small><div class="row"><button class="menubtn" data-shop="${n.id}" ${i || et ? "disabled" : ""}>${i ? u("owned") : r}</button></div></div>`;
+        const tag =
+          n.id === "starterPack"
+            ? `<em class="shop-tag">${f.lang === "en" ? "Best first buy" : f.lang === "tr" ? "İlk alım" : "Лучший первый набор"}</em>`
+            : n.id === "comfortBundle"
+              ? `<em class="shop-tag">${f.lang === "en" ? "Convenience" : f.lang === "tr" ? "Konfor" : "Удобство"}</em>`
+              : n.id === "progressPack"
+                ? `<em class="shop-tag">${f.lang === "en" ? "Faster progress" : f.lang === "tr" ? "Daha hızlı ilerleme" : "Быстрее прогресс"}</em>`
+                : "";
+        return `<div class="entry${n.id === "starterPack" || n.id === "comfortBundle" || n.id === "progressPack" ? " featured" : ""}">${tag}<b>${sa(n.id)}</b><small>${u(`shopDesc.${n.id}`)}</small><div class="row"><button class="menubtn" data-shop="${n.id}" ${i || et ? "disabled" : ""}>${i ? u("owned") : r}</button></div></div>`;
       })
       .join(
         "",
@@ -7467,8 +7547,12 @@ function Lt() {
     y.gameplayStop(),
     (A = !0),
     le(),
-    f.noAds || y.showInterstitial());
+    f.noAds ||
+      ((f.mapLevel ?? 1) > 3 &&
+        Date.now() - xtInterstitial > 180000 &&
+        ((xtInterstitial = Date.now()), y.showInterstitial())));
 }
+let xtInterstitial = 0;
 async function $a() {
   ((await ut()) && c.rerollPerks(), (A = !0));
 }
@@ -7522,15 +7606,23 @@ function sn(a, e) {
   (a === "noAds" && (f.noAds = !0),
     a === "permX2" && ((f.permX2 = !0), (f.speedX2Unlocked = !0)),
     a === "autoCollect" && (f.autoCollect = !0),
+    a === "comfortBundle" &&
+      ((f.autoCollect = !0), (f.permX2 = !0), (f.speedX2Unlocked = !0)),
     e &&
-      (a === "starterPack" && ((f.crystals += 80), (f.adSkip += 1)),
+      (a === "starterPack" &&
+        !f.starterPackBought &&
+        ((f.crystals += 240), (f.adSkip += 3), (f.starterPackBought = !0)),
+      a === "progressPack" &&
+        ((f.crystals += 280),
+        (f.adSkip += 2),
+        (f.rewardBoosts = (f.rewardBoosts || 0) + 1)),
       a === "adSkip" && (f.adSkip += 3),
-      a === "crystalsSmall" && (f.crystals += 120),
-      a === "crystalsLarge" && (f.crystals += 450),
+      a === "crystalsSmall" && (f.crystals += 180),
+      a === "crystalsLarge" && (f.crystals += 640),
       a === "rewardBoost" && (f.rewardBoosts = (f.rewardBoosts || 0) + 1),
-      a === "chestBronze" && (f.crystals += 90),
-      a === "chestSilver" && ((f.crystals += 220), (f.adSkip += 1)),
-      a === "chestGold" && ((f.crystals += 500), (f.adSkip += 2))));
+      a === "chestBronze" && (f.crystals += 150),
+      a === "chestSilver" && ((f.crystals += 320), (f.adSkip += 1)),
+      a === "chestGold" && ((f.crystals += 720), (f.adSkip += 3))));
 }
 function Us(a) {
   const e = Ut(f);
@@ -7751,6 +7843,13 @@ function pt() {
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
         !Zs();
 }
+function yandexFullscreenOn() {
+  try {
+    return y.sdk?.screen?.fullscreen?.status === "on";
+  } catch {
+    return !1;
+  }
+}
 function Xs() {
   if (pt()) {
     (window.scrollTo(0, 1),
@@ -7759,17 +7858,25 @@ function Xs() {
       Ue());
     return;
   }
-  const a = document.documentElement;
-  try {
-    const e = a.requestFullscreen
-      ? a.requestFullscreen({ navigationUI: "hide" })
-      : (a.webkitRequestFullscreen?.() ?? a.webkitRequestFullScreen?.());
-    e && typeof e.catch == "function" && e.catch(() => {});
-  } catch {}
-  try {
-    const e = screen.orientation?.lock?.("landscape");
-    e && typeof e.catch == "function" && e.catch(() => {});
-  } catch {}
+  if (y.mode === "yandex" && y.sdk?.screen?.fullscreen?.request) {
+    try {
+      const e = y.sdk.screen.fullscreen.request();
+      e && typeof e.catch == "function" && e.catch(() => {});
+    } catch {}
+  } else {
+    const a = document.documentElement;
+    try {
+      const e = a.requestFullscreen
+        ? a.requestFullscreen({ navigationUI: "hide" })
+        : (a.webkitRequestFullscreen?.() ?? a.webkitRequestFullScreen?.());
+      e && typeof e.catch == "function" && e.catch(() => {});
+    } catch {}
+  }
+  if (!zs)
+    try {
+      const e = screen.orientation?.lock?.("landscape");
+      e && typeof e.catch == "function" && e.catch(() => {});
+    } catch {}
   (window.scrollTo(0, 1),
     document.documentElement.classList.add("immersive"),
     document.body.classList.add("immersive"),
