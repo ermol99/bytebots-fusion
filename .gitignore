@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-playgama/
+playgama-public/
+bytebots-playgama.zip
 .DS_Store
 playwright-report/
 test-results/

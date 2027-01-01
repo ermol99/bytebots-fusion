@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build && node scripts/copy-build.mjs",
+    "build:playgama": "node scripts/build-playgama.mjs",
     "preview": "vite preview --host"
   },
   "devDependencies": {
     "playwright": "^1.57.0",
     "prettier": "^3.7.4",
     "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "@playgama/bridge": "^2.5.4"
   }
 }

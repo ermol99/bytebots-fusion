@@ -1,3 +1,4 @@
+import { PlaygamaPlatform } from "./platform-playgama.js";
 import "./style.css";
 var Js = Object.defineProperty;
 var Ks = (a, e, t) =>
@@ -6022,6 +6023,7 @@ function Cs(a) {
     mapLevel: n,
     mapStars: i,
     lang: r,
+    langManual: !!a.langManual,
     discovered: Array.isArray(a.discovered) ? a.discovered : [],
     crystals: Math.max(0, Math.floor(Number(a.crystals) || 0)),
     lastChestAt: Number(a.lastChestAt) || Date.now(),
@@ -6045,6 +6047,7 @@ function Cs(a) {
     levelRewards:
       a.levelRewards && typeof a.levelRewards == "object" ? a.levelRewards : {},
     rewardBoosts: Math.max(0, Math.floor(Number(a.rewardBoosts) || 0)),
+    langManual: !!a.langManual,
     victoryDoubled:
       a.victoryDoubled && typeof a.victoryDoubled == "object"
         ? a.victoryDoubled
@@ -6096,6 +6099,11 @@ const cs = (a) => new Promise((e) => window.setTimeout(e, a));
 class Wa {
   constructor() {
     p(this, "mode", "local");
+    p(this, "usesCatalog", !1);
+    p(this, "usesCloudBoards", !1);
+    p(this, "usesPlatformAuth", !1);
+    p(this, "usesBanner", !1);
+    p(this, "rewardedAvailable", !0);
     p(this, "langHint");
     p(this, "platformPaused", !1);
     p(this, "sdk", null);
@@ -6144,6 +6152,10 @@ class Wa {
       return;
     }
     this.mode = "yandex";
+    ((this.usesCatalog = !0),
+      (this.usesCloudBoards = !0),
+      (this.usesPlatformAuth = !0),
+      (this.usesBanner = !0));
     try {
       this.sdk = await se(window.YaGames.init(), 15e3);
     } catch {
@@ -6600,7 +6612,7 @@ class Wa {
     for (const t of this.pauseHandlers) t(e);
   }
 }
-const y = new Wa(),
+const y = __PLAYGAMA__ ? new PlaygamaPlatform() : new Wa(),
   Z = new Ma();
 let f,
   c,
@@ -6638,9 +6650,15 @@ function Es() {
 }
 const tt = document.querySelector("#app");
 async function qa() {
-  if (
-    (await y.init(),
-    (f = await y.loadSave()),
+  if ((await y.init(), __PLAYGAMA__)) {
+    const saved = await y.loadSave();
+    f = saved ? Cs(saved) : rt();
+    f.langManual || (f.lang = y.langHint || "en");
+    y.onAudioChange?.((enabled) => {
+      Z.setMuted(!enabled || f.muted);
+    });
+  } else if (
+    ((f = await y.loadSave()),
     y.mode === "yandex" && y.langHint)
   )
     f.langManual || (f.lang = y.langHint);
@@ -6709,12 +6727,12 @@ async function qa() {
       (a && ((X = null), c.pointerUp(), T(), y.flush()), Ae());
     }),
     Ae(),
-    y.mode === "yandex" &&
-      (y.setBanner(!f.noAds),
-      y.submitBoards(f.bestScore, f.bestWave, We(f)),
+    (y.usesBanner || y.usesCloudBoards) &&
+      (y.usesBanner && y.setBanner(!f.noAds),
+      y.usesCloudBoards && y.submitBoards(f.bestScore, f.bestWave, We(f)),
       y.openPromo()),
     window.addEventListener("resize", () => {
-      y.mode === "yandex" && !f.noAds && y.setBanner(!0);
+      y.usesBanner && !f.noAds && y.setBanner(!0);
     }),
     requestAnimationFrame(Ns),
     Promise.race([ha(), new Promise((a) => window.setTimeout(a, 5e3))]).then(
@@ -7128,7 +7146,7 @@ function le() {
       { act: "shop", label: u("shop") },
       { act: "chest", label: u("chest") + (e > 0 ? " (" + e + ")" : "") },
       { act: "rating", label: "🏆 " + H("rating"), gold: !0 },
-      { act: y.mode === "yandex" && !y.isAuthorized() ? "login" : "nick", label: "👤 " + ht() },
+      { act: y.usesPlatformAuth && !y.isAuthorized() ? "login" : "nick", label: "👤 " + ht() },
       { act: "settings", label: "⚙️ " + u("settings") },
     ];
   (f.endlessUnlocked && t.push({ act: "endless", label: u("endless") }),
@@ -7145,9 +7163,10 @@ function le() {
       },
       onLang: (s) => {
         (Z.unlock(), (f.lang = s), (f.langManual = !0));
-        try {
-          localStorage.setItem("bytebots-lang-set", "1");
-        } catch {}
+        if (!__PLAYGAMA__)
+          try {
+            localStorage.setItem("bytebots-lang-set", "1");
+          } catch {}
         (zt(s),
           (document.title = u("title") + ": " + u("subtitle")),
           T(),
@@ -7364,7 +7383,7 @@ function Za(a) {
                   : fe(a));
 }
 function ps() {
-  return y.mode === "yandex" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
+  return y.mode !== "local" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
 }
 async function Xa() {
   if (c.speed > 1) {
@@ -7395,8 +7414,8 @@ function oe() {
     return;
   }
   if (c.screen === "perk") {
-    const donateReady = y.mode !== "yandex" || !!y.product("rewardBoost") || (f.rewardBoosts || 0) > 0;
-    const donateLabel = (f.rewardBoosts || 0) > 0 ? u("takeDonate") : y.mode === "yandex" && y.product("rewardBoost") ? u("takeDonate") : y.mode === "local" ? u("takeDonate") : u("rewardLocked");
+    const donateReady = !y.usesCatalog || !!y.product("reward_boost") || !!y.product("rewardBoost") || (f.rewardBoosts || 0) > 0;
+    const donateLabel = (f.rewardBoosts || 0) > 0 ? u("takeDonate") : y.usesCatalog && (y.product("reward_boost") || y.product("rewardBoost")) ? u("takeDonate") : y.mode === "local" ? u("takeDonate") : u("rewardLocked");
     ((a.innerHTML = `
       <div class="perkbar">
         <h2>${u("perkTitle")}</h2>
@@ -7411,7 +7430,7 @@ function oe() {
                 <small>${cardDesc(e, !1)}</small>
                 <div class="row reward-actions">
                   <button class="menubtn" data-free="${e}">${u("takeFree")}</button>
-                  <button class="menubtn" data-ad="${e}">${u("takeAd")}</button>
+                  ${y.rewardedAvailable ? `<button class="menubtn" data-ad="${e}">${u("takeAd")}</button>` : ""}
                   <button class="menubtn gold" data-donate="${e}" ${donateReady ? "" : "disabled"}>${donateLabel}</button>
                 </div>
               </div>`,
@@ -7462,7 +7481,8 @@ function oe() {
         <div class="row">
           ${e && t ? `<button class="menubtn primary" data-act="nextLevel">${w("nextLevel")}</button>` : ""}
           <button class="menubtn ${e ? "" : ""}" data-act="menu">${w("back")}</button>
-          ${e ? `<button class="menubtn" data-act="doubleWin">${u("doubleReward")}</button>` : `<button class="menubtn primary" data-act="retry">${u("retry")}</button><button class="menubtn" data-act="continueAd">${u("continueAd")}</button><button class="menubtn" data-act="upgrades">${u("upgrades")}</button>`}
+          ${e && y.rewardedAvailable ? `<button class="menubtn" data-act="doubleWin">${u("doubleReward")}</button>` : ""}
+          ${e ? "" : `<button class="menubtn primary" data-act="retry">${u("retry")}</button>${y.rewardedAvailable ? `<button class="menubtn" data-act="continueAd">${u("continueAd")}</button>` : ""}<button class="menubtn" data-act="upgrades">${u("upgrades")}</button>`}
           <button class="menubtn gold" data-act="rating">🏆 ${M(H("rating"))}</button>
         </div>
       </div>
@@ -7484,11 +7504,11 @@ function oe() {
 }
 function Ya(a) {
   if (a === "rating") return rn();
-  if (a === "nick" && y.mode === "yandex")
+  if (a === "nick" && y.usesPlatformAuth)
     return `<div class="modal"><h2>${M(H("account"))}</h2><p>${M(H(y.isAuthorized() ? "ratingYandex" : "ratingGuest"))}</p><div class="row modal-actions">${y.isAuthorized() ? "" : `<button class="menubtn primary" data-act="login">${M(H("login"))}</button>`}<button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "nick")
     return `<div class="modal"><h2>${M(H("nickTitle"))}</h2>
-      <p>${M(y.mode === "yandex" ? H("nickYandex") : H("nickLocal"))}</p>
+      <p>${M(y.usesPlatformAuth ? H("nickYandex") : H("nickLocal"))}</p>
       <input id="nickInput" class="nick-input" type="text" maxlength="18" autocomplete="off" value="${M(ht())}" />
       <div class="row modal-actions"><button class="menubtn primary" data-act="saveNick">${M(H("save"))}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "iosFs")
@@ -7508,8 +7528,8 @@ function Ya(a) {
         "",
       )}</div><div class="row modal-actions"><button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "shop") {
-    const e = y.mode === "yandex",
-      t = e ? Yt.filter((n) => y.product(n.id)) : Yt,
+    const e = y.usesCatalog,
+      t = e ? Yt.filter((n) => y.product(ze[n.id]) || y.product(n.id)) : Yt,
       s = e ? H(t.length ? "shopYandex" : "shopUnavailable") : u("shopHint");
     return `<div class="modal"><h2>${u("shopTitle")}</h2><p>${M(s)}</p><p>${u("shopChests")}</p><div class="grid2">${t
       .map((n) => {
@@ -7521,7 +7541,7 @@ function Ya(a) {
           (n.id === "starterPack" && f.starterPackBought);
         let r = `${n.yans} YAN`;
         if (e) {
-          const o = y.product(n.id);
+          const o = y.product(ze[n.id]) || y.product(n.id);
           let l = "";
           try {
             l = o.getPriceCurrencyImage?.("small") || "";
@@ -7590,9 +7610,10 @@ function Ka(a) {
     a.querySelectorAll("[data-lang]").forEach((t) => {
       t.addEventListener("click", () => {
         ((f.lang = t.getAttribute("data-lang")), (f.langManual = !0));
-        try {
-          localStorage.setItem("bytebots-lang-set", "1");
-        } catch {}
+        if (!__PLAYGAMA__)
+          try {
+            localStorage.setItem("bytebots-lang-set", "1");
+          } catch {}
         (zt(f.lang),
           (document.title = u("title") + ": " + u("subtitle")),
           T(),
@@ -7718,7 +7739,7 @@ async function tn(a) {
     et = !1;
   }
   (e &&
-    (T(), Z.pickup(), a === "noAds" && y.mode === "yandex" && y.setBanner(!1)),
+    (T(), Z.pickup(), a === "noAds" && y.usesBanner && y.setBanner(!1)),
     O && oe(),
     le(),
     (A = !0));
@@ -7771,7 +7792,7 @@ function M(a) {
   );
 }
 function ht() {
-  if (y.mode === "yandex")
+  if (y.usesPlatformAuth)
     return y.playerName() || (y.isAuthorized() ? H("player") : H("guest"));
   return f.nickname || H("player");
 }
@@ -7800,7 +7821,7 @@ function rn() {
           `<div class="rstat"><small>${M(r.label)}</small><b>${r.value}</b></div>`,
       )
       .join(""),
-    t = y.mode === "yandex",
+    t = y.usesCloudBoards,
     s = t && !y.isAuthorized(),
     n = H(t ? (s ? "ratingGuest" : "ratingYandex") : "ratingLocal"),
     i = t;
@@ -7828,7 +7849,7 @@ async function on() {
   Bt = !1;
   let e;
   if (
-    (y.mode === "yandex"
+    (y.usesCloudBoards
       ? (e = (y.hasBoards() ? await y.boardEntries(a) : null) ?? [])
       : (e = await Ca(f, a, ht())),
     a !== De)
@@ -7839,6 +7860,7 @@ async function on() {
   t && a === De && (t.innerHTML = qs(e));
 }
 function T() {
+  if (__PLAYGAMA__) f.langManual = !!f.langManual;
   y.persist(f);
 }
 function Fs(a) {
@@ -7953,7 +7975,7 @@ function Zs() {
   );
 }
 function pt() {
-  return y.mode === "yandex"
+  return y.mode === "yandex" || y.mode === "playgama"
     ? !1
     : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
@@ -8049,7 +8071,7 @@ async function claimBoosted(a, e) {
     ((f.rewardBoosts -= 1), c.claimLevelReward(a, "boost"), T(), (A = !0));
     return;
   }
-  if (y.mode === "yandex" && !y.product("rewardBoost")) return;
+  if (y.usesCatalog && !y.product("reward_boost") && !y.product("rewardBoost")) return;
   const t = await y.purchase("rewardBoost", f);
   if (!t) return;
   if ((f.rewardBoosts || 0) > 0) f.rewardBoosts -= 1;
