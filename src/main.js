@@ -2851,7 +2851,10 @@ class Ma {
   }
   setMuted(e) {
     ((this.muted = e), this.applyGain());
-    if (this.music) this.music.muted = !!e || this.hiddenMute;
+    if (this.music) {
+      this.music.muted = !!e || this.hiddenMute;
+      if (__PLAYGAMA__ && !this.music.muted && !this.hiddenMute) this.music.play().catch(() => {});
+    } else if (__PLAYGAMA__ && !e && !this.hiddenMute) this.playFile("music", true);
   }
   setHidden(e) {
     ((this.hiddenMute = e),
@@ -4471,6 +4474,11 @@ const xa = {
     "Purchases are currently unavailable. Please open the shop again later.",
     "Satın alımlar şu anda kullanılamıyor. Lütfen mağazayı daha sonra tekrar aç.",
   ],
+  shopPlaygama: [
+    "Покупки сейчас недоступны. Можно продолжать играть и проходить уровни без них.",
+    "Purchases are unavailable right now. You can keep playing and finish levels without them.",
+    "Satın alımlar şu anda yok. Onlarsız oynamaya ve bölümleri bitirmeye devam edebilirsin.",
+  ],
   byScore: ["По очкам", "By score", "Puana göre"],
   byWave: ["По уровню", "By level", "Bölüme göre"],
   byUpgrades: ["По прокачке", "By upgrades", "Geliştirmeler"],
@@ -4488,6 +4496,11 @@ const xa = {
     "Локальный + сезонный рейтинг (🤖 — боты сезона)",
     "Local seasonal leaderboard (🤖 — seasonal bots)",
     "Yerel sezon liderlik tablosu (🤖 — sezon botları)",
+  ],
+  ratingPlaygama: [
+    "Локальный сезонный рейтинг. Имена с меткой бота — сезонные соперники.",
+    "Local seasonal leaderboard. Names marked as bots are seasonal rivals.",
+    "Yerel sezon liderlik tablosu. Bot diye işaretlenen adlar sezon rakipleridir.",
   ],
   login: [
     "Войти через Яндекс ID",
@@ -5758,7 +5771,13 @@ class Ga {
         (e.font = "900 " + Math.round(13 * r) + "px system-ui, sans-serif"),
         (e.textAlign = "center"),
         (e.textBaseline = "middle"),
-        e.fillText(d ? "💎" : "⚡", o, l + 1),
+        __PLAYGAMA__
+          ? (e.beginPath(),
+            d
+              ? (e.moveTo(o, l - 6 * r), e.lineTo(o + 5 * r, l), e.lineTo(o, l + 6 * r), e.lineTo(o - 5 * r, l), e.closePath())
+              : (e.moveTo(o + 1 * r, l - 7 * r), e.lineTo(o - 4 * r, l + 1 * r), e.lineTo(o, l + 1 * r), e.lineTo(o - 1 * r, l + 7 * r), e.lineTo(o + 4 * r, l - 1 * r), e.lineTo(o, l - 1 * r), e.closePath()),
+            e.fill())
+          : e.fillText(d ? "💎" : "⚡", o, l + 1),
         e.restore());
     }
   }
@@ -5806,8 +5825,16 @@ class Ga {
       (this.coreLabel.innerHTML = `<span class="core-kicker">${u("coreShort")}</span><span class="core-meter"><i style="width:${Math.max(0, Math.min(100, (e.coreHp / Math.max(1, e.coreMax)) * 100))}%"></i></span><span class="core-hp">${Math.max(0, Math.ceil(e.coreHp))}/${e.coreMax}</span>`),
       this.coreLabel.classList.toggle("low", e.coreHp / Math.max(1, e.coreMax) < 0.3),
       (this.coreLabel.dataset.tip = e.coreTip),
-      (this.coreLabel.style.transform =
-        "translate(" + n.x + "px, " + n.y + "px)"),
+      (this.coreLabel.style.transform = __PLAYGAMA__
+        ? "translate(" +
+          Math.max(
+            (this.coreLabel.offsetWidth || 124) / 2 + 8,
+            Math.min(this.width - (this.coreLabel.offsetWidth || 124) / 2 - 8, n.x),
+          ) +
+          "px, " +
+          Math.max((this.coreLabel.offsetHeight || 48) / 2 + 8, n.y) +
+          "px) translate(-50%, -50%)"
+        : "translate(" + n.x + "px, " + n.y + "px)"),
       e.hover && e.hoverLabel && s)
     ) {
       const l = B((e.hover.col + 0.5) / 9, (e.hover.lane + 0.12) / 5),
@@ -6692,6 +6719,7 @@ async function qa() {
     f.langManual || (f.lang = y.langHint || "en");
     y.onAudioChange?.((enabled) => {
       Z.setMuted(!enabled || f.muted);
+      A = !0;
     });
   } else if (
     ((f = await y.loadSave()),
@@ -6707,7 +6735,8 @@ async function qa() {
   }
   (zt(f.lang),
     (document.title = u("title") + ": " + u("subtitle")),
-    Z.setMuted(f.muted),
+    __PLAYGAMA__ && document.body.classList.add("playgama"),
+    Z.setMuted(__PLAYGAMA__ ? y.audioEnabled === false || f.muted : f.muted),
     y.setPurchaseGrant(sn),
     await y.restorePurchases(f),
     (c = new Ra(f, Z, {
@@ -7149,60 +7178,71 @@ function neonIcon(kind) {
   };
   return `<svg class="ui-ico" viewBox="0 0 16 16" aria-hidden="true">${paths[kind] || paths.star}</svg>`;
 }
+const PLAYGAMA_MARKS = [
+  ["❤️", "gem"],
+  ["🛡️", "lock"],
+  ["⚙️", "gear"],
+  ["❄️", "star"],
+  ["✏️", "gear"],
+  ["🔊", "sound"],
+  ["🔇", "mute"],
+  ["🔒", "lock"],
+  ["💎", "gem"],
+  ["⚡", "bolt"],
+  ["🏆", "trophy"],
+  ["👤", "user"],
+  ["🤖", "user"],
+  ["💥", "bolt"],
+  ["🎯", "star"],
+  ["🔋", "bolt"],
+  ["✨", "star"],
+  ["🧬", "gear"],
+  ["🔌", "bolt"],
+  ["⭐", "star"],
+  ["🌊", "star"],
+  ["❚❚", "pause"],
+  ["▶", "play"],
+  ["★", "star"],
+  ["☆", "star"],
+  ["⚙", "gear"],
+  ["♻", "gear"],
+  ["🔍", "gear"],
+  ["⛶", "gear"],
+  ["✦", "star"],
+];
+function stripPlaygamaMarks(text) {
+  return String(text || "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function escapePlaygama(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function playgamaRich(text) {
+  let html = escapePlaygama(text);
+  for (const [mark, kind] of PLAYGAMA_MARKS) html = html.split(mark).join(neonIcon(kind));
+  return html.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F]/gu, "");
+}
 function paintPlaygamaUi() {
   const root = document.querySelector("#app");
   if (!root) return;
-  const swap = [
-    ["▶", "play"],
-    ["🔊", "sound"],
-    ["🔇", "mute"],
-    ["❚❚", "pause"],
-    ["🔒", "lock"],
-    ["💎", "gem"],
-    ["⚡", "bolt"],
-    ["🏆", "trophy"],
-    ["👤", "user"],
-    ["⚙️", "gear"],
-    ["⚙", "gear"],
-    ["★", "star"],
-    ["☆", "star"],
-    ["🤖", "user"],
-    ["✏️", "gear"],
-    ["♻", "gear"],
-    ["🔍", "gear"],
-    ["⛶", "gear"],
-    ["💥", "bolt"],
-    ["🎯", "star"],
-    ["🔋", "bolt"],
-    ["❤️", "gem"],
-    ["✨", "star"],
-    ["❄️", "star"],
-    ["🧬", "gear"],
-    ["🔌", "bolt"],
-    ["🛡️", "lock"],
-    ["⭐", "star"],
-    ["🌊", "star"],
-    ["✏️", "gear"],
-  ];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const node of nodes) {
-    let text = node.nodeValue || "";
-    let hit = false;
-    for (const [emoji] of swap) {
-      if (text.includes(emoji)) {
-        hit = true;
-        text = text.split(emoji).join("");
-      }
-    }
-    if (!hit) continue;
+    const text = node.nodeValue || "";
+    if (!PLAYGAMA_MARKS.some(([mark]) => text.includes(mark)) && !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}]/u.test(text)) continue;
     const span = document.createElement("span");
     span.className = "ui-ico-wrap";
-    const kind = swap.find(([emoji]) => (node.nodeValue || "").includes(emoji))?.[1] || "star";
-    span.innerHTML = neonIcon(kind) + text.replace(/\s+/g, " ").trim();
+    span.innerHTML = playgamaRich(text);
     node.parentNode?.replaceChild(span, node);
   }
+  const tip = document.querySelector("#tooltip");
+  if (tip && !tip.classList.contains("hidden") && tip.dataset.raw) tip.innerHTML = playgamaRich(tip.dataset.raw);
 }
 function Ds() {
   const a = document.querySelector("#menu"),
@@ -7364,7 +7404,7 @@ function Is() {
       </div>
       <div class="topbar-actions">
         <button class="iconbtn" data-act="speed" data-tip="${M(ps() ? H("speedAd") : H("speed"))}">${c.speed > 1 ? "×2" : ps() ? "×1 ▶" : "×1"}</button>
-        <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted ? "🔇" : "🔊"}</button>
+        <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted || (__PLAYGAMA__ && Z.muted) ? "🔇" : "🔊"}</button>
         <button class="iconbtn" data-act="help" data-tip="${u("tipHelp")}">?</button>
         ${we() ? "" : `<button class="iconbtn" data-act="rating" data-tip="${M(H("rating"))}">🏆</button>`}
         <button class="iconbtn" data-act="pause" data-tip="${u("tipPause")}">❚❚</button>
@@ -7492,6 +7532,7 @@ function Za(a) {
                   : fe(a));
 }
 function ps() {
+  if (__PLAYGAMA__ && !y.rewardedAvailable) return false;
   return y.mode !== "local" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
 }
 async function Xa() {
@@ -7499,7 +7540,7 @@ async function Xa() {
     ((c.speed = 1), (A = !0));
     return;
   }
-  if (f.permX2 || f.speedX2Unlocked || y.mode === "local") {
+  if (f.permX2 || f.speedX2Unlocked || y.mode === "local" || (__PLAYGAMA__ && !y.rewardedAvailable)) {
     ((f.speedX2Unlocked = !0), (c.speed = 2), T(), (A = !0));
     return;
   }
@@ -7639,7 +7680,7 @@ function Ya(a) {
   if (a === "shop") {
     const e = y.usesCatalog,
       t = e ? Yt.filter((n) => y.product(ze[n.id]) || y.product(n.id)) : Yt,
-      s = e ? H(t.length ? "shopYandex" : "shopUnavailable") : u("shopHint");
+      s = e ? H(t.length ? "shopYandex" : __PLAYGAMA__ ? "shopPlaygama" : "shopUnavailable") : u("shopHint");
     return `<div class="modal"><h2>${u("shopTitle")}</h2><p>${M(s)}</p><p>${u("shopChests")}</p><div class="grid2">${t
       .map((n) => {
         const i =
@@ -7675,7 +7716,7 @@ function Ya(a) {
   }
   if (a === "chest") {
     const e = Ut(f);
-    return `<div class="modal"><h2>${u("chestTitle")}</h2><p>${u("chestHint")}</p><p>${e > 0 ? `${u("chestReady")}: ${e}💎` : u("chestEmpty")}</p>${f.starterChestClaimed ? "" : `<p>${u("starterChest")}</p>`}<div class="row"><button class="menubtn primary" data-act="claim" ${e <= 0 ? "disabled" : ""}>${u("claim")}</button><button class="menubtn" data-act="claim2" ${e <= 0 ? "disabled" : ""}>${u("claimX2")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`;
+    return `<div class="modal"><h2>${u("chestTitle")}</h2><p>${u("chestHint")}</p><p>${e > 0 ? `${u("chestReady")}: ${e}💎` : u("chestEmpty")}</p>${f.starterChestClaimed ? "" : `<p>${u("starterChest")}</p>`}<div class="row"><button class="menubtn primary" data-act="claim" ${e <= 0 ? "disabled" : ""}>${u("claim")}</button>${!__PLAYGAMA__ || y.rewardedAvailable ? `<button class="menubtn" data-act="claim2" ${e <= 0 ? "disabled" : ""}>${u("claimX2")}</button>` : ""}<button class="menubtn" data-close>${u("close")}</button></div></div>`;
   }
   return a === "help"
     ? `<div class="modal help"><h2>${u("helpTitle")}</h2><p>${w("help")}</p><p>${u("helpBody")}</p><p>${u("helpControls")}</p><div class="help-grid"><div>⚡ ${u("energy")}</div><div>${u("coreHud")}</div><div>${u("fusionReady")}</div><div>${u("recycle")}</div></div><div class="row modal-actions"><button class="menubtn primary" data-act="replay">${u("replayTutorial")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`
@@ -7934,7 +7975,7 @@ function rn() {
       .join(""),
     t = y.usesCloudBoards,
     s = t && !y.isAuthorized(),
-    n = H(t ? (s ? "ratingGuest" : "ratingYandex") : "ratingLocal"),
+    n = H(t ? (s ? "ratingGuest" : "ratingYandex") : __PLAYGAMA__ ? "ratingPlaygama" : "ratingLocal"),
     i = t;
   return `<div class="modal rating"><h2>🏆 ${M(H("rating"))}</h2>
     <div class="rprofile">👤 <b>${M(ht())}</b> ${i ? "" : `<button class="menubtn" data-act="editnick" aria-label="${M(H("nickTitle"))}">✏️</button>`}</div>
@@ -8051,7 +8092,11 @@ function Qs(a, e, t) {
 function Ct(a, e, t, anchor) {
   const s = document.querySelector("#tooltip");
   if (!s) return;
-  ((s.textContent = a), s.classList.remove("hidden"));
+  if (__PLAYGAMA__) {
+    s.dataset.raw = a;
+    s.innerHTML = playgamaRich(a);
+  } else s.textContent = a;
+  s.classList.remove("hidden");
   const n = document.querySelector("#stage").getBoundingClientRect();
   const tipW = Math.min(240, s.offsetWidth || 240);
   const tipH = s.offsetHeight || 48;

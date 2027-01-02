@@ -1573,6 +1573,11 @@ body.has-yandex-banner .map-nav {
   stroke-width: 1.4;
   margin-right: 0.25em;
 }
+body.playgama .core-label {
+  margin-left: 0;
+  margin-top: 0;
+  transform: translate(-50%, -50%);
+}
 .map-node.locked .node-circle {
   border-color: #9eb0e0;
 }
@@ -2153,6 +2158,10 @@ body.has-yandex-banner .map-nav {
   .core-label {
     width: 108px;
     margin-left: -54px;
+  }
+  body.playgama .core-label {
+    margin-left: 0;
+    margin-top: 0;
   }
   .bottombar .textbtn {
     padding: 0 8px;
