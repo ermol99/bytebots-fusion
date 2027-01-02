@@ -1,0 +1,28 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 180,
+    "interstitial": {
+      "placementFallback": "level_completed",
+      "placements": [{ "id": "level_completed" }]
+    },
+    "rewarded": {
+      "placementFallback": "reward",
+      "placements": [{ "id": "reward" }]
+    }
+  },
+  "payments": [
+    { "id": "no_ads" },
+    { "id": "starter_pack" },
+    { "id": "perm_x2" },
+    { "id": "auto_collect" },
+    { "id": "ad_skip" },
+    { "id": "crystals_small" },
+    { "id": "crystals_large" },
+    { "id": "reward_boost" },
+    { "id": "chest_bronze" },
+    { "id": "chest_silver" },
+    { "id": "chest_gold" },
+    { "id": "comfort_bundle" },
+    { "id": "progress_pack" }
+  ]
+}

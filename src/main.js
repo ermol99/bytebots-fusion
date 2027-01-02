@@ -1,3 +1,4 @@
+import { PlaygamaPlatform } from "./platform-playgama.js";
 import "./style.css";
 var Js = Object.defineProperty;
 var Ks = (a, e, t) =>
@@ -2541,13 +2542,13 @@ function Ha(a, e) {
           <div class="map-crystals">💎 ${t.crystals}</div>
           <div class="map-langs" role="group" aria-label="${w("language")}">
             ${[
-              ["ru", "🇷🇺", "Русский"],
-              ["en", "🇬🇧", "English"],
-              ["tr", "🇹🇷", "Türkçe"],
+              ["ru", "Русский"],
+              ["en", "English"],
+              ["tr", "Türkçe"],
             ]
               .map(
-                ([b, flag, name]) =>
-                  `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}" aria-label="${name}" title="${name}">${flag}</button>`,
+                ([b, name]) =>
+                  `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}" aria-label="${name}" title="${name}">${name}</button>`,
               )
               .join("")}
           </div>
@@ -2622,7 +2623,7 @@ function Ha(a, e) {
             <canvas width="96" height="96" data-boss="${me}"></canvas>
             <div class="lc-info">
               <b>${He(Ss(j))}</b>
-              <small>${w("hp")}: ${j.hp} · ${w("bossWhen")} ${j.wave || S.waves} · ${Math.round(j.spawnAt || 4)}с</small>
+              <small>${w("hp")}: ${j.hp} · ${w("bossWhen")} ${j.wave || S.waves} · ${Math.round(j.spawnAt || 4)}${f.lang === "en" ? "s" : f.lang === "tr" ? " sn" : "с"}</small>
               <div class="lc-traits">${j.traits.length ? j.traits.map((he) => `<span class="trait" title="${He(ve(Ee[he].desc))}"><i>${Ee[he].icon}</i> ${He(ve(Ee[he].name))}</span>`).join("") : `<span class="trait">${w("basic")}</span>`}</div>
               ${j.traits.length ? `<div class="lc-desc">${j.traits.map((he) => He(ve(Ee[he].desc))).join(" · ")}</div>` : ""}
             </div>
@@ -2704,7 +2705,9 @@ function Ha(a, e) {
       `),
         _t(q.querySelector("canvas"), de.bosses[0]),
         q.addEventListener("pointerenter", (_) => {
-          _.pointerType === "mouse" && !F && D(S, !1);
+          if (_.pointerType !== "mouse" || F) return;
+          if (!k.classList.contains("hidden") && L && L !== S) return;
+          D(S, !1);
         }),
         q.addEventListener("pointerleave", (_) => {
           _.pointerType !== "mouse" ||
@@ -2741,6 +2744,9 @@ function Ha(a, e) {
   (k.addEventListener("pointerenter", (b) => {
     b.pointerType === "mouse" && window.clearTimeout(G);
   }),
+    k.addEventListener("pointerdown", (b) => b.stopPropagation()),
+    k.addEventListener("pointermove", (b) => b.stopPropagation()),
+    k.addEventListener("click", (b) => b.stopPropagation()),
     k.addEventListener("pointerleave", (b) => {
       b.pointerType === "mouse" &&
         !C &&
@@ -2840,61 +2846,92 @@ class Ma {
     try {
       const e = this.ensure();
       e.state === "suspended" && !this.hiddenMute && e.resume().catch(() => {});
+      if (__PLAYGAMA__ && !this.music) this.playFile("music", true);
     } catch {}
   }
   setMuted(e) {
     ((this.muted = e), this.applyGain());
+    if (this.music) {
+      this.music.muted = !!e || this.hiddenMute;
+      if (__PLAYGAMA__ && !this.music.muted && !this.hiddenMute) this.music.play().catch(() => {});
+    } else if (__PLAYGAMA__ && !e && !this.hiddenMute) this.playFile("music", true);
   }
   setHidden(e) {
     ((this.hiddenMute = e),
       this.applyGain(),
+      this.music && (this.music.muted = !!e || this.muted),
       e
-        ? this.ctx?.suspend().catch(() => {})
-        : this.muted || this.ctx?.resume().catch(() => {}));
+        ? (this.music?.pause(), this.ctx?.suspend().catch(() => {}))
+        : this.muted || (this.music?.play().catch(() => {}), this.ctx?.resume().catch(() => {})));
+  }
+  playFile(name, loop = false) {
+    if (!__PLAYGAMA__ || this.muted || this.hiddenMute) return false;
+    try {
+      const audio = new Audio("./sfx/" + name + ".ogg");
+      audio.loop = loop;
+      audio.volume = 0.7;
+      audio.play().catch(() => {});
+      if (loop) this.music = audio;
+      return true;
+    } catch {
+      return false;
+    }
   }
   click() {
+    if (this.playFile("click")) return;
     this.tone(620, 0.05, "square", 0.04);
   }
   shoot() {
+    if (this.playFile("shoot")) return;
     this.tone(880, 0.06, "sawtooth", 0.035, 420);
   }
   freeze() {
+    if (this.playFile("freeze")) return;
     this.tone(520, 0.12, "sine", 0.04, 180);
   }
   zap() {
+    if (this.playFile("zap")) return;
     (this.noise(0.08, 0.05), this.tone(1400, 0.07, "square", 0.03, 400));
   }
   fusion() {
+    if (this.playFile("fusion")) return;
     (this.tone(392, 0.08, "triangle", 0.05),
       this.tone(523, 0.1, "triangle", 0.05, void 0, 0.07),
       this.tone(784, 0.16, "triangle", 0.05, void 0, 0.14));
   }
   pickup() {
+    if (this.playFile("pickup")) return;
     this.tone(980, 0.08, "sine", 0.05, 1400);
   }
   explosion() {
+    if (this.playFile("explosion")) return;
     (this.noise(0.18, 0.08), this.tone(140, 0.16, "sawtooth", 0.05, 50));
   }
   hit(e = !1, t = !1) {
+    if (this.playFile("hit")) return;
     (this.tone(t ? 180 : 260, e ? 0.07 : 0.045, "square", e ? 0.045 : 0.028, t ? 70 : 140),
       e && this.noise(0.05, 0.03));
   }
   bossDown() {
+    if (this.playFile("boss")) return;
     (this.noise(0.22, 0.09),
       this.tone(196, 0.12, "sawtooth", 0.05, 80),
       this.tone(392, 0.16, "triangle", 0.05, void 0, 0.08),
       this.tone(587, 0.22, "triangle", 0.05, void 0, 0.16));
   }
   waveClear() {
+    if (this.playFile("wave")) return;
     (this.tone(523, 0.1, "triangle", 0.05),
       this.tone(659, 0.12, "triangle", 0.05, void 0, 0.1),
       this.tone(784, 0.18, "triangle", 0.05, void 0, 0.2));
   }
   bossAlarm() {
+    if (this.playFile("alarm")) return;
     (this.tone(220, 0.18, "square", 0.05),
       this.tone(180, 0.22, "square", 0.05, void 0, 0.2));
   }
   place() {
+    if (this.playFile("place")) return;
     this.tone(340, 0.07, "triangle", 0.04, 220);
   }
   ensure() {
@@ -4437,6 +4474,11 @@ const xa = {
     "Purchases are currently unavailable. Please open the shop again later.",
     "Satın alımlar şu anda kullanılamıyor. Lütfen mağazayı daha sonra tekrar aç.",
   ],
+  shopPlaygama: [
+    "Покупки сейчас недоступны. Можно продолжать играть и проходить уровни без них.",
+    "Purchases are unavailable right now. You can keep playing and finish levels without them.",
+    "Satın alımlar şu anda yok. Onlarsız oynamaya ve bölümleri bitirmeye devam edebilirsin.",
+  ],
   byScore: ["По очкам", "By score", "Puana göre"],
   byWave: ["По уровню", "By level", "Bölüme göre"],
   byUpgrades: ["По прокачке", "By upgrades", "Geliştirmeler"],
@@ -4454,6 +4496,11 @@ const xa = {
     "Локальный + сезонный рейтинг (🤖 — боты сезона)",
     "Local seasonal leaderboard (🤖 — seasonal bots)",
     "Yerel sezon liderlik tablosu (🤖 — sezon botları)",
+  ],
+  ratingPlaygama: [
+    "Локальный сезонный рейтинг. Имена с меткой бота — сезонные соперники.",
+    "Local seasonal leaderboard. Names marked as bots are seasonal rivals.",
+    "Yerel sezon liderlik tablosu. Bot diye işaretlenen adlar sezon rakipleridir.",
   ],
   login: [
     "Войти через Яндекс ID",
@@ -4566,26 +4613,27 @@ function La(a, e) {
   return e === "score" ? a.bestScore : e === "wave" ? a.bestWave : We(a);
 }
 const Ba = [
-  ["Нейро-Лис", 14200, 13, 31],
-  ["КиберБарс", 12650, 12, 28],
-  ["Глитч-Хантер", 11100, 11, 26],
-  ["Байт-Самурай", 9800, 10, 24],
-  ["Пиксель-Рысь", 8650, 9, 21],
-  ["ТурбоДрон", 7400, 8, 18],
-  ["Квант-Кот", 6300, 7, 16],
-  ["Неон-Ёж", 5250, 6, 13],
-  ["Сервер-Волк", 4300, 5, 11],
-  ["Бит-Сова", 3500, 5, 9],
-  ["Ром-Панда", 2750, 4, 7],
-  ["Чип-Енот", 2100, 3, 5],
-  ["Вольт-Мышь", 1500, 3, 4],
-  ["Кэш-Белка", 950, 2, 2],
-  ["Лаг-Жук", 520, 1, 1],
+  [["Нейро-Лис", "Neuro Fox", "Nöro Tilki"], 14200, 13, 31],
+  [["КиберБарс", "Cyber Bars", "Siber Bars"], 12650, 12, 28],
+  [["Глитч-Хантер", "Glitch Hunter", "Glitch Avcısı"], 11100, 11, 26],
+  [["Байт-Самурай", "Byte Samurai", "Bayt Samuray"], 9800, 10, 24],
+  [["Пиксель-Рысь", "Pixel Lynx", "Piksel Vaşak"], 8650, 9, 21],
+  [["ТурбоДрон", "Turbo Drone", "Turbo Dron"], 7400, 8, 18],
+  [["Квант-Кот", "Quantum Cat", "Kuantum Kedi"], 6300, 7, 16],
+  [["Неон-Ёж", "Neon Hedgehog", "Neon Kirpi"], 5250, 6, 13],
+  [["Сервер-Волк", "Server Wolf", "Sunucu Kurt"], 4300, 5, 11],
+  [["Бит-Сова", "Bit Owl", "Bit Baykuş"], 3500, 5, 9],
+  [["Ром-Панда", "Rom Panda", "Rom Panda"], 2750, 4, 7],
+  [["Чип-Енот", "Chip Raccoon", "Çip Rakun"], 2100, 3, 5],
+  [["Вольт-Мышь", "Volt Mouse", "Volt Fare"], 1500, 3, 4],
+  [["Кэш-Белка", "Cache Squirrel", "Önbellek Sincap"], 950, 2, 2],
+  [["Лаг-Жук", "Lag Beetle", "Lag Böceği"], 520, 1, 1],
 ];
 async function Ca(a, e, t) {
+  const langIndex = Et() === "en" ? 1 : Et() === "tr" ? 2 : 0;
   const n = [
     ...Ba.map(([l, d, h, m]) => ({
-      name: l,
+      name: l[langIndex],
       score: e === "score" ? d : e === "wave" ? h : m,
       bot: !0,
     })),
@@ -4811,7 +4859,9 @@ class Ga {
   }
   pick(e, t) {
     const s = this.canvas.getBoundingClientRect(),
-      n = this.screenToArena(e - s.left, t - s.top);
+      x = s.width ? ((e - s.left) * this.width) / s.width : e - s.left,
+      y = s.height ? ((t - s.top) * this.height) / s.height : t - s.top,
+      n = this.screenToArena(x, y);
     let orb = null,
       orbD = we() ? 56 : 40;
     for (const o of this.lastOrbHits) {
@@ -5721,7 +5771,13 @@ class Ga {
         (e.font = "900 " + Math.round(13 * r) + "px system-ui, sans-serif"),
         (e.textAlign = "center"),
         (e.textBaseline = "middle"),
-        e.fillText(d ? "💎" : "⚡", o, l + 1),
+        __PLAYGAMA__
+          ? (e.beginPath(),
+            d
+              ? (e.moveTo(o, l - 6 * r), e.lineTo(o + 5 * r, l), e.lineTo(o, l + 6 * r), e.lineTo(o - 5 * r, l), e.closePath())
+              : (e.moveTo(o + 1 * r, l - 7 * r), e.lineTo(o - 4 * r, l + 1 * r), e.lineTo(o, l + 1 * r), e.lineTo(o - 1 * r, l + 7 * r), e.lineTo(o + 4 * r, l - 1 * r), e.lineTo(o, l - 1 * r), e.closePath()),
+            e.fill())
+          : e.fillText(d ? "💎" : "⚡", o, l + 1),
         e.restore());
     }
   }
@@ -5769,8 +5825,16 @@ class Ga {
       (this.coreLabel.innerHTML = `<span class="core-kicker">${u("coreShort")}</span><span class="core-meter"><i style="width:${Math.max(0, Math.min(100, (e.coreHp / Math.max(1, e.coreMax)) * 100))}%"></i></span><span class="core-hp">${Math.max(0, Math.ceil(e.coreHp))}/${e.coreMax}</span>`),
       this.coreLabel.classList.toggle("low", e.coreHp / Math.max(1, e.coreMax) < 0.3),
       (this.coreLabel.dataset.tip = e.coreTip),
-      (this.coreLabel.style.transform =
-        "translate(" + n.x + "px, " + n.y + "px)"),
+      (this.coreLabel.style.transform = __PLAYGAMA__
+        ? "translate(" +
+          Math.max(
+            (this.coreLabel.offsetWidth || 124) / 2 + 8,
+            Math.min(this.width - (this.coreLabel.offsetWidth || 124) / 2 - 8, n.x),
+          ) +
+          "px, " +
+          Math.max((this.coreLabel.offsetHeight || 48) / 2 + 8, n.y) +
+          "px) translate(-50%, -50%)"
+        : "translate(" + n.x + "px, " + n.y + "px)"),
       e.hover && e.hoverLabel && s)
     ) {
       const l = B((e.hover.col + 0.5) / 9, (e.hover.lane + 0.12) / 5),
@@ -6022,6 +6086,7 @@ function Cs(a) {
     mapLevel: n,
     mapStars: i,
     lang: r,
+    langManual: !!a.langManual,
     discovered: Array.isArray(a.discovered) ? a.discovered : [],
     crystals: Math.max(0, Math.floor(Number(a.crystals) || 0)),
     lastChestAt: Number(a.lastChestAt) || Date.now(),
@@ -6045,6 +6110,7 @@ function Cs(a) {
     levelRewards:
       a.levelRewards && typeof a.levelRewards == "object" ? a.levelRewards : {},
     rewardBoosts: Math.max(0, Math.floor(Number(a.rewardBoosts) || 0)),
+    langManual: !!a.langManual,
     victoryDoubled:
       a.victoryDoubled && typeof a.victoryDoubled == "object"
         ? a.victoryDoubled
@@ -6096,6 +6162,11 @@ const cs = (a) => new Promise((e) => window.setTimeout(e, a));
 class Wa {
   constructor() {
     p(this, "mode", "local");
+    p(this, "usesCatalog", !1);
+    p(this, "usesCloudBoards", !1);
+    p(this, "usesPlatformAuth", !1);
+    p(this, "usesBanner", !1);
+    p(this, "rewardedAvailable", !0);
     p(this, "langHint");
     p(this, "platformPaused", !1);
     p(this, "sdk", null);
@@ -6144,6 +6215,10 @@ class Wa {
       return;
     }
     this.mode = "yandex";
+    ((this.usesCatalog = !0),
+      (this.usesCloudBoards = !0),
+      (this.usesPlatformAuth = !0),
+      (this.usesBanner = !0));
     try {
       this.sdk = await se(window.YaGames.init(), 15e3);
     } catch {
@@ -6600,7 +6675,7 @@ class Wa {
     for (const t of this.pauseHandlers) t(e);
   }
 }
-const y = new Wa(),
+const y = __PLAYGAMA__ ? new PlaygamaPlatform() : new Wa(),
   Z = new Ma();
 let f,
   c,
@@ -6620,27 +6695,52 @@ let f,
   Rt = 0,
   ot = !1,
   Re = !1,
+  systemPaused = !1,
+  blurMute = !1,
+  lastBlurAt = 0,
+  blurPlatformPause = !1,
   gt = !1,
   et = !1,
   ge = 0,
   xt = 0;
+function syncSystemPaused() {
+  if (!__PLAYGAMA__) return;
+  systemPaused = !!(document.hidden || ot || (y.platformPaused && !blurPlatformPause));
+}
 function Ne() {
+  if (__PLAYGAMA__) return systemPaused || ot || document.hidden || (y.platformPaused && !blurPlatformPause);
   return ot || y.platformPaused || document.hidden;
 }
 function Ae() {
-  (Z.setHidden(Ne() || Re), c && Es());
+  (Z.setHidden(__PLAYGAMA__ ? Ne() || blurMute : Ne() || Re), c && Es());
 }
 function Es() {
   if (!c) return;
-  c.screen === "play" && !c.paused && !O && !Ne() && !Re && ct && !xe()
+  c.screen === "play" && !c.paused && !O && !Ne() && (__PLAYGAMA__ || !Re) && ct && !xe()
     ? y.gameplayStart()
     : y.gameplayStop();
 }
 const tt = document.querySelector("#app");
 async function qa() {
-  if (
-    (await y.init(),
-    (f = await y.loadSave()),
+  if (__PLAYGAMA__) {
+    window.addEventListener(
+      "blur",
+      () => {
+        lastBlurAt = performance.now();
+      },
+      true,
+    );
+  }
+  if ((await y.init(), __PLAYGAMA__)) {
+    const saved = await y.loadSave();
+    f = saved ? Cs(saved) : rt();
+    f.langManual || (f.lang = y.langHint || "en");
+    y.onAudioChange?.((enabled) => {
+      Z.setMuted(!enabled || f.muted);
+      A = !0;
+    });
+  } else if (
+    ((f = await y.loadSave()),
     y.mode === "yandex" && y.langHint)
   )
     f.langManual || (f.lang = y.langHint);
@@ -6653,7 +6753,8 @@ async function qa() {
   }
   (zt(f.lang),
     (document.title = u("title") + ": " + u("subtitle")),
-    Z.setMuted(f.muted),
+    __PLAYGAMA__ && document.body.classList.add("playgama"),
+    Z.setMuted(__PLAYGAMA__ ? y.audioEnabled === false || f.muted : f.muted),
     y.setPurchaseGrant(sn),
     await y.restorePurchases(f),
     (c = new Ra(f, Z, {
@@ -6703,18 +6804,29 @@ async function qa() {
     Ys(),
     y.setAdUi({ showRewardedMock: en, showShopMock: () => fe("shop") }),
     y.onAd((a) => {
-      ((ot = a), a && ((X = null), c.pointerUp(), T(), y.flush()), Ae());
+      ((ot = a), a && ((X = null), c.pointerUp(), T(), y.flush()), syncSystemPaused(), Ae());
     }),
     y.onPlatformPause((a) => {
-      (a && ((X = null), c.pointerUp(), T(), y.flush()), Ae());
+      const blurOnly =
+        __PLAYGAMA__ &&
+        a &&
+        !document.hidden &&
+        !ot &&
+        (performance.now() - lastBlurAt < 500 || !document.hasFocus());
+      if (!a) blurPlatformPause = !1;
+      if (blurOnly) {
+        ((blurMute = !0), (blurPlatformPause = !0), syncSystemPaused(), Ae());
+        return;
+      }
+      (a && ((X = null), c.pointerUp(), T(), y.flush()), syncSystemPaused(), Ae(), (A = !0));
     }),
     Ae(),
-    y.mode === "yandex" &&
-      (y.setBanner(!f.noAds),
-      y.submitBoards(f.bestScore, f.bestWave, We(f)),
+    (y.usesBanner || y.usesCloudBoards) &&
+      (y.usesBanner && y.setBanner(!f.noAds),
+      y.usesCloudBoards && y.submitBoards(f.bestScore, f.bestWave, We(f)),
       y.openPromo()),
     window.addEventListener("resize", () => {
-      y.mode === "yandex" && !f.noAds && y.setBanner(!0);
+      y.usesBanner && !f.noAds && c?.screen === "menu" && y.setBanner(!0);
     }),
     requestAnimationFrame(Ns),
     Promise.race([ha(), new Promise((a) => window.setTimeout(a, 5e3))]).then(
@@ -6761,7 +6873,7 @@ function Va() {
       window.setTimeout(a, 100);
     }),
     window.addEventListener("keydown", (o) => {
-      o.key === "Escape" && c.selected && (c.clearSelection(), (A = !0));
+      !__PLAYGAMA__ && o.key === "Escape" && c.selected && (c.clearSelection(), (A = !0));
     }));
   const e = () => Z.unlock();
   (window.addEventListener("pointerdown", e, { once: !0 }),
@@ -6832,8 +6944,8 @@ function Va() {
       if (ce) return;
       const l = Q.getBoundingClientRect();
       $.setPointer(
-        (o.clientX - l.left) / l.width - 0.5,
-        (o.clientY - l.top) / l.height - 0.5,
+        (l.width ? (o.clientX - l.left) / l.width : 0.5) - 0.5,
+        (l.height ? (o.clientY - l.top) / l.height : 0.5) - 0.5,
       );
       const d = $.pick(o.clientX, o.clientY),
         h = c.hover;
@@ -6897,7 +7009,7 @@ function Va() {
       { passive: !1 },
     ));
   const i = (o) => {
-    (ot || y.platformPaused) &&
+    (ot || (y.platformPaused && !(__PLAYGAMA__ && blurPlatformPause))) &&
       (o.preventDefault(), o.stopImmediatePropagation());
   };
   for (const o of ["pointerdown", "pointerup", "click", "keydown"])
@@ -6906,17 +7018,33 @@ function Va() {
     f && (T(), y.flush());
   };
   (document.addEventListener("visibilitychange", () => {
+    if (__PLAYGAMA__) {
+      (document.hidden && r(), syncSystemPaused(), Ae());
+      return;
+    }
     (document.hidden && (hs(!0), r()), Ae());
   }),
     window.addEventListener("blur", () => {
+      if (__PLAYGAMA__) {
+        ((blurMute = !0), (lastBlurAt = performance.now()), r(), Ae());
+        return;
+      }
       ((Re = !0), !ot && !y.platformPaused && hs(!0), r(), Ae());
     }),
     window.addEventListener("focus", () => {
+      if (__PLAYGAMA__) {
+        ((blurMute = !1), syncSystemPaused(), Ae());
+        return;
+      }
       ((Re = !1), Ae());
     }),
     window.addEventListener(
       "pointerdown",
       () => {
+        if (__PLAYGAMA__) {
+          blurMute && document.hasFocus() && ((blurMute = !1), Ae());
+          return;
+        }
         Re && document.hasFocus() && ((Re = !1), Ae());
       },
       { capture: !0 },
@@ -6990,6 +7118,7 @@ function Ue() {
     document.body.classList.toggle("compact-play", e < 980 || t < 600));
 }
 function we() {
+  if (__PLAYGAMA__ && y?.deviceType) return y.deviceType !== "desktop";
   const a = window.matchMedia("(pointer: coarse)").matches,
     e = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry/i.test(
       navigator.userAgent,
@@ -7078,6 +7207,88 @@ function Ns(a) {
     Es(),
     requestAnimationFrame(Ns));
 }
+function neonIcon(kind) {
+  const paths = {
+    play: '<path d="M4 2.5v11l9-5.5z"/>',
+    sound: '<path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 5.5a3 3 0 0 1 0 5"/>',
+    mute: '<path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 6l3 4m0-4l-3 4"/>',
+    pause: '<path d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>',
+    lock: '<rect x="3.5" y="7" width="9" height="6" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
+    gem: '<path d="M8 2l5 4-5 8-5-8z"/>',
+    bolt: '<path d="M9 1L4 9h4l-1 6 6-9H9z"/>',
+    star: '<path d="M8 1.5l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 10.8 4.3 12.8l.8-4.1L2 5.8l4.2-.5z"/>',
+    gear: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>',
+    user: '<circle cx="8" cy="5.5" r="2.4"/><path d="M3 13c.8-2.4 2.6-3.4 5-3.4s4.2 1 5 3.4"/>',
+    trophy: '<path d="M4 3h8v3a4 4 0 0 1-8 0z"/><path d="M8 10v2M5.5 13h5"/>',
+  };
+  return `<svg class="ui-ico" viewBox="0 0 16 16" aria-hidden="true">${paths[kind] || paths.star}</svg>`;
+}
+const PLAYGAMA_MARKS = [
+  ["❤️", "gem"],
+  ["🛡️", "lock"],
+  ["⚙️", "gear"],
+  ["❄️", "star"],
+  ["✏️", "gear"],
+  ["🔊", "sound"],
+  ["🔇", "mute"],
+  ["🔒", "lock"],
+  ["💎", "gem"],
+  ["⚡", "bolt"],
+  ["🏆", "trophy"],
+  ["👤", "user"],
+  ["🤖", "user"],
+  ["💥", "bolt"],
+  ["🎯", "star"],
+  ["🔋", "bolt"],
+  ["✨", "star"],
+  ["🧬", "gear"],
+  ["🔌", "bolt"],
+  ["⭐", "star"],
+  ["🌊", "star"],
+  ["❚❚", "pause"],
+  ["▶", "play"],
+  ["★", "star"],
+  ["☆", "star"],
+  ["⚙", "gear"],
+  ["♻", "gear"],
+  ["🔍", "gear"],
+  ["⛶", "gear"],
+  ["✦", "star"],
+];
+function stripPlaygamaMarks(text) {
+  return String(text || "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function escapePlaygama(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function playgamaRich(text) {
+  let html = escapePlaygama(text);
+  for (const [mark, kind] of PLAYGAMA_MARKS) html = html.split(mark).join(neonIcon(kind));
+  return html.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F]/gu, "");
+}
+function paintPlaygamaUi() {
+  const root = document.querySelector("#app");
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue || "";
+    if (!PLAYGAMA_MARKS.some(([mark]) => text.includes(mark)) && !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}]/u.test(text)) continue;
+    const span = document.createElement("span");
+    span.className = "ui-ico-wrap";
+    span.innerHTML = playgamaRich(text);
+    node.parentNode?.replaceChild(span, node);
+  }
+  const tip = document.querySelector("#tooltip");
+  if (tip && !tip.classList.contains("hidden") && tip.dataset.raw) tip.innerHTML = playgamaRich(tip.dataset.raw);
+}
 function Ds() {
   const a = document.querySelector("#menu"),
     e = document.querySelector("#hud"),
@@ -7091,6 +7302,7 @@ function Ds() {
   (a.classList.toggle("hidden", n || O !== null),
     e.classList.toggle("hidden", !n),
     A && n && !hudPointer && Is(),
+    __PLAYGAMA__ && paintPlaygamaUi(),
     !xe() &&
     (c.screen === "perk" ||
       c.screen === "victory" ||
@@ -7128,7 +7340,7 @@ function le() {
       { act: "shop", label: u("shop") },
       { act: "chest", label: u("chest") + (e > 0 ? " (" + e + ")" : "") },
       { act: "rating", label: "🏆 " + H("rating"), gold: !0 },
-      { act: y.mode === "yandex" && !y.isAuthorized() ? "login" : "nick", label: "👤 " + ht() },
+      { act: y.usesPlatformAuth && !y.isAuthorized() ? "login" : "nick", label: "👤 " + ht() },
       { act: "settings", label: "⚙️ " + u("settings") },
     ];
   (f.endlessUnlocked && t.push({ act: "endless", label: u("endless") }),
@@ -7145,9 +7357,10 @@ function le() {
       },
       onLang: (s) => {
         (Z.unlock(), (f.lang = s), (f.langManual = !0));
-        try {
-          localStorage.setItem("bytebots-lang-set", "1");
-        } catch {}
+        if (!__PLAYGAMA__)
+          try {
+            localStorage.setItem("bytebots-lang-set", "1");
+          } catch {}
         (zt(s),
           (document.title = u("title") + ": " + u("subtitle")),
           T(),
@@ -7236,7 +7449,7 @@ function Is() {
       </div>
       <div class="topbar-actions">
         <button class="iconbtn" data-act="speed" data-tip="${M(ps() ? H("speedAd") : H("speed"))}">${c.speed > 1 ? "×2" : ps() ? "×1 ▶" : "×1"}</button>
-        <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted ? "🔇" : "🔊"}</button>
+        <button class="iconbtn" data-act="mute" data-tip="${u("tipMute")}">${f.muted || (__PLAYGAMA__ && Z.muted) ? "🔇" : "🔊"}</button>
         <button class="iconbtn" data-act="help" data-tip="${u("tipHelp")}">?</button>
         ${we() ? "" : `<button class="iconbtn" data-act="rating" data-tip="${M(H("rating"))}">🏆</button>`}
         <button class="iconbtn" data-act="pause" data-tip="${u("tipPause")}">❚❚</button>
@@ -7364,14 +7577,15 @@ function Za(a) {
                   : fe(a));
 }
 function ps() {
-  return y.mode === "yandex" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
+  if (__PLAYGAMA__ && !y.rewardedAvailable) return false;
+  return y.mode !== "local" && !f.permX2 && !f.speedX2Unlocked && c.speed <= 1;
 }
 async function Xa() {
   if (c.speed > 1) {
     ((c.speed = 1), (A = !0));
     return;
   }
-  if (f.permX2 || f.speedX2Unlocked || y.mode === "local") {
+  if (f.permX2 || f.speedX2Unlocked || y.mode === "local" || (__PLAYGAMA__ && !y.rewardedAvailable)) {
     ((f.speedX2Unlocked = !0), (c.speed = 2), T(), (A = !0));
     return;
   }
@@ -7395,8 +7609,8 @@ function oe() {
     return;
   }
   if (c.screen === "perk") {
-    const donateReady = y.mode !== "yandex" || !!y.product("rewardBoost") || (f.rewardBoosts || 0) > 0;
-    const donateLabel = (f.rewardBoosts || 0) > 0 ? u("takeDonate") : y.mode === "yandex" && y.product("rewardBoost") ? u("takeDonate") : y.mode === "local" ? u("takeDonate") : u("rewardLocked");
+    const donateReady = !y.usesCatalog || !!y.product("reward_boost") || !!y.product("rewardBoost") || (f.rewardBoosts || 0) > 0;
+    const donateLabel = (f.rewardBoosts || 0) > 0 ? u("takeDonate") : y.usesCatalog && (y.product("reward_boost") || y.product("rewardBoost")) ? u("takeDonate") : y.mode === "local" ? u("takeDonate") : u("rewardLocked");
     ((a.innerHTML = `
       <div class="perkbar">
         <h2>${u("perkTitle")}</h2>
@@ -7411,7 +7625,7 @@ function oe() {
                 <small>${cardDesc(e, !1)}</small>
                 <div class="row reward-actions">
                   <button class="menubtn" data-free="${e}">${u("takeFree")}</button>
-                  <button class="menubtn" data-ad="${e}">${u("takeAd")}</button>
+                  ${y.rewardedAvailable ? `<button class="menubtn" data-ad="${e}">${u("takeAd")}</button>` : ""}
                   <button class="menubtn gold" data-donate="${e}" ${donateReady ? "" : "disabled"}>${donateLabel}</button>
                 </div>
               </div>`,
@@ -7462,7 +7676,8 @@ function oe() {
         <div class="row">
           ${e && t ? `<button class="menubtn primary" data-act="nextLevel">${w("nextLevel")}</button>` : ""}
           <button class="menubtn ${e ? "" : ""}" data-act="menu">${w("back")}</button>
-          ${e ? `<button class="menubtn" data-act="doubleWin">${u("doubleReward")}</button>` : `<button class="menubtn primary" data-act="retry">${u("retry")}</button><button class="menubtn" data-act="continueAd">${u("continueAd")}</button><button class="menubtn" data-act="upgrades">${u("upgrades")}</button>`}
+          ${e && y.rewardedAvailable ? `<button class="menubtn" data-act="doubleWin">${u("doubleReward")}</button>` : ""}
+          ${e ? "" : `<button class="menubtn primary" data-act="retry">${u("retry")}</button>${y.rewardedAvailable ? `<button class="menubtn" data-act="continueAd">${u("continueAd")}</button>` : ""}<button class="menubtn" data-act="upgrades">${u("upgrades")}</button>`}
           <button class="menubtn gold" data-act="rating">🏆 ${M(H("rating"))}</button>
         </div>
       </div>
@@ -7484,11 +7699,11 @@ function oe() {
 }
 function Ya(a) {
   if (a === "rating") return rn();
-  if (a === "nick" && y.mode === "yandex")
+  if (a === "nick" && y.usesPlatformAuth)
     return `<div class="modal"><h2>${M(H("account"))}</h2><p>${M(H(y.isAuthorized() ? "ratingYandex" : "ratingGuest"))}</p><div class="row modal-actions">${y.isAuthorized() ? "" : `<button class="menubtn primary" data-act="login">${M(H("login"))}</button>`}<button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "nick")
     return `<div class="modal"><h2>${M(H("nickTitle"))}</h2>
-      <p>${M(y.mode === "yandex" ? H("nickYandex") : H("nickLocal"))}</p>
+      <p>${M(y.usesPlatformAuth ? H("nickYandex") : H("nickLocal"))}</p>
       <input id="nickInput" class="nick-input" type="text" maxlength="18" autocomplete="off" value="${M(ht())}" />
       <div class="row modal-actions"><button class="menubtn primary" data-act="saveNick">${M(H("save"))}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "iosFs")
@@ -7508,9 +7723,9 @@ function Ya(a) {
         "",
       )}</div><div class="row modal-actions"><button class="menubtn" data-close>${u("close")}</button></div></div>`;
   if (a === "shop") {
-    const e = y.mode === "yandex",
-      t = e ? Yt.filter((n) => y.product(n.id)) : Yt,
-      s = e ? H(t.length ? "shopYandex" : "shopUnavailable") : u("shopHint");
+    const e = y.usesCatalog,
+      t = e ? Yt.filter((n) => y.product(ze[n.id]) || y.product(n.id)) : Yt,
+      s = e ? H(t.length ? "shopYandex" : __PLAYGAMA__ ? "shopPlaygama" : "shopUnavailable") : u("shopHint");
     return `<div class="modal"><h2>${u("shopTitle")}</h2><p>${M(s)}</p><p>${u("shopChests")}</p><div class="grid2">${t
       .map((n) => {
         const i =
@@ -7521,7 +7736,7 @@ function Ya(a) {
           (n.id === "starterPack" && f.starterPackBought);
         let r = `${n.yans} YAN`;
         if (e) {
-          const o = y.product(n.id);
+          const o = y.product(ze[n.id]) || y.product(n.id);
           let l = "";
           try {
             l = o.getPriceCurrencyImage?.("small") || "";
@@ -7546,14 +7761,14 @@ function Ya(a) {
   }
   if (a === "chest") {
     const e = Ut(f);
-    return `<div class="modal"><h2>${u("chestTitle")}</h2><p>${u("chestHint")}</p><p>${e > 0 ? `${u("chestReady")}: ${e}💎` : u("chestEmpty")}</p>${f.starterChestClaimed ? "" : `<p>${u("starterChest")}</p>`}<div class="row"><button class="menubtn primary" data-act="claim" ${e <= 0 ? "disabled" : ""}>${u("claim")}</button><button class="menubtn" data-act="claim2" ${e <= 0 ? "disabled" : ""}>${u("claimX2")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`;
+    return `<div class="modal"><h2>${u("chestTitle")}</h2><p>${u("chestHint")}</p><p>${e > 0 ? `${u("chestReady")}: ${e}💎` : u("chestEmpty")}</p>${f.starterChestClaimed ? "" : `<p>${u("starterChest")}</p>`}<div class="row"><button class="menubtn primary" data-act="claim" ${e <= 0 ? "disabled" : ""}>${u("claim")}</button>${!__PLAYGAMA__ || y.rewardedAvailable ? `<button class="menubtn" data-act="claim2" ${e <= 0 ? "disabled" : ""}>${u("claimX2")}</button>` : ""}<button class="menubtn" data-close>${u("close")}</button></div></div>`;
   }
   return a === "help"
     ? `<div class="modal help"><h2>${u("helpTitle")}</h2><p>${w("help")}</p><p>${u("helpBody")}</p><p>${u("helpControls")}</p><div class="help-grid"><div>⚡ ${u("energy")}</div><div>${u("coreHud")}</div><div>${u("fusionReady")}</div><div>${u("recycle")}</div></div><div class="row modal-actions"><button class="menubtn primary" data-act="replay">${u("replayTutorial")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`
     : `<div class="modal"><h2>${u("settings")}</h2><div class="row">
-    <button class="menubtn" data-lang="ru">🇷🇺 Русский</button>
-    <button class="menubtn" data-lang="en">🇬🇧 English</button>
-    <button class="menubtn" data-lang="tr">🇹🇷 Türkçe</button>
+    <button class="menubtn" data-lang="ru">Русский</button>
+    <button class="menubtn" data-lang="en">English</button>
+    <button class="menubtn" data-lang="tr">Türkçe</button>
     <button class="menubtn" data-act="mute">${f.muted ? u("muted") : u("unmuted")}</button>
     <button class="menubtn" data-act="replay">${u("replayTutorial")}</button>
     <button class="menubtn" data-close>${u("close")}</button>
@@ -7590,9 +7805,10 @@ function Ka(a) {
     a.querySelectorAll("[data-lang]").forEach((t) => {
       t.addEventListener("click", () => {
         ((f.lang = t.getAttribute("data-lang")), (f.langManual = !0));
-        try {
-          localStorage.setItem("bytebots-lang-set", "1");
-        } catch {}
+        if (!__PLAYGAMA__)
+          try {
+            localStorage.setItem("bytebots-lang-set", "1");
+          } catch {}
         (zt(f.lang),
           (document.title = u("title") + ": " + u("subtitle")),
           T(),
@@ -7669,9 +7885,11 @@ function Lt() {
     (A = !0),
     le(),
     f.noAds ||
-      ((f.mapLevel ?? 1) > 3 &&
-        Date.now() - xtInterstitial > 180000 &&
-        ((xtInterstitial = Date.now()), y.showInterstitial())));
+      (__PLAYGAMA__
+        ? y.showInterstitial()
+        : (f.mapLevel ?? 1) > 3 &&
+          Date.now() - xtInterstitial > 180000 &&
+          ((xtInterstitial = Date.now()), y.showInterstitial())));
 }
 let xtInterstitial = 0;
 async function $a() {
@@ -7718,7 +7936,7 @@ async function tn(a) {
     et = !1;
   }
   (e &&
-    (T(), Z.pickup(), a === "noAds" && y.mode === "yandex" && y.setBanner(!1)),
+    (T(), Z.pickup(), a === "noAds" && y.usesBanner && y.setBanner(!1)),
     O && oe(),
     le(),
     (A = !0));
@@ -7771,7 +7989,7 @@ function M(a) {
   );
 }
 function ht() {
-  if (y.mode === "yandex")
+  if (y.usesPlatformAuth)
     return y.playerName() || (y.isAuthorized() ? H("player") : H("guest"));
   return f.nickname || H("player");
 }
@@ -7800,9 +8018,9 @@ function rn() {
           `<div class="rstat"><small>${M(r.label)}</small><b>${r.value}</b></div>`,
       )
       .join(""),
-    t = y.mode === "yandex",
+    t = y.usesCloudBoards,
     s = t && !y.isAuthorized(),
-    n = H(t ? (s ? "ratingGuest" : "ratingYandex") : "ratingLocal"),
+    n = H(t ? (s ? "ratingGuest" : "ratingYandex") : __PLAYGAMA__ ? "ratingPlaygama" : "ratingLocal"),
     i = t;
   return `<div class="modal rating"><h2>🏆 ${M(H("rating"))}</h2>
     <div class="rprofile">👤 <b>${M(ht())}</b> ${i ? "" : `<button class="menubtn" data-act="editnick" aria-label="${M(H("nickTitle"))}">✏️</button>`}</div>
@@ -7828,7 +8046,7 @@ async function on() {
   Bt = !1;
   let e;
   if (
-    (y.mode === "yandex"
+    (y.usesCloudBoards
       ? (e = (y.hasBoards() ? await y.boardEntries(a) : null) ?? [])
       : (e = await Ca(f, a, ht())),
     a !== De)
@@ -7839,6 +8057,7 @@ async function on() {
   t && a === De && (t.innerHTML = qs(e));
 }
 function T() {
+  if (__PLAYGAMA__) f.langManual = !!f.langManual;
   y.persist(f);
 }
 function Fs(a) {
@@ -7915,13 +8134,32 @@ function Qs(a, e, t) {
   const s = c.units.find((n) => n.uid === t);
   s && Ct(Fs(s.id), a, e);
 }
-function Ct(a, e, t) {
+function Ct(a, e, t, anchor) {
   const s = document.querySelector("#tooltip");
   if (!s) return;
-  ((s.textContent = a), s.classList.remove("hidden"));
+  if (__PLAYGAMA__) {
+    s.dataset.raw = a;
+    s.innerHTML = playgamaRich(a);
+  } else s.textContent = a;
+  s.classList.remove("hidden");
   const n = document.querySelector("#stage").getBoundingClientRect();
-  ((s.style.left = `${Math.min(n.width - 240, Math.max(8, e - n.left + 12))}px`),
-    (s.style.top = `${Math.min(n.height - 80, Math.max(8, t - n.top + 12))}px`));
+  const tipW = Math.min(240, s.offsetWidth || 240);
+  const tipH = s.offsetHeight || 48;
+  let left = e - n.left + 12;
+  let top = t - n.top + 12;
+  if (anchor) {
+    const r = anchor.getBoundingClientRect();
+    left = r.left - n.left;
+    top = r.top - n.top - tipH - 8;
+    const guide = document.querySelector(".guide:not(.hidden)");
+    if (guide) {
+      const g = guide.getBoundingClientRect();
+      if (top + tipH > g.top - n.top - 6) top = g.top - n.top - tipH - 8;
+    }
+    if (top < 8) top = Math.max(8, r.top - n.top - tipH - 8);
+  }
+  ((s.style.left = `${Math.min(n.width - tipW - 8, Math.max(8, left))}px`),
+    (s.style.top = `${Math.min(n.height - tipH - 8, Math.max(8, top))}px`));
 }
 function Wt() {
   document.querySelector("#tooltip")?.classList.add("hidden");
@@ -7930,14 +8168,14 @@ function Os(a) {
   a.querySelectorAll("[data-tip]").forEach((e) => {
     (e.addEventListener("pointerenter", (t) => {
       t.pointerType !== "touch" &&
-        Ct(e.dataset.tip || "", t.clientX, t.clientY);
+        Ct(e.dataset.tip || "", t.clientX, t.clientY, e);
     }),
       e.addEventListener("pointerleave", () => Wt()),
       e.addEventListener("pointerdown", (t) => {
         t.pointerType === "touch" &&
           (window.clearTimeout(yt),
           (yt = window.setTimeout(
-            () => Ct(e.dataset.tip || "", t.clientX, t.clientY),
+            () => Ct(e.dataset.tip || "", t.clientX, t.clientY, e),
             420,
           )));
       }),
@@ -7953,7 +8191,7 @@ function Zs() {
   );
 }
 function pt() {
-  return y.mode === "yandex"
+  return y.mode === "yandex" || y.mode === "playgama"
     ? !1
     : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
@@ -8049,7 +8287,7 @@ async function claimBoosted(a, e) {
     ((f.rewardBoosts -= 1), c.claimLevelReward(a, "boost"), T(), (A = !0));
     return;
   }
-  if (y.mode === "yandex" && !y.product("rewardBoost")) return;
+  if (y.usesCatalog && !y.product("reward_boost") && !y.product("rewardBoost")) return;
   const t = await y.purchase("rewardBoost", f);
   if (!t) return;
   if ((f.rewardBoosts || 0) > 0) f.rewardBoosts -= 1;
