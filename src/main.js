@@ -2542,13 +2542,13 @@ function Ha(a, e) {
           <div class="map-crystals">💎 ${t.crystals}</div>
           <div class="map-langs" role="group" aria-label="${w("language")}">
             ${[
-              ["ru", "🇷🇺", "Русский"],
-              ["en", "🇬🇧", "English"],
-              ["tr", "🇹🇷", "Türkçe"],
+              ["ru", "Русский"],
+              ["en", "English"],
+              ["tr", "Türkçe"],
             ]
               .map(
-                ([b, flag, name]) =>
-                  `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}" aria-label="${name}" title="${name}">${flag}</button>`,
+                ([b, name]) =>
+                  `<button data-map-lang="${b}" class="${t.lang === b ? "active" : ""}" aria-pressed="${t.lang === b}" aria-label="${name}" title="${name}">${name}</button>`,
               )
               .join("")}
           </div>
@@ -4600,26 +4600,27 @@ function La(a, e) {
   return e === "score" ? a.bestScore : e === "wave" ? a.bestWave : We(a);
 }
 const Ba = [
-  ["Нейро-Лис", 14200, 13, 31],
-  ["КиберБарс", 12650, 12, 28],
-  ["Глитч-Хантер", 11100, 11, 26],
-  ["Байт-Самурай", 9800, 10, 24],
-  ["Пиксель-Рысь", 8650, 9, 21],
-  ["ТурбоДрон", 7400, 8, 18],
-  ["Квант-Кот", 6300, 7, 16],
-  ["Неон-Ёж", 5250, 6, 13],
-  ["Сервер-Волк", 4300, 5, 11],
-  ["Бит-Сова", 3500, 5, 9],
-  ["Ром-Панда", 2750, 4, 7],
-  ["Чип-Енот", 2100, 3, 5],
-  ["Вольт-Мышь", 1500, 3, 4],
-  ["Кэш-Белка", 950, 2, 2],
-  ["Лаг-Жук", 520, 1, 1],
+  [["Нейро-Лис", "Neuro Fox", "Nöro Tilki"], 14200, 13, 31],
+  [["КиберБарс", "Cyber Bars", "Siber Bars"], 12650, 12, 28],
+  [["Глитч-Хантер", "Glitch Hunter", "Glitch Avcısı"], 11100, 11, 26],
+  [["Байт-Самурай", "Byte Samurai", "Bayt Samuray"], 9800, 10, 24],
+  [["Пиксель-Рысь", "Pixel Lynx", "Piksel Vaşak"], 8650, 9, 21],
+  [["ТурбоДрон", "Turbo Drone", "Turbo Dron"], 7400, 8, 18],
+  [["Квант-Кот", "Quantum Cat", "Kuantum Kedi"], 6300, 7, 16],
+  [["Неон-Ёж", "Neon Hedgehog", "Neon Kirpi"], 5250, 6, 13],
+  [["Сервер-Волк", "Server Wolf", "Sunucu Kurt"], 4300, 5, 11],
+  [["Бит-Сова", "Bit Owl", "Bit Baykuş"], 3500, 5, 9],
+  [["Ром-Панда", "Rom Panda", "Rom Panda"], 2750, 4, 7],
+  [["Чип-Енот", "Chip Raccoon", "Çip Rakun"], 2100, 3, 5],
+  [["Вольт-Мышь", "Volt Mouse", "Volt Fare"], 1500, 3, 4],
+  [["Кэш-Белка", "Cache Squirrel", "Önbellek Sincap"], 950, 2, 2],
+  [["Лаг-Жук", "Lag Beetle", "Lag Böceği"], 520, 1, 1],
 ];
 async function Ca(a, e, t) {
+  const langIndex = Et() === "en" ? 1 : Et() === "tr" ? 2 : 0;
   const n = [
     ...Ba.map(([l, d, h, m]) => ({
-      name: l,
+      name: l[langIndex],
       score: e === "score" ? d : e === "wave" ? h : m,
       bot: !0,
     })),
@@ -7132,36 +7133,76 @@ function Ns(a) {
     Es(),
     requestAnimationFrame(Ns));
 }
+function neonIcon(kind) {
+  const paths = {
+    play: '<path d="M4 2.5v11l9-5.5z"/>',
+    sound: '<path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 5.5a3 3 0 0 1 0 5"/>',
+    mute: '<path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 6l3 4m0-4l-3 4"/>',
+    pause: '<path d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>',
+    lock: '<rect x="3.5" y="7" width="9" height="6" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
+    gem: '<path d="M8 2l5 4-5 8-5-8z"/>',
+    bolt: '<path d="M9 1L4 9h4l-1 6 6-9H9z"/>',
+    star: '<path d="M8 1.5l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 10.8 4.3 12.8l.8-4.1L2 5.8l4.2-.5z"/>',
+    gear: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/>',
+    user: '<circle cx="8" cy="5.5" r="2.4"/><path d="M3 13c.8-2.4 2.6-3.4 5-3.4s4.2 1 5 3.4"/>',
+    trophy: '<path d="M4 3h8v3a4 4 0 0 1-8 0z"/><path d="M8 10v2M5.5 13h5"/>',
+  };
+  return `<svg class="ui-ico" viewBox="0 0 16 16" aria-hidden="true">${paths[kind] || paths.star}</svg>`;
+}
 function paintPlaygamaUi() {
   const root = document.querySelector("#app");
   if (!root) return;
-  const swap = {
-    "▶": "",
-    "🏆": "",
-    "👤": "",
-    "⚙️": "",
-    "⚙": "",
-    "🔇": "Mute",
-    "🔊": "Sound",
-    "🔒": "",
-    "💎": "",
-    "⚡": "",
-    "♻": "",
-    "🔍": "",
-    "⛶": "",
-  };
-  root.querySelectorAll("button, .menubtn, .iconbtn, .textbtn, .map-crystals, .stat, .node-lock").forEach((el) => {
-    if (el.closest(".map-langs")) return;
-    let text = el.textContent || "";
-    let changed = false;
-    for (const [emoji, label] of Object.entries(swap)) {
+  const swap = [
+    ["▶", "play"],
+    ["🔊", "sound"],
+    ["🔇", "mute"],
+    ["❚❚", "pause"],
+    ["🔒", "lock"],
+    ["💎", "gem"],
+    ["⚡", "bolt"],
+    ["🏆", "trophy"],
+    ["👤", "user"],
+    ["⚙️", "gear"],
+    ["⚙", "gear"],
+    ["★", "star"],
+    ["☆", "star"],
+    ["🤖", "user"],
+    ["✏️", "gear"],
+    ["♻", "gear"],
+    ["🔍", "gear"],
+    ["⛶", "gear"],
+    ["💥", "bolt"],
+    ["🎯", "star"],
+    ["🔋", "bolt"],
+    ["❤️", "gem"],
+    ["✨", "star"],
+    ["❄️", "star"],
+    ["🧬", "gear"],
+    ["🔌", "bolt"],
+    ["🛡️", "lock"],
+    ["⭐", "star"],
+    ["🌊", "star"],
+    ["✏️", "gear"],
+  ];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    let text = node.nodeValue || "";
+    let hit = false;
+    for (const [emoji] of swap) {
       if (text.includes(emoji)) {
-        text = text.split(emoji).join(label ? label + " " : "");
-        changed = true;
+        hit = true;
+        text = text.split(emoji).join("");
       }
     }
-    if (changed) el.textContent = text.replace(/\s+/g, " ").trim();
-  });
+    if (!hit) continue;
+    const span = document.createElement("span");
+    span.className = "ui-ico-wrap";
+    const kind = swap.find(([emoji]) => (node.nodeValue || "").includes(emoji))?.[1] || "star";
+    span.innerHTML = neonIcon(kind) + text.replace(/\s+/g, " ").trim();
+    node.parentNode?.replaceChild(span, node);
+  }
 }
 function Ds() {
   const a = document.querySelector("#menu"),
@@ -7639,9 +7680,9 @@ function Ya(a) {
   return a === "help"
     ? `<div class="modal help"><h2>${u("helpTitle")}</h2><p>${w("help")}</p><p>${u("helpBody")}</p><p>${u("helpControls")}</p><div class="help-grid"><div>⚡ ${u("energy")}</div><div>${u("coreHud")}</div><div>${u("fusionReady")}</div><div>${u("recycle")}</div></div><div class="row modal-actions"><button class="menubtn primary" data-act="replay">${u("replayTutorial")}</button><button class="menubtn" data-close>${u("close")}</button></div></div>`
     : `<div class="modal"><h2>${u("settings")}</h2><div class="row">
-    <button class="menubtn" data-lang="ru">🇷🇺 Русский</button>
-    <button class="menubtn" data-lang="en">🇬🇧 English</button>
-    <button class="menubtn" data-lang="tr">🇹🇷 Türkçe</button>
+    <button class="menubtn" data-lang="ru">Русский</button>
+    <button class="menubtn" data-lang="en">English</button>
+    <button class="menubtn" data-lang="tr">Türkçe</button>
     <button class="menubtn" data-act="mute">${f.muted ? u("muted") : u("unmuted")}</button>
     <button class="menubtn" data-act="replay">${u("replayTutorial")}</button>
     <button class="menubtn" data-close>${u("close")}</button>
@@ -8007,13 +8048,28 @@ function Qs(a, e, t) {
   const s = c.units.find((n) => n.uid === t);
   s && Ct(Fs(s.id), a, e);
 }
-function Ct(a, e, t) {
+function Ct(a, e, t, anchor) {
   const s = document.querySelector("#tooltip");
   if (!s) return;
   ((s.textContent = a), s.classList.remove("hidden"));
   const n = document.querySelector("#stage").getBoundingClientRect();
-  ((s.style.left = `${Math.min(n.width - 240, Math.max(8, e - n.left + 12))}px`),
-    (s.style.top = `${Math.min(n.height - 80, Math.max(8, t - n.top + 12))}px`));
+  const tipW = Math.min(240, s.offsetWidth || 240);
+  const tipH = s.offsetHeight || 48;
+  let left = e - n.left + 12;
+  let top = t - n.top + 12;
+  if (anchor) {
+    const r = anchor.getBoundingClientRect();
+    left = r.left - n.left;
+    top = r.top - n.top - tipH - 8;
+    const guide = document.querySelector(".guide:not(.hidden)");
+    if (guide) {
+      const g = guide.getBoundingClientRect();
+      if (top + tipH > g.top - n.top - 6) top = g.top - n.top - tipH - 8;
+    }
+    if (top < 8) top = Math.max(8, r.top - n.top - tipH - 8);
+  }
+  ((s.style.left = `${Math.min(n.width - tipW - 8, Math.max(8, left))}px`),
+    (s.style.top = `${Math.min(n.height - tipH - 8, Math.max(8, top))}px`));
 }
 function Wt() {
   document.querySelector("#tooltip")?.classList.add("hidden");
@@ -8022,14 +8078,14 @@ function Os(a) {
   a.querySelectorAll("[data-tip]").forEach((e) => {
     (e.addEventListener("pointerenter", (t) => {
       t.pointerType !== "touch" &&
-        Ct(e.dataset.tip || "", t.clientX, t.clientY);
+        Ct(e.dataset.tip || "", t.clientX, t.clientY, e);
     }),
       e.addEventListener("pointerleave", () => Wt()),
       e.addEventListener("pointerdown", (t) => {
         t.pointerType === "touch" &&
           (window.clearTimeout(yt),
           (yt = window.setTimeout(
-            () => Ct(e.dataset.tip || "", t.clientX, t.clientY),
+            () => Ct(e.dataset.tip || "", t.clientX, t.clientY, e),
             420,
           )));
       }),

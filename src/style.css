@@ -1558,10 +1558,23 @@ body.has-yandex-banner .map-nav {
   box-shadow: none;
 }
 .map-node.locked canvas {
-  filter: grayscale(0.75) brightness(0.55);
+  filter: grayscale(0.25) brightness(0.92);
 }
 .map-node.locked .node-num {
-  color: #aab4d0;
+  color: #e7eefc;
+}
+.ui-ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: #9af6ff;
+  stroke-width: 1.4;
+  margin-right: 0.25em;
+}
+.map-node.locked .node-circle {
+  border-color: #9eb0e0;
 }
 .map-node.multi .node-circle {
   border-radius: 50%;
