@@ -1296,6 +1296,12 @@ body,
 body.has-yandex-banner #stage {
   padding-bottom: 56px;
 }
+body.has-playgama-banner .map-root {
+  bottom: max(76px, 12%);
+}
+body.has-playgama-banner .bottombar {
+  bottom: max(76px, 12%);
+}
 body.has-yandex-banner .bottombar,
 body.has-yandex-banner .map-nav {
   bottom: calc(56px + env(safe-area-inset-bottom));
@@ -1708,6 +1714,7 @@ body.has-yandex-banner .map-nav {
 .map-level-card {
   position: absolute;
   z-index: 10;
+  pointer-events: auto;
   right: 18px;
   top: 50%;
   transform: translateY(-50%);

@@ -2623,7 +2623,7 @@ function Ha(a, e) {
             <canvas width="96" height="96" data-boss="${me}"></canvas>
             <div class="lc-info">
               <b>${He(Ss(j))}</b>
-              <small>${w("hp")}: ${j.hp} · ${w("bossWhen")} ${j.wave || S.waves} · ${Math.round(j.spawnAt || 4)}с</small>
+              <small>${w("hp")}: ${j.hp} · ${w("bossWhen")} ${j.wave || S.waves} · ${Math.round(j.spawnAt || 4)}${f.lang === "en" ? "s" : f.lang === "tr" ? " sn" : "с"}</small>
               <div class="lc-traits">${j.traits.length ? j.traits.map((he) => `<span class="trait" title="${He(ve(Ee[he].desc))}"><i>${Ee[he].icon}</i> ${He(ve(Ee[he].name))}</span>`).join("") : `<span class="trait">${w("basic")}</span>`}</div>
               ${j.traits.length ? `<div class="lc-desc">${j.traits.map((he) => He(ve(Ee[he].desc))).join(" · ")}</div>` : ""}
             </div>
@@ -2705,7 +2705,9 @@ function Ha(a, e) {
       `),
         _t(q.querySelector("canvas"), de.bosses[0]),
         q.addEventListener("pointerenter", (_) => {
-          _.pointerType === "mouse" && !F && D(S, !1);
+          if (_.pointerType !== "mouse" || F) return;
+          if (!k.classList.contains("hidden") && L && L !== S) return;
+          D(S, !1);
         }),
         q.addEventListener("pointerleave", (_) => {
           _.pointerType !== "mouse" ||
@@ -2742,6 +2744,9 @@ function Ha(a, e) {
   (k.addEventListener("pointerenter", (b) => {
     b.pointerType === "mouse" && window.clearTimeout(G);
   }),
+    k.addEventListener("pointerdown", (b) => b.stopPropagation()),
+    k.addEventListener("pointermove", (b) => b.stopPropagation()),
+    k.addEventListener("click", (b) => b.stopPropagation()),
     k.addEventListener("pointerleave", (b) => {
       b.pointerType === "mouse" &&
         !C &&
@@ -2841,61 +2846,89 @@ class Ma {
     try {
       const e = this.ensure();
       e.state === "suspended" && !this.hiddenMute && e.resume().catch(() => {});
+      if (__PLAYGAMA__ && !this.music) this.playFile("music", true);
     } catch {}
   }
   setMuted(e) {
     ((this.muted = e), this.applyGain());
+    if (this.music) this.music.muted = !!e || this.hiddenMute;
   }
   setHidden(e) {
     ((this.hiddenMute = e),
       this.applyGain(),
+      this.music && (this.music.muted = !!e || this.muted),
       e
-        ? this.ctx?.suspend().catch(() => {})
-        : this.muted || this.ctx?.resume().catch(() => {}));
+        ? (this.music?.pause(), this.ctx?.suspend().catch(() => {}))
+        : this.muted || (this.music?.play().catch(() => {}), this.ctx?.resume().catch(() => {})));
+  }
+  playFile(name, loop = false) {
+    if (!__PLAYGAMA__ || this.muted || this.hiddenMute) return false;
+    try {
+      const audio = new Audio("./sfx/" + name + ".ogg");
+      audio.loop = loop;
+      audio.volume = 0.7;
+      audio.play().catch(() => {});
+      if (loop) this.music = audio;
+      return true;
+    } catch {
+      return false;
+    }
   }
   click() {
+    if (this.playFile("click")) return;
     this.tone(620, 0.05, "square", 0.04);
   }
   shoot() {
+    if (this.playFile("shoot")) return;
     this.tone(880, 0.06, "sawtooth", 0.035, 420);
   }
   freeze() {
+    if (this.playFile("freeze")) return;
     this.tone(520, 0.12, "sine", 0.04, 180);
   }
   zap() {
+    if (this.playFile("zap")) return;
     (this.noise(0.08, 0.05), this.tone(1400, 0.07, "square", 0.03, 400));
   }
   fusion() {
+    if (this.playFile("fusion")) return;
     (this.tone(392, 0.08, "triangle", 0.05),
       this.tone(523, 0.1, "triangle", 0.05, void 0, 0.07),
       this.tone(784, 0.16, "triangle", 0.05, void 0, 0.14));
   }
   pickup() {
+    if (this.playFile("pickup")) return;
     this.tone(980, 0.08, "sine", 0.05, 1400);
   }
   explosion() {
+    if (this.playFile("explosion")) return;
     (this.noise(0.18, 0.08), this.tone(140, 0.16, "sawtooth", 0.05, 50));
   }
   hit(e = !1, t = !1) {
+    if (this.playFile("hit")) return;
     (this.tone(t ? 180 : 260, e ? 0.07 : 0.045, "square", e ? 0.045 : 0.028, t ? 70 : 140),
       e && this.noise(0.05, 0.03));
   }
   bossDown() {
+    if (this.playFile("boss")) return;
     (this.noise(0.22, 0.09),
       this.tone(196, 0.12, "sawtooth", 0.05, 80),
       this.tone(392, 0.16, "triangle", 0.05, void 0, 0.08),
       this.tone(587, 0.22, "triangle", 0.05, void 0, 0.16));
   }
   waveClear() {
+    if (this.playFile("wave")) return;
     (this.tone(523, 0.1, "triangle", 0.05),
       this.tone(659, 0.12, "triangle", 0.05, void 0, 0.1),
       this.tone(784, 0.18, "triangle", 0.05, void 0, 0.2));
   }
   bossAlarm() {
+    if (this.playFile("alarm")) return;
     (this.tone(220, 0.18, "square", 0.05),
       this.tone(180, 0.22, "square", 0.05, void 0, 0.2));
   }
   place() {
+    if (this.playFile("place")) return;
     this.tone(340, 0.07, "triangle", 0.04, 220);
   }
   ensure() {
@@ -4812,7 +4845,9 @@ class Ga {
   }
   pick(e, t) {
     const s = this.canvas.getBoundingClientRect(),
-      n = this.screenToArena(e - s.left, t - s.top);
+      x = s.width ? ((e - s.left) * this.width) / s.width : e - s.left,
+      y = s.height ? ((t - s.top) * this.height) / s.height : t - s.top,
+      n = this.screenToArena(x, y);
     let orb = null,
       orbD = we() ? 56 : 40;
     for (const o of this.lastOrbHits) {
@@ -6732,7 +6767,7 @@ async function qa() {
       y.usesCloudBoards && y.submitBoards(f.bestScore, f.bestWave, We(f)),
       y.openPromo()),
     window.addEventListener("resize", () => {
-      y.usesBanner && !f.noAds && y.setBanner(!0);
+      y.usesBanner && !f.noAds && c?.screen === "menu" && y.setBanner(!0);
     }),
     requestAnimationFrame(Ns),
     Promise.race([ha(), new Promise((a) => window.setTimeout(a, 5e3))]).then(
@@ -6779,7 +6814,7 @@ function Va() {
       window.setTimeout(a, 100);
     }),
     window.addEventListener("keydown", (o) => {
-      o.key === "Escape" && c.selected && (c.clearSelection(), (A = !0));
+      !__PLAYGAMA__ && o.key === "Escape" && c.selected && (c.clearSelection(), (A = !0));
     }));
   const e = () => Z.unlock();
   (window.addEventListener("pointerdown", e, { once: !0 }),
@@ -6850,8 +6885,8 @@ function Va() {
       if (ce) return;
       const l = Q.getBoundingClientRect();
       $.setPointer(
-        (o.clientX - l.left) / l.width - 0.5,
-        (o.clientY - l.top) / l.height - 0.5,
+        (l.width ? (o.clientX - l.left) / l.width : 0.5) - 0.5,
+        (l.height ? (o.clientY - l.top) / l.height : 0.5) - 0.5,
       );
       const d = $.pick(o.clientX, o.clientY),
         h = c.hover;
@@ -7008,6 +7043,7 @@ function Ue() {
     document.body.classList.toggle("compact-play", e < 980 || t < 600));
 }
 function we() {
+  if (__PLAYGAMA__ && y?.deviceType) return y.deviceType !== "desktop";
   const a = window.matchMedia("(pointer: coarse)").matches,
     e = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry/i.test(
       navigator.userAgent,
@@ -7096,6 +7132,37 @@ function Ns(a) {
     Es(),
     requestAnimationFrame(Ns));
 }
+function paintPlaygamaUi() {
+  const root = document.querySelector("#app");
+  if (!root) return;
+  const swap = {
+    "▶": "",
+    "🏆": "",
+    "👤": "",
+    "⚙️": "",
+    "⚙": "",
+    "🔇": "Mute",
+    "🔊": "Sound",
+    "🔒": "",
+    "💎": "",
+    "⚡": "",
+    "♻": "",
+    "🔍": "",
+    "⛶": "",
+  };
+  root.querySelectorAll("button, .menubtn, .iconbtn, .textbtn, .map-crystals, .stat, .node-lock").forEach((el) => {
+    if (el.closest(".map-langs")) return;
+    let text = el.textContent || "";
+    let changed = false;
+    for (const [emoji, label] of Object.entries(swap)) {
+      if (text.includes(emoji)) {
+        text = text.split(emoji).join(label ? label + " " : "");
+        changed = true;
+      }
+    }
+    if (changed) el.textContent = text.replace(/\s+/g, " ").trim();
+  });
+}
 function Ds() {
   const a = document.querySelector("#menu"),
     e = document.querySelector("#hud"),
@@ -7109,6 +7176,7 @@ function Ds() {
   (a.classList.toggle("hidden", n || O !== null),
     e.classList.toggle("hidden", !n),
     A && n && !hudPointer && Is(),
+    __PLAYGAMA__ && paintPlaygamaUi(),
     !xe() &&
     (c.screen === "perk" ||
       c.screen === "victory" ||
@@ -7690,9 +7758,11 @@ function Lt() {
     (A = !0),
     le(),
     f.noAds ||
-      ((f.mapLevel ?? 1) > 3 &&
-        Date.now() - xtInterstitial > 180000 &&
-        ((xtInterstitial = Date.now()), y.showInterstitial())));
+      (__PLAYGAMA__
+        ? y.showInterstitial()
+        : (f.mapLevel ?? 1) > 3 &&
+          Date.now() - xtInterstitial > 180000 &&
+          ((xtInterstitial = Date.now()), y.showInterstitial())));
 }
 let xtInterstitial = 0;
 async function $a() {

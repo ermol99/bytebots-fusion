@@ -21,6 +21,7 @@ cpSync(
   join(root, "playgama/playgama-bridge-config.json"),
   join(pub, "playgama-bridge-config.json"),
 );
+cpSync(join(root, "playgama/sfx"), join(pub, "sfx"), { recursive: true });
 
 const built = spawnSync("npx", ["vite", "build", "--mode", "playgama"], {
   cwd: root,

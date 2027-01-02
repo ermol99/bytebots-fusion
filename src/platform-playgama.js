@@ -86,13 +86,46 @@ export class PlaygamaPlatform {
 
   emitPause(paused) {
     this.platformPaused = paused;
+    window.clearTimeout(this.pauseWatch);
+    if (paused) {
+      this.pauseWatch = window.setTimeout(() => this.resumeFromHost(), 20000);
+    }
     for (const handler of this.pauseHandlers) handler(paused);
+  }
+
+  onAdState(state) {
+    if (state === "opened" || state === "loading") {
+      this.adOpen = state === "opened";
+      if (state === "opened") this.emitPause(true);
+      return;
+    }
+    if (state === "closed" || state === "failed" || state === "rewarded") {
+      this.adOpen = false;
+      this.emitPause(false);
+      this.adHandler?.(false);
+    }
+  }
+
+  resumeFromHost() {
+    if (document.hidden) return;
+    const adState = this.sdk?.advertisement?.interstitialState;
+    const rewardedState = this.sdk?.advertisement?.rewardedState;
+    if (adState === "opened" || rewardedState === "opened") return;
+    this.adOpen = false;
+    if (this.platformPaused) this.emitPause(false);
+    this.adHandler?.(false);
   }
 
   async init() {
     const sdk = bridge();
     if (!sdk) return;
-    if (!sdk.isInitialized) await sdk.initialize();
+    if (!sdk.isInitialized) {
+      await Promise.race([
+        sdk.initialize(),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("bridge init timeout")), 12000)),
+      ]).catch(() => {});
+    }
+    if (!sdk.isInitialized) return;
     this.sdk = sdk;
     try {
       sdk.setGameLoadingProgress?.(10);
@@ -104,13 +137,31 @@ export class PlaygamaPlatform {
     this.paymentsOn = !!sdk.payments?.isSupported;
     this.rewardedOn = !!sdk.advertisement?.isRewardedSupported;
     this.rewardedAvailable = this.rewardedOn;
-    this.usesBanner = !!(
-      sdk.advertisement?.isBannerSupported ||
-      sdk.advertisement?.isAdvancedBannersSupported
-    );
+    this.deviceType = sdk.device?.type || "desktop";
+    this.usesBanner = false;
+    try {
+      sdk.advertisement?.hideAdvancedBanners?.();
+      sdk.advertisement?.hideBanner?.();
+    } catch {}
     sdk.platform?.on?.(sdk.EVENT_NAME.PAUSE_STATE_CHANGED, (paused) => {
-      this.emitPause(!!paused);
+      this.emitPause(paused === true || paused === "true" || paused?.isPaused === true);
     });
+    sdk.platform?.on?.(sdk.EVENT_NAME.VISIBILITY_STATE_CHANGED, (state) => {
+      if (state === "visible" || state === sdk.VISIBILITY_STATE?.VISIBLE) this.resumeFromHost();
+    });
+    sdk.advertisement?.on?.(sdk.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, (state) => {
+      this.onAdState(state);
+    });
+    sdk.advertisement?.on?.(sdk.EVENT_NAME.REWARDED_STATE_CHANGED, (state) => {
+      this.onAdState(state);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) this.resumeFromHost();
+    });
+    window.addEventListener("focus", () => this.resumeFromHost());
+    if (sdk.advertisement?.interstitialState === "opened" || sdk.advertisement?.rewardedState === "opened") {
+      this.onAdState("opened");
+    }
     sdk.platform?.on?.(sdk.EVENT_NAME.AUDIO_STATE_CHANGED, (enabled) => {
       this.audioEnabled = !!enabled;
       this.onAudio?.(!!enabled);
@@ -160,8 +211,7 @@ export class PlaygamaPlatform {
     this.gameplay = true;
     try {
       this.sdk.platform.sendMessage("gameplay_started");
-      if (this.usesBanner) this.sdk.advertisement.hideAdvancedBanners?.();
-      this.sdk.advertisement.hideBanner?.();
+      if (this.usesBanner) this.setBanner(false);
     } catch {}
   }
 
@@ -170,13 +220,17 @@ export class PlaygamaPlatform {
     this.gameplay = false;
     try {
       this.sdk.platform.sendMessage("gameplay_stopped");
+      if (this.usesBanner) this.setBanner(true);
     } catch {}
   }
 
   async loadSave() {
     if (!this.sdk) return null;
     try {
-      const data = await this.sdk.storage.get([SAVE_KEY]);
+      const data = await Promise.race([
+        this.sdk.storage.get([SAVE_KEY]),
+        new Promise((resolve) => window.setTimeout(() => resolve(null), 4000)),
+      ]);
       const raw = Array.isArray(data) ? data[0] : data;
       if (!raw) return null;
       return typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -247,6 +301,13 @@ export class PlaygamaPlatform {
         notify(state);
       });
     }, rewarded ? ["rewarded", "closed", "failed"] : ["closed", "failed"]);
+    window.setTimeout(() => {
+      if (this.adBusy) {
+        this.adBusy = false;
+        this.adHandler?.(false);
+        this.emitPause(false);
+      }
+    }, 20000);
     try {
       if (rewarded) adv.showRewarded("reward");
       else adv.showInterstitial("level_completed");
@@ -263,17 +324,11 @@ export class PlaygamaPlatform {
     });
   }
 
-  async setBanner(show) {
-    if (!this.sdk || !this.usesBanner) return;
+  async setBanner() {
+    document.body.classList.remove("has-playgama-banner");
     try {
-      if (this.sdk.advertisement.isAdvancedBannersSupported) {
-        if (show) this.sdk.advertisement.showAdvancedBanners("menu");
-        else this.sdk.advertisement.hideAdvancedBanners();
-        return;
-      }
-      if (!this.sdk.advertisement.isBannerSupported) return;
-      if (show) this.sdk.advertisement.showBanner("bottom", "main_menu");
-      else this.sdk.advertisement.hideBanner();
+      this.sdk?.advertisement?.hideAdvancedBanners?.();
+      this.sdk?.advertisement?.hideBanner?.();
     } catch {}
   }
 
@@ -314,7 +369,12 @@ export class PlaygamaPlatform {
           if (!id) continue;
           if (PERMANENT.has(productId)) this.grant(id, false);
           else {
-            this.grant(id, true);
+            const token = String(purchase.orderId || purchase.token || productId);
+            const seen = this.processedPurchases || (this.processedPurchases = new Set());
+            if (!seen.has(token)) {
+              seen.add(token);
+              this.grant(id, true);
+            }
             try {
               await this.sdk.payments.consumePurchase(productId);
             } catch {}
