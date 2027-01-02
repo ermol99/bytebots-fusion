@@ -6695,24 +6695,42 @@ let f,
   Rt = 0,
   ot = !1,
   Re = !1,
+  systemPaused = !1,
+  blurMute = !1,
+  lastBlurAt = 0,
+  blurPlatformPause = !1,
   gt = !1,
   et = !1,
   ge = 0,
   xt = 0;
+function syncSystemPaused() {
+  if (!__PLAYGAMA__) return;
+  systemPaused = !!(document.hidden || ot || (y.platformPaused && !blurPlatformPause));
+}
 function Ne() {
+  if (__PLAYGAMA__) return systemPaused || ot || document.hidden || (y.platformPaused && !blurPlatformPause);
   return ot || y.platformPaused || document.hidden;
 }
 function Ae() {
-  (Z.setHidden(Ne() || Re), c && Es());
+  (Z.setHidden(__PLAYGAMA__ ? Ne() || blurMute : Ne() || Re), c && Es());
 }
 function Es() {
   if (!c) return;
-  c.screen === "play" && !c.paused && !O && !Ne() && !Re && ct && !xe()
+  c.screen === "play" && !c.paused && !O && !Ne() && (__PLAYGAMA__ || !Re) && ct && !xe()
     ? y.gameplayStart()
     : y.gameplayStop();
 }
 const tt = document.querySelector("#app");
 async function qa() {
+  if (__PLAYGAMA__) {
+    window.addEventListener(
+      "blur",
+      () => {
+        lastBlurAt = performance.now();
+      },
+      true,
+    );
+  }
   if ((await y.init(), __PLAYGAMA__)) {
     const saved = await y.loadSave();
     f = saved ? Cs(saved) : rt();
@@ -6786,10 +6804,21 @@ async function qa() {
     Ys(),
     y.setAdUi({ showRewardedMock: en, showShopMock: () => fe("shop") }),
     y.onAd((a) => {
-      ((ot = a), a && ((X = null), c.pointerUp(), T(), y.flush()), Ae());
+      ((ot = a), a && ((X = null), c.pointerUp(), T(), y.flush()), syncSystemPaused(), Ae());
     }),
     y.onPlatformPause((a) => {
-      (a && ((X = null), c.pointerUp(), T(), y.flush()), Ae());
+      const blurOnly =
+        __PLAYGAMA__ &&
+        a &&
+        !document.hidden &&
+        !ot &&
+        (performance.now() - lastBlurAt < 500 || !document.hasFocus());
+      if (!a) blurPlatformPause = !1;
+      if (blurOnly) {
+        ((blurMute = !0), (blurPlatformPause = !0), syncSystemPaused(), Ae());
+        return;
+      }
+      (a && ((X = null), c.pointerUp(), T(), y.flush()), syncSystemPaused(), Ae(), (A = !0));
     }),
     Ae(),
     (y.usesBanner || y.usesCloudBoards) &&
@@ -6980,7 +7009,7 @@ function Va() {
       { passive: !1 },
     ));
   const i = (o) => {
-    (ot || y.platformPaused) &&
+    (ot || (y.platformPaused && !(__PLAYGAMA__ && blurPlatformPause))) &&
       (o.preventDefault(), o.stopImmediatePropagation());
   };
   for (const o of ["pointerdown", "pointerup", "click", "keydown"])
@@ -6989,17 +7018,33 @@ function Va() {
     f && (T(), y.flush());
   };
   (document.addEventListener("visibilitychange", () => {
+    if (__PLAYGAMA__) {
+      (document.hidden && r(), syncSystemPaused(), Ae());
+      return;
+    }
     (document.hidden && (hs(!0), r()), Ae());
   }),
     window.addEventListener("blur", () => {
+      if (__PLAYGAMA__) {
+        ((blurMute = !0), (lastBlurAt = performance.now()), r(), Ae());
+        return;
+      }
       ((Re = !0), !ot && !y.platformPaused && hs(!0), r(), Ae());
     }),
     window.addEventListener("focus", () => {
+      if (__PLAYGAMA__) {
+        ((blurMute = !1), syncSystemPaused(), Ae());
+        return;
+      }
       ((Re = !1), Ae());
     }),
     window.addEventListener(
       "pointerdown",
       () => {
+        if (__PLAYGAMA__) {
+          blurMute && document.hasFocus() && ((blurMute = !1), Ae());
+          return;
+        }
         Re && document.hasFocus() && ((Re = !1), Ae());
       },
       { capture: !0 },

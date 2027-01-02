@@ -148,6 +148,7 @@ export class PlaygamaPlatform {
     });
     sdk.platform?.on?.(sdk.EVENT_NAME.VISIBILITY_STATE_CHANGED, (state) => {
       if (state === "visible" || state === sdk.VISIBILITY_STATE?.VISIBLE) this.resumeFromHost();
+      else this.emitPause(true);
     });
     sdk.advertisement?.on?.(sdk.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, (state) => {
       this.onAdState(state);

@@ -1241,6 +1241,11 @@ body.immersive #stage {
   font-size: 11px;
   margin: 6px 0 0;
 }
+body.playgama .rcap {
+  color: #e7eefc;
+  font-size: 14px;
+  line-height: 1.4;
+}
 @media (max-width: 700px) {
   .rstats {
     grid-template-columns: repeat(3, 1fr);
